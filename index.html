@@ -158,27 +158,14 @@
 
           <!-- Total Revenue Lift Breakdown & Evaluation Timeline -->
           <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald" id="wfEvalWindowMeta">
-                  Sales Lift Breakdown &middot; Pre-12M / Post-6M &middot; MAPE &lt; 5%
-                </div>
-                <h2 class="text-lg font-bold text-slate-900 mt-0.5">Total Revenue Lift Breakdown &amp; Evaluation Timeline</h2>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Isolating preliminary initiative revenue lift from external factors, store characteristics (population, income, location), and unexplained changes across each initiative's evaluation horizon.
-                </p>
+            <div class="pb-4 border-b border-slate-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald" id="wfEvalWindowMeta">
+                Sales Lift Breakdown
               </div>
-              <div class="flex items-center gap-5 bg-slate-900 text-white px-5 py-3 rounded-lg shrink-0">
-                <div>
-                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400" id="wfSummaryLabel">Revenue Total Lift (6 Months)</div>
-                  <div class="text-2xl font-extrabold font-mono tabular-nums text-white leading-tight" id="wfTotalLiftValue">+5.38%</div>
-                </div>
-                <div class="h-8 w-px bg-slate-700"></div>
-                <div class="text-right">
-                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Initiative Impact</div>
-                  <div class="text-base font-bold font-mono tabular-nums text-emerald-300" id="wfInitiativeLiftValue">+2.38%</div>
-                </div>
-              </div>
+              <h2 class="text-lg font-bold text-slate-900 mt-0.5">Total Revenue Lift Breakdown &amp; Evaluation Timeline</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Isolating preliminary initiative revenue lift from external factors, store characteristics (population, income, location), and unexplained changes across each initiative's evaluation horizon.
+              </p>
             </div>
 
             <!-- Controls Bar -->
@@ -188,6 +175,9 @@
                   Select Initiative / Model
                 </label>
                 <select id="wfModelSelect" onchange="selectWfModel(this.value)" class="w-full h-10 text-xs bg-white border border-slate-300 rounded px-3 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
+                  <optgroup label="Combined Portfolio">
+                    <option value="Combined Lift of 3 Initiatives">Combined lift of 3 initiatives (Overall MPP + Dedicated Cashier + Paint &amp; Powder)</option>
+                  </optgroup>
                   <optgroup label="Multi-Price Point">
                     <option value="Overall Multi Price Point">Overall Multi Price Point (All 5 Models Combined)</option>
                     <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch</option>
@@ -197,17 +187,22 @@
                     <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out</option>
                   </optgroup>
                   <optgroup label="Other Store Initiatives">
-                    <option value="Dedicated Cashier (Overall)">Dedicated Cashier (Overall)</option>
-                    <option value="Paint & Powder (Overall)">Paint &amp; Powder (Overall)</option>
+                    <option value="Dedicated Cashier">Dedicated Cashier</option>
+                    <option value="Paint & Powder">Paint &amp; Powder</option>
                   </optgroup>
                 </select>
               </div>
               <div class="md:col-span-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Revenue Readout (Total / BSTS)</div>
-                <div class="h-10 bg-white border border-slate-200 rounded px-4 flex items-center justify-between gap-4 text-xs">
-                  <span class="font-medium text-slate-600">Total Sales Lift: <strong id="wfReadoutTotal" class="font-mono font-bold tabular-nums text-slate-900 ml-1">+5.38%</strong></span>
-                  <span class="h-4 w-px bg-slate-200 shrink-0"></span>
-                  <span class="font-medium text-slate-600">Initiative Lift: <strong id="wfReadoutInitiative" class="font-mono font-bold tabular-nums text-dt-emerald ml-1">+2.38%</strong></span>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">Revenue Split</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="h-10 bg-slate-900 text-white rounded-md px-3.5 flex items-center justify-between gap-2 text-xs shadow-xs">
+                    <span class="font-bold uppercase tracking-wide text-[10px] text-slate-300">Total Sales Lift:</span>
+                    <strong id="wfReadoutTotal" class="font-mono text-sm font-extrabold tabular-nums text-white">+4.88%</strong>
+                  </div>
+                  <div id="wfReadoutInitCard" class="h-10 bg-emerald-50 border border-emerald-300 rounded-md px-3.5 flex items-center justify-between gap-2 text-xs shadow-xs">
+                    <span class="font-bold uppercase tracking-wide text-[10px] text-emerald-900">Initiative Lift:</span>
+                    <strong id="wfReadoutInitiative" class="font-mono text-sm font-extrabold tabular-nums text-dt-emerald">+2.38%</strong>
+                  </div>
                 </div>
               </div>
             </div>
@@ -216,7 +211,7 @@
             <div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  A. Overall Evaluation Period Factor Breakdown
+                  Total sales breakdown by business factors
                 </h3>
                 <span class="text-xs font-mono text-slate-500" id="wfWaterfallHorizonNote">6-Month Evaluation Average</span>
               </div>
@@ -225,7 +220,7 @@
               </div>
             </div>
 
-            <!-- Chart B (Stacked Timeline) -->
+            <!-- Chart B (Line Chart Timeline) -->
             <div class="pt-5 border-t border-slate-200 space-y-3">
               <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
@@ -234,14 +229,14 @@
                     <span class="font-mono font-normal text-slate-500 ml-2" id="wfTimelineMeta">27-Week Trajectory (Wk 1&ndash;Wk 27)</span>
                   </h3>
                   <p class="text-xs text-slate-500 mt-0.5" id="wfTimelineDesc">
-                    Stacked factor revenue contributions and net lift across the weekly evaluation trajectory (MPP: 27 Weeks &middot; DC &amp; P&amp;P: 13 Weeks).
+                    Weekly factor sales lift lines and net total lift across the evaluation timeline (MPP: 27 Weeks &middot; DC &amp; P&amp;P / Combined: 13 Weeks).
                   </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 shrink-0">
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#6E9EC0] inline-block"></span>External</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#C6925E] inline-block"></span>Store Features</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#5B9A77] inline-block" id="wfTimelineInitSwatch"></span>Initiative (BSTS)</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#B8C2CC] inline-block"></span>Unexplained</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 bg-[#6E9EC0] inline-block"></span>External</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-[#C6925E] inline-block"></span>Store Features</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 bg-[#5B9A77] inline-block" id="wfTimelineInitSwatch"></span>Initiative (BSTS)</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dotted border-[#94A3B8] inline-block"></span>Unexplained</span>
                   <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-slate-800 inline-block"></span>Net Total Lift</span>
                 </div>
               </div>
@@ -251,7 +246,7 @@
             </div>
 
             <div class="text-center text-xs text-slate-500 italic font-medium pt-1">
-              Initiative Impact reflects actual weekly BSTS lift trajectories (MPP: 27 Weeks &middot; DC &amp; P&amp;P: 13 Weeks); External, Store Feature, and Unexplained shares remain illustrative.
+              Initiative Impact reflects actual weekly BSTS lift trajectories (MPP: 27 Weeks &middot; DC &amp; P&amp;P / Combined: 13 Weeks); External (0.80% for 27W &middot; 0.40% for 13W), Store Features (0.50%), and Unexplained (1.20% for 27W &middot; 0.60% for 13W) reflect consistent horizon assumptions.
             </div>
           </div>
 
@@ -265,6 +260,24 @@
                 </p>
               </div>
               <span class="text-xs font-mono text-slate-500">Ranked by Revenue Lift (%)</span>
+            </div>
+            <div id="capexCombinedNoteBar" class="hidden px-5 py-3 bg-amber-50/70 border-b border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="text-xs text-amber-950 font-medium">
+                Please select an individual initiative to show Top 3 Cohort &times; Zone combinations (Cohort &times; Zone reads are tracked per individual initiative).
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label for="capexModelOverrideSelect" class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Individual Initiative:</label>
+                <select id="capexModelOverrideSelect" onchange="selectTopOppFallbackModel(this.value)" class="h-9 text-xs bg-white border border-amber-300 rounded px-2.5 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
+                  <option value="Overall Multi Price Point">Overall Multi Price Point</option>
+                  <option value="Legacy to Dollar Tree Plus">Legacy to Dollar Tree Plus</option>
+                  <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch</option>
+                  <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out</option>
+                  <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch</option>
+                  <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out</option>
+                  <option value="Dedicated Cashier">Dedicated Cashier</option>
+                  <option value="Paint & Powder">Paint &amp; Powder</option>
+                </select>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs border-collapse">
@@ -295,13 +308,13 @@
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
               <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Store Cohort</div>
-              <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1">Store Cohort Archetype Profiles &amp; LCA Inspector</h1>
+              <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1">Store Cohort Profiles &amp; Store Mix</h1>
               <p class="text-sm text-slate-600 mt-1 max-w-3xl">
-                7,569 comparable US stores grouped into 6 behavioral cohorts using Latent Class Analysis across demographics, store topology, sales volume, and shrink/security risk.
+                7,569 comparable US stores grouped into 6 store types based on local demographics, store layout, sales volume, and risk levels.
               </p>
             </div>
             <button type="button" onclick="navigateTo('methodology', { section: 'clustering' })" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded transition-colors self-start md:self-auto shrink-0">
-              View LCA Cohort Methodology
+              View Store Cohort Methodology
             </button>
           </div>
 
@@ -316,19 +329,28 @@
         <!-- ======================================================== -->
         <section id="view-initiatives" class="space-y-6 hidden">
 
-          <!-- Header & Program Sub-Nav -->
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+          <!-- Header & Top-Right Program Tiles -->
+          <div class="border-b border-slate-200 pb-5 space-y-3">
+            <div class="flex justify-end">
+              <div class="inline-flex flex-wrap items-center gap-2" role="tablist" aria-label="Select Initiative Deep-Dive">
+                <button type="button" id="initTab-mpp" onclick="navigateTo('init', { initiative: 'mpp' })" aria-selected="true" class="px-3.5 py-2 text-xs font-bold rounded-md border transition-all bg-dt-emerald text-white border-dt-emerald shadow-xs flex items-center gap-1.5">
+                  <span>Multi-Price Point (MPP)</span>
+                </button>
+                <button type="button" id="initTab-dc" onclick="navigateTo('init', { initiative: 'dc' })" aria-selected="false" class="px-3.5 py-2 text-xs font-semibold rounded-md border transition-all bg-white text-slate-600 border-slate-300 hover:border-dt-emerald hover:text-slate-900 flex items-center gap-1.5">
+                  <span>Dedicated Cashier</span>
+                </button>
+                <button type="button" id="initTab-pp" onclick="navigateTo('init', { initiative: 'pp' })" aria-selected="false" class="px-3.5 py-2 text-xs font-semibold rounded-md border transition-all bg-white text-slate-600 border-slate-300 hover:border-dt-emerald hover:text-slate-900 flex items-center gap-1.5">
+                  <span>Paint &amp; Powder</span>
+                </button>
+              </div>
+            </div>
+
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald" id="initSectionEyebrow">Initiative Deep-Dive</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald" id="initSectionEyebrow">Initiative Deep-Dive &middot; MPP</div>
               <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1" id="initPageTitle">Multi-Price Point (MPP)</h1>
               <p class="text-sm text-slate-600 mt-1 max-w-3xl" id="initPageSubtitle">
                 Cohort evaluation across all 5 MPP store conversion paths using 12 months pre-launch and 6 months post-launch Causal BSTS modeling.
               </p>
-            </div>
-            <div class="inline-flex rounded-lg border border-slate-300 bg-white p-1 shrink-0" role="tablist" aria-label="Select Initiative Deep-Dive">
-              <button type="button" id="initTab-mpp" onclick="navigateTo('init', { initiative: 'mpp' })" class="px-3.5 py-2 text-xs font-semibold rounded transition-colors bg-dt-emerald text-white">Multi-Price Point (MPP)</button>
-              <button type="button" id="initTab-dc" onclick="navigateTo('init', { initiative: 'dc' })" class="px-3.5 py-2 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900">Dedicated Cashier</button>
-              <button type="button" id="initTab-pp" onclick="navigateTo('init', { initiative: 'pp' })" class="px-3.5 py-2 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900">Paint &amp; Powder</button>
             </div>
           </div>
 
@@ -341,19 +363,19 @@
               </div>
               <div class="w-full md:w-[440px]">
                 <select id="deepDiveMppModelSelect" onchange="selectDeepDiveMppModel(this.value)" class="w-full h-10 text-xs bg-white border border-slate-300 rounded px-3 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
-                  <option value="Overall Multi Price Point">Overall Multi Price Point (All 5 Models &middot; 2,779 stores &middot; 335 waves)</option>
-                  <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch (79 waves)</option>
-                  <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out (24 waves)</option>
-                  <option value="Legacy to Dollar Tree Plus" selected>Legacy to Dollar Tree Plus (137 waves)</option>
-                  <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch (82 waves)</option>
-                  <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out (13 waves)</option>
+                  <option value="Overall Multi Price Point">Overall Multi Price Point (All 5 Models &middot; 2,779 test stores)</option>
+                  <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch (506 test stores)</option>
+                  <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out (94 test stores)</option>
+                  <option value="Legacy to Dollar Tree Plus" selected>Legacy to Dollar Tree Plus (1,321 test stores)</option>
+                  <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch (805 test stores)</option>
+                  <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out (53 test stores)</option>
                 </select>
               </div>
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="text-xs font-bold text-slate-800" id="initHeadlineLabel">
-                Overall Model Read &middot; Legacy to Dollar Tree Plus (6 Months &middot; 137 Waves)
+                Model results &middot; Legacy to Dollar Tree Plus (6 Months &middot; 1,321 Test Stores)
               </div>
               <div class="text-xs font-mono text-slate-500" id="initHeadlineBasis">Revenue = Transactions &times; UPT &times; AUR</div>
             </div>
@@ -382,10 +404,13 @@
               <!-- Populated via JS -->
             </div>
 
-            <!-- Active Cohort Scope Summary -->
-            <div id="initCohortScopeSection" class="pt-4 border-t border-slate-200 space-y-3">
+            <!-- Active Cohort Scope Summary & Store Reduction Funnel -->
+            <div id="initCohortScopeSection" class="pt-4 border-t border-slate-200 space-y-4">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Active Cohort Qualification Scope</div>
-              <div id="initCohortScopeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div id="initCohortScopeGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Populated via JS -->
+              </div>
+              <div id="initCohortScopeFunnel" class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
                 <!-- Populated via JS -->
               </div>
             </div>
@@ -409,7 +434,7 @@
                 <div class="h-7 w-px bg-slate-700"></div>
                 <div class="text-right">
                   <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total Scope</div>
-                  <div class="text-xs font-bold font-mono tabular-nums text-white" id="overallMppTotalStoresBadge">2,779 Stores &middot; 335 Waves</div>
+                  <div class="text-xs font-bold font-mono tabular-nums text-white" id="overallMppTotalStoresBadge">2,779 Test Stores</div>
                 </div>
               </div>
             </div>
@@ -420,8 +445,7 @@
                   <thead>
                     <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                       <th class="py-3 px-4">Cohort</th>
-                      <th class="py-3 px-4">Store Cohort Archetype</th>
-                      <th class="py-3 px-4 text-right">Qualifying Waves</th>
+                      <th class="py-3 px-4">Store Cohort</th>
                       <th class="py-3 px-4 text-right">Test Stores</th>
                       <th class="py-3 px-4 text-right">Weighted Avg Revenue Lift (%)</th>
                     </tr>
@@ -482,7 +506,7 @@
                   Legacy to Dollar Tree Plus &middot; All Cohorts &middot; All Zones &middot; Revenue Lift
                 </div>
                 <span id="simWindowMeta" class="text-xs font-mono text-slate-600">
-                  1,321 Test Stores &middot; 137 Waves
+                  1,321 Test Stores
                 </span>
               </div>
               <div id="simTableScrollWrap" class="hidden overflow-x-auto border-t border-slate-200">
@@ -543,7 +567,7 @@
                   +0.00%
                 </div>
                 <div class="text-xs font-semibold text-slate-800" id="bstsZoneSpotlightMeta">
-                  Based on 0 test stores across 0 qualifying waves
+                  Based on 0 test stores
                 </div>
                 <p class="text-xs text-slate-500 max-w-2xl mx-auto pt-1">
                   Evaluation-window causal revenue lift for the selected scope (weekly trajectory charts are available at the Model and Cohort level when <strong class="text-slate-700">All Zones</strong> is selected).
@@ -559,8 +583,8 @@
                   <div class="text-xs text-emerald-800 font-medium mt-1" id="bstsCardAvgPct">Evaluation Window Read</div>
                 </div>
                 <div id="bstsCardWavesWrap" class="p-4 rounded-lg bg-emerald-50/70 border-2 border-emerald-200 shadow-xs">
-                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-900" id="bstsCardPoolLabel">Tested Stores &amp; Waves</div>
-                  <div class="text-2xl font-extrabold text-dt-emerald font-mono tabular-nums mt-1" id="bstsCardWaves">1,321 Stores &middot; 137 Waves</div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-900" id="bstsCardPoolLabel">Tested Stores</div>
+                  <div class="text-2xl font-extrabold text-dt-emerald font-mono tabular-nums mt-1" id="bstsCardWaves">1,321 Test Stores</div>
                   <div class="text-xs text-emerald-800 font-medium mt-1" id="bstsCardCohortNote">Overall &middot; Based on 1,321 test stores</div>
                 </div>
               </div>
@@ -592,7 +616,7 @@
                 Store Cohort
               </button>
               <button type="button" id="methTab-testcontrol" onclick="navigateTo('methodology', { section: 'testcontrol' })" class="px-3.5 py-2 rounded text-xs font-semibold transition-colors bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
-                Test &amp; Control Selection
+                Test Stores Selection
               </button>
               <button type="button" id="methTab-modeling" onclick="navigateTo('methodology', { section: 'modeling' })" class="px-3.5 py-2 rounded text-xs font-semibold transition-colors bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
                 Modeling Techniques
@@ -605,43 +629,43 @@
             <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Overall Approach</div>
-                <h2 class="text-lg font-bold text-slate-900 mt-0.5">4-Stage Causal Attribution Pipeline</h2>
+                <h2 class="text-lg font-bold text-slate-900 mt-0.5">4-Step Lift Measurement Process</h2>
                 <p class="text-xs text-slate-600 mt-1">
-                  Every store initiative is evaluated independently so staggered rollout dates, cross-initiative overlaps, and regional macro shocks do not distort estimated incremental lift.
+                  Every store initiative is measured separately so staggered rollout dates, overlapping programs, and regional market trends do not distort estimated incremental sales lift.
                 </p>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                  <div class="text-xs font-mono font-bold text-dt-emerald">STAGE 01</div>
-                  <div class="text-sm font-bold text-slate-900">Comparable Fleet Scope</div>
+                  <div class="text-xs font-mono font-bold text-dt-emerald">STEP 01</div>
+                  <div class="text-sm font-bold text-slate-900">Comparable Store Pool</div>
                   <div class="text-lg font-extrabold font-mono tabular-nums text-slate-900">8,994 Stores</div>
                   <p class="text-xs text-slate-600 leading-relaxed">
-                    Filters the 9,344 US Dollar Tree fleet to stores operating 15+ consecutive months to remove new-store maturity distortion and closure tail noise.
+                    Filters the 9,344 US Dollar Tree fleet to stores open 15+ consecutive months to avoid new-store ramp-up and closure noise.
                   </p>
                 </div>
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                  <div class="text-xs font-mono font-bold text-dt-emerald">STAGE 02</div>
-                  <div class="text-sm font-bold text-slate-900">LCA Store Cohort</div>
-                  <div class="text-lg font-extrabold font-mono tabular-nums text-slate-900">6 Archetypes</div>
+                  <div class="text-xs font-mono font-bold text-dt-emerald">STEP 02</div>
+                  <div class="text-sm font-bold text-slate-900">Store Cohort Grouping</div>
+                  <div class="text-lg font-extrabold font-mono tabular-nums text-slate-900">6 Store Cohorts</div>
                   <p class="text-xs text-slate-600 leading-relaxed">
-                    Groups 7,569 comparable stores across 12 demographic, physical topology, risk, and sales variables so comparison pools share structural DNA.
+                    Groups 7,569 comparable stores across 12 demographic, store layout, risk, and sales traits so test stores match similar peers.
                   </p>
                 </div>
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                  <div class="text-xs font-mono font-bold text-dt-emerald">STAGE 03</div>
-                  <div class="text-sm font-bold text-slate-900">Test &amp; Control Gating</div>
+                  <div class="text-xs font-mono font-bold text-dt-emerald">STEP 03</div>
+                  <div class="text-sm font-bold text-slate-900">Test Store Screening</div>
                   <div class="text-lg font-extrabold font-mono tabular-nums text-slate-900">&ge; 3 Stores / Cell</div>
                   <p class="text-xs text-slate-600 leading-relaxed">
-                    Enforces zero-contamination windows, same Cohort &times; Zone peer alignment, and minimum cohort density before model fitting.
+                    Applies isolation, positive sales, proximity, and store-event rules to keep test and control groups clean before modeling.
                   </p>
                 </div>
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                  <div class="text-xs font-mono font-bold text-dt-emerald">STAGE 04</div>
-                  <div class="text-sm font-bold text-slate-900">BSTS Counterfactual Fit</div>
+                  <div class="text-xs font-mono font-bold text-dt-emerald">STEP 04</div>
+                  <div class="text-sm font-bold text-slate-900">Baseline &amp; Lift Model</div>
                   <div class="text-lg font-extrabold font-mono tabular-nums text-dt-emerald">MAPE &lt; 5.0%</div>
                   <p class="text-xs text-slate-600 leading-relaxed">
-                    Builds synthetic store-level counterfactual baselines over the pre-launch period and isolates net treatment lift after launch.
+                    Estimates what test stores would have sold without the initiative and isolates incremental lift above baseline.
                   </p>
                 </div>
               </div>
@@ -669,21 +693,21 @@
                       <td class="py-3 px-4 font-bold text-slate-900">Multi-Price Point (MPP) &mdash; 5 Transition Paths</td>
                       <td class="py-3 px-4 font-mono">12 Months</td>
                       <td class="py-3 px-4 font-mono font-semibold text-dt-emerald">6 Months</td>
-                      <td class="py-3 px-4">Cluster &times; Zone &times; Launch Month</td>
+                      <td class="py-3 px-4">Cohort &times; Zone &times; Week</td>
                       <td class="py-3 px-4 font-mono">6,150 stores (66%)</td>
                     </tr>
                     <tr>
                       <td class="py-3 px-4 font-bold text-slate-900">Dedicated Cashier (DC)</td>
                       <td class="py-3 px-4 font-mono">12 Months</td>
                       <td class="py-3 px-4 font-mono font-semibold text-dt-emerald">3 Months</td>
-                      <td class="py-3 px-4">Cluster &times; Zone &times; Launch Month</td>
+                      <td class="py-3 px-4">Cohort &times; Zone &times; Week</td>
                       <td class="py-3 px-4 font-mono">4,446 stores (48%)</td>
                     </tr>
                     <tr>
                       <td class="py-3 px-4 font-bold text-slate-900">Paint &amp; Powder (P&amp;P)</td>
                       <td class="py-3 px-4 font-mono">12 Months</td>
                       <td class="py-3 px-4 font-mono font-semibold text-dt-emerald">3 Months</td>
-                      <td class="py-3 px-4">Cluster &times; Zone &times; Launch Month</td>
+                      <td class="py-3 px-4">Cohort &times; Zone &times; Week</td>
                       <td class="py-3 px-4 font-mono">2,849 stores (30%)</td>
                     </tr>
                   </tbody>
@@ -751,15 +775,15 @@
             </div>
           </div>
 
-          <!-- TEST & CONTROL SELECTION -->
+          <!-- TEST STORES SELECTION -->
           <div id="meth-panel-testcontrol" class="space-y-6 hidden">
             <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
               <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
                 <div>
-                  <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Test &amp; Control Selection</div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Test Stores Selection</div>
                   <h2 class="text-lg font-bold text-slate-900 mt-0.5">Qualification Rules &amp; Test Store Reduction Funnel</h2>
                   <p class="text-xs text-slate-500 mt-0.5">
-                    Select a model to trace how the initial test store pool narrows across Rules 1&ndash;4, pre-gate model readiness, and the final MAPE &lt; 5% pass gate. Use the dropdown beside each rule to inspect all 7 models at that step.
+                    Select a model to trace how the initial test store pool narrows across Rules 1&ndash;4, pre-gate model readiness, and the final MAPE &lt; 5% pass gate.
                   </p>
                 </div>
                 <div class="w-full lg:w-80 shrink-0">
@@ -770,14 +794,14 @@
                     <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out</option>
                     <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch</option>
                     <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out</option>
-                    <option value="Dedicated Cashier (Overall)">Dedicated Cashier (Overall)</option>
-                    <option value="Paint & Powder (Overall)">Paint &amp; Powder (Overall)</option>
+                    <option value="Dedicated Cashier">Dedicated Cashier</option>
+                    <option value="Paint & Powder">Paint &amp; Powder</option>
                   </select>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left: 4 Qualification Rules with Dropdown Beside Each Rule -->
+                <!-- Left: 4 Qualification Rules -->
                 <div class="lg:col-span-5 space-y-3" id="methRuleCardsContainer">
                   <!-- Populated via JS -->
                 </div>
@@ -792,23 +816,129 @@
 
           <!-- MODELING TECHNIQUES -->
           <div id="meth-panel-modeling" class="space-y-6 hidden">
-            <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
+            <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-6">
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Modeling Techniques</div>
-                <h2 class="text-lg font-bold text-slate-900 mt-0.5">Bayesian Structural Time Series (BSTS) Counterfactuals</h2>
+                <h2 class="text-lg font-bold text-slate-900 mt-0.5">Bayesian Structural Time Series (BSTS) &amp; LMDI Workflow</h2>
                 <p class="text-xs text-slate-600 mt-1">
-                  BSTS constructs a synthetic counterfactual prediction for every treated cohort by combining three additive state components trained strictly on the 12-month pre-launch period.
+                  End-to-end BSTS pipeline modeling weekly revenue over 52 pre-launch weeks and decomposing post-launch revenue lift into Transactions, UPT, and AUR via LMDI.
                 </p>
               </div>
 
-              <div class="p-4 rounded-lg bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">
-                Y<sub>t</sub>(treated) = &mu;<sub>t</sub> (Local Linear Trend) + &gamma;<sub>t</sub> (Seasonality) + &beta;<sup>T</sup> X<sub>t</sub> (Matched Control Donor Pool) + &epsilon;<sub>t</sub>
+              <!-- BSTS Flowchart -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-800">BSTS Revenue &amp; LMDI Decomposition Flowchart</div>
+                  <span class="text-[11px] font-mono text-slate-500">52w Pre-Launch Fit &rarr; 26w Post-Launch Lift &rarr; LMDI Split</span>
+                </div>
+
+                <!-- Step 1: Data Aggregation -->
+                <div class="rounded-lg border border-slate-300 bg-white p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-dt-emerald">Step 1 &middot; Data Aggregation (Test &amp; Control Series)</span>
+                    <span class="text-[10px] font-semibold text-slate-500 uppercase">Weekly POS Input</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-md bg-emerald-50/60 border border-emerald-200">
+                      <div class="font-bold text-emerald-950">Test Stores Series</div>
+                      <p class="text-slate-700 mt-1 leading-relaxed">
+                        Weekly POS data from all test stores within a wave are summed into a single weekly time series.
+                      </p>
+                    </div>
+                    <div class="p-3 rounded-md bg-slate-50 border border-slate-200">
+                      <div class="font-bold text-slate-900">Control Stores Series</div>
+                      <p class="text-slate-600 mt-1 leading-relaxed">
+                        Weekly POS data from untreated control stores (from the same store cluster) are similarly summed into a single weekly control series.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Arrow 1 -> 2 -->
+                <div class="flex justify-center text-dt-emerald">
+                  <div class="flex flex-col items-center">
+                    <div class="w-0.5 h-3 bg-emerald-300"></div>
+                    <i class="fa-solid fa-arrow-down text-sm"></i>
+                  </div>
+                </div>
+
+                <!-- Step 2: Revenue BSTS Model -->
+                <div class="rounded-lg border border-emerald-300 bg-white p-4 space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-dt-emerald">Step 2 &middot; Revenue BSTS Model</span>
+                    <span class="text-[11px] font-mono font-semibold text-slate-700">Trained on 52 Pre-Launch Weeks</span>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    A single Bayesian Structural Time Series model is built directly on weekly revenue (<span class="font-mono font-semibold text-slate-900">ln(Revenue)</span>) rather than separate models for each driver.
+                  </p>
+                  <div class="p-3 rounded-md bg-slate-900 text-slate-100 font-mono text-xs text-center overflow-x-auto">
+                    ln(Test Revenue) = Local Level + &beta; &times; ln(Control Revenue) + Noise
+                  </div>
+                </div>
+
+                <!-- Arrow 2 -> 3 -->
+                <div class="flex justify-center text-dt-emerald">
+                  <div class="flex flex-col items-center">
+                    <div class="w-0.5 h-3 bg-emerald-300"></div>
+                    <i class="fa-solid fa-arrow-down text-sm"></i>
+                  </div>
+                </div>
+
+                <!-- Step 3: Baseline & Total Lift Generation -->
+                <div class="rounded-lg border border-slate-300 bg-white p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-dt-emerald">Step 3 &middot; Baseline &amp; Total Lift Generation</span>
+                    <span class="text-[10px] font-semibold text-slate-500 uppercase">Post-Launch Forecast</span>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Post-launch, the model generates the counterfactual revenue baseline predicting what sales would have been without the initiative. Total revenue lift is calculated as actual revenue minus counterfactual baseline sales over the 26-week evaluation window:
+                  </p>
+                  <div class="p-3 rounded-md bg-slate-50 border border-slate-200 font-mono text-xs font-bold text-slate-900 text-center">
+                    Total Revenue Lift = &Sigma;<sub>26w</sub> (Actual Revenue &minus; Counterfactual Baseline)
+                  </div>
+                </div>
+
+                <!-- Arrow 3 -> 4 -->
+                <div class="flex justify-center text-dt-emerald">
+                  <div class="flex flex-col items-center">
+                    <div class="w-0.5 h-3 bg-emerald-300"></div>
+                    <i class="fa-solid fa-arrow-down text-sm"></i>
+                  </div>
+                </div>
+
+                <!-- Step 4: LMDI Decomposition -->
+                <div class="rounded-lg border-2 border-emerald-300 bg-emerald-50/50 p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-900">Step 4 &middot; LMDI Decomposition (Log Mean Divisia Index)</span>
+                    <span class="text-[10px] font-semibold text-emerald-800 uppercase">Driver Contributions</span>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">
+                    The total revenue lift is split into core retail drivers using the LMDI method to quantify the exact percentage (%) and dollar contribution of each driver:
+                  </p>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 rounded-md bg-white border border-emerald-200 text-center">
+                      <div class="text-[10px] font-bold uppercase text-emerald-800">Driver 1 &middot; Traffic</div>
+                      <div class="text-sm font-bold text-slate-900 mt-1">Transactions</div>
+                      <div class="text-[11px] text-slate-500 font-mono mt-0.5">% &amp; $ Contribution</div>
+                    </div>
+                    <div class="p-3 rounded-md bg-white border border-emerald-200 text-center">
+                      <div class="text-[10px] font-bold uppercase text-emerald-800">Driver 2 &middot; Basket Depth</div>
+                      <div class="text-sm font-bold text-slate-900 mt-1">UPT (Units / Txn)</div>
+                      <div class="text-[11px] text-slate-500 font-mono mt-0.5">% &amp; $ Contribution</div>
+                    </div>
+                    <div class="p-3 rounded-md bg-white border border-emerald-200 text-center">
+                      <div class="text-[10px] font-bold uppercase text-emerald-800">Driver 3 &middot; Price Realization</div>
+                      <div class="text-sm font-bold text-slate-900 mt-1">AUR (Avg Unit Retail)</div>
+                      <div class="text-[11px] text-slate-500 font-mono mt-0.5">% &amp; $ Contribution</div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
-                  <div class="font-bold text-slate-900">BSTS Counterfactual (Selected)</div>
-                  <p class="text-slate-600 mt-1 leading-relaxed">Captures time-varying donor weights, seasonality, and macroeconomic drift while producing calibrated 95% posterior credible intervals.</p>
+                  <div class="font-bold text-slate-900">BSTS + LMDI (Selected)</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed">Models dynamic donor weights, trend, and seasonality directly on weekly revenue (MAPE &lt; 5.0%), then isolates exact % and dollar driver shares via LMDI.</p>
                 </div>
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
                   <div class="font-bold text-slate-900">vs. Naive Pre / Post Comparison</div>
@@ -817,21 +947,6 @@
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
                   <div class="font-bold text-slate-900">vs. Static Difference-in-Differences</div>
                   <p class="text-slate-600 mt-1 leading-relaxed">Classical DiD assumes rigid parallel trends and equal donor weights, failing when Cohort &times; Zone trajectories diverge.</p>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div class="p-4 rounded-lg bg-emerald-50/50 border border-emerald-200">
-                  <div class="font-bold text-emerald-950">Posterior Credible Intervals &amp; Pre-Fit Gate</div>
-                  <p class="text-slate-700 mt-1 leading-relaxed">
-                    Models are retained only when pre-launch Mean Absolute Percentage Error (MAPE) is strictly under 5.0%. Post-launch uncertainty widens naturally with distance from launch to reflect forecast horizon variance.
-                  </p>
-                </div>
-                <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
-                  <div class="font-bold text-slate-900">4-Metric Decomposition Identity</div>
-                  <p class="text-slate-700 mt-1 leading-relaxed">
-                    Each initiative decomposes total sales impact into structural levers: <span class="font-mono font-semibold text-slate-900">Revenue = Transactions &times; UPT &times; AUR</span>, distinguishing traffic gains from basket unit volume and price realization.
-                  </p>
                 </div>
               </div>
             </div>
@@ -1106,14 +1221,15 @@
     };
 
     const prelimBstsResults = {
-      'Overall Multi Price Point':                             { waves: 335, horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 4, Revenue:  1.38, Transactions: -0.2017, UPT: -1.4154, AUR:  2.9479 },
-      'Legacy to Multi Price Point Soft Launch':               { waves: 79,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 4, Revenue:  0.38, Transactions:  0.2995, UPT: -0.3685, AUR:  0.4444 },
-      'Legacy to Multi Price Point Roll Out':                  { waves: 24,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 4, Revenue:  3.76, Transactions:  0.1683, UPT: -3.9019, AUR:  7.4945 },
-      'Legacy to Dollar Tree Plus':                            { waves: 137, horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 4, Revenue:  2.38, Transactions: -0.6496, UPT: -2.4970, AUR:  5.5284 },
-      'Dollar Tree Plus to Multi Price Point Soft Launch':     { waves: 82,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 4, Revenue:  0.11, Transactions:  0.2779, UPT: -0.0164, AUR: -0.1562 },
-      'Dollar Tree Plus to Multi Price Point Roll Out':        { waves: 13,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 4, Revenue: -1.44, Transactions: -1.7631, UPT: -1.2918, AUR:  1.6116 },
-      'Dedicated Cashier (Overall)':                           { waves: 38,  horizon: '3 Months',            badge: 'Pre-12M / Post-3M',      family: 'DC',  precision: 2, ppPrecision: 4, Revenue:  0.57, Transactions:  0.4813, UPT:  0.0932, AUR: -0.0038 },
-      'Paint & Powder (Overall)':                              { waves: 55,  horizon: '3 Months',            badge: 'Pre-12M / Post-3M',      family: 'PP',  precision: 2, ppPrecision: 4, Revenue: -0.51, Transactions: -0.6026, UPT:  0.1679, AUR: -0.0790 }
+      'Overall Multi Price Point':                             { waves: 335, horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue:  1.38, Transactions: -0.2017, UPT: -1.4154, AUR:  2.9479 },
+      'Legacy to Multi Price Point Soft Launch':               { waves: 79,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue:  0.38, Transactions:  0.2995, UPT: -0.3685, AUR:  0.4444 },
+      'Legacy to Multi Price Point Roll Out':                  { waves: 24,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue:  3.76, Transactions:  0.1683, UPT: -3.9019, AUR:  7.4945 },
+      'Legacy to Dollar Tree Plus':                            { waves: 137, horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue:  2.38, Transactions: -0.6496, UPT: -2.4970, AUR:  5.5284 },
+      'Dollar Tree Plus to Multi Price Point Soft Launch':     { waves: 82,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue:  0.11, Transactions:  0.2779, UPT: -0.0164, AUR: -0.1562 },
+      'Dollar Tree Plus to Multi Price Point Roll Out':        { waves: 13,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue: -1.44, Transactions: -1.7631, UPT: -1.2918, AUR:  1.6116 },
+      'Dedicated Cashier':                                     { waves: 38,  horizon: '3 Months',            badge: 'Pre-12M / Post-3M',      family: 'DC',  precision: 2, ppPrecision: 2, Revenue:  0.57, Transactions:  0.4813, UPT:  0.0932, AUR: -0.0038 },
+      'Paint & Powder':                                        { waves: 55,  horizon: '3 Months',            badge: 'Pre-12M / Post-3M',      family: 'PP',  precision: 2, ppPrecision: 2, Revenue: -0.51, Transactions: -0.6026, UPT:  0.1679, AUR: -0.0790 },
+      'Combined Lift of 3 Initiatives':                        { waves: 428, horizon: '3 Months',            badge: '3-Month Horizon',        family: 'COMBINED', precision: 2, ppPrecision: 2, Revenue: 1.44, Transactions: null, UPT: null, AUR: null }
     };
 
     const poolFunnelRows = [
@@ -1122,8 +1238,8 @@
       { model: 'Legacy to Multi Price Point Roll Out', stage: 'Roll Out', testRaw: 1902, afterRule1: 475, afterRule2: 466, afterRule3: 242, afterRule4: 234, modelReadyBeforeGate: 115, testReady: 94, ctrlRaw: 47853, ctrlRules: 2888, ctrlReady: 242, ratio: '2.6 : 1', status: 'Model Ready', waves: 24 },
       { model: 'Dollar Tree Plus to Multi Price Point Soft Launch', stage: 'DTP Soft', testRaw: 3663, afterRule1: 1675, afterRule2: 1629, afterRule3: 1020, afterRule4: 992, modelReadyBeforeGate: 832, testReady: 805, ctrlRaw: 59263, ctrlRules: 10622, ctrlReady: 3308, ratio: '4.1 : 1', status: 'Model Ready', waves: 82 },
       { model: 'Dollar Tree Plus to Multi Price Point Roll Out', stage: 'Roll Out', testRaw: 2938, afterRule1: 317, afterRule2: 311, afterRule3: 170, afterRule4: 168, modelReadyBeforeGate: 90, testReady: 53, ctrlRaw: 49641, ctrlRules: 3392, ctrlReady: 491, ratio: '9.3 : 1', status: 'Model Ready', waves: 13 },
-      { model: 'Dedicated Cashier (Overall)', stage: '38 Waves', testRaw: 2749, afterRule1: 1353, afterRule2: 1328, afterRule3: 803, afterRule4: 800, modelReadyBeforeGate: 569, testReady: 464, ctrlRaw: null, ctrlRules: null, ctrlReady: null, ratio: 'Cohort Wave Pool', status: 'Model Ready', waves: 38 },
-      { model: 'Paint & Powder (Overall)', stage: '55 Waves', testRaw: 1174, afterRule1: 678, afterRule2: 678, afterRule3: 526, afterRule4: 515, modelReadyBeforeGate: 360, testReady: 344, ctrlRaw: null, ctrlRules: null, ctrlReady: null, ratio: 'Cohort Wave Pool', status: 'Model Ready', waves: 55 }
+      { model: 'Dedicated Cashier', stage: '464 Stores', testRaw: 2749, afterRule1: 1353, afterRule2: 1328, afterRule3: 803, afterRule4: 800, modelReadyBeforeGate: 569, testReady: 464, ctrlRaw: null, ctrlRules: null, ctrlReady: null, ratio: 'Cohort Pool', status: 'Model Ready', waves: 38 },
+      { model: 'Paint & Powder', stage: '344 Stores', testRaw: 1174, afterRule1: 678, afterRule2: 678, afterRule3: 526, afterRule4: 515, modelReadyBeforeGate: 360, testReady: 344, ctrlRaw: null, ctrlRules: null, ctrlReady: null, ratio: 'Cohort Pool', status: 'Model Ready', waves: 55 }
     ];
 
     const qualificationRulesMeta = [
@@ -1173,8 +1289,8 @@
       },
       dc: {
         eyebrow: 'Initiative Deep-Dive · Dedicated Cashier',
-        title: 'Dedicated Cashier (Overall)',
-        subtitle: '3-month post-launch evaluation across 38 waves (464 stores) with full empirical Revenue coverage across Cohort (c01–c06), Zone (z01–z09), and Cohort × Zone cells.',
+        title: 'Dedicated Cashier',
+        subtitle: '3-month post-launch evaluation across 464 test stores with full empirical Revenue coverage across Cohort (c01–c06), Zone (z01–z09), and Cohort × Zone cells.',
         cadence: 'Initial pilot of 400 stores (4%) in 2025 followed by a rapid fleet surge of 4,046 stores (43%) in 2026, totaling 4,446 stores (48% fleet coverage).',
         rollout: [
           { year: '2024 Rollout', stores: '—', share: 'Not yet launched' },
@@ -1186,8 +1302,8 @@
       },
       pp: {
         eyebrow: 'Initiative Deep-Dive · Paint & Powder',
-        title: 'Paint & Powder (Overall)',
-        subtitle: '3-month (12-week) post-launch evaluation across 55 waves (344 stores) covering interior store refresh conversions across Cohort (c01–c06) and Zone (z01–z09).',
+        title: 'Paint & Powder',
+        subtitle: '3-month (12-week) post-launch evaluation across 344 test stores covering interior store refresh conversions across Cohort (c01–c06) and Zone (z01–z09).',
         cadence: 'Zero deployments in 2024–2025; 100% of the 2,849 store interior refresh program (30% fleet coverage) executed across 2026 overnight conversions.',
         rollout: [
           { year: '2024 Rollout', stores: '—', share: 'Not yet launched' },
@@ -1255,7 +1371,7 @@
           '6-9': { cluster: 6, zone: 9, waves: 5,  stores: 23,  rev:  1.61, txns: null, upt: null, aur: null }
         }
       },
-      'Dedicated Cashier (Overall)': {
+      'Dedicated Cashier': {
         revOnly: true,
         totalWaves: 38,
         totalStores: 464,
@@ -1301,7 +1417,7 @@
           '6-9': { cluster: 6, zone: 9, waves: 1, stores: 3,  rev:  0.68, txns: null, upt: null, aur: null }
         }
       },
-      'Paint & Powder (Overall)': {
+      'Paint & Powder': {
         revOnly: true,
         totalWaves: 55,
         totalStores: 344,
@@ -1550,7 +1666,7 @@
 
     // Weekly Revenue Lift Trajectories (All Zones only: 13 weeks W0..W12 for DC & P&P; 27 weeks W0..W26 for MPP)
     const weeklyCohortTrajectoryData = {
-      'Dedicated Cashier (Overall)': {
+      'Dedicated Cashier': {
         weekCount: 13,
         isEmpirical: true,
         overall: [-0.03, -0.10, -0.15, 0.02, 1.44, 1.38, 0.37, -0.24, 1.27, 0.79, 0.45, 0.28, 0.58],
@@ -1563,7 +1679,7 @@
           6: [-0.40, -0.49, -0.55, -0.10,  1.94,  0.77,  0.10, -0.03,  0.99,  0.99,  0.15, -0.43, -0.69]
         }
       },
-      'Paint & Powder (Overall)': {
+      'Paint & Powder': {
         weekCount: 13,
         isEmpirical: true,
         overall: [-0.14, -0.17, -0.03, 0.04, -0.02, -0.14, 0.13, -0.13, -0.15, -0.13, -0.28, -0.14, -0.40],
@@ -1692,19 +1808,26 @@
         profile: 'sunbeltSuburban',
         isEmpiricalCells: true
       },
-      'Dedicated Cashier (Overall)': {
+      'Dedicated Cashier': {
         profile: 'sunbeltSuburban',
         isEmpiricalCells: true
       },
-      'Paint & Powder (Overall)': {
+      'Paint & Powder': {
         profile: 'midwestSuburban',
         isEmpiricalCells: true
       }
     };
 
-    const illustrativeDriverShares = {
-      Revenue: { external: 1.00, features: 1.00, unexplained: 1.00 }
+    const illustrativeDriverSharesByHorizon = {
+      '6 Months': { external: 0.80, features: 0.50, unexplained: 1.20 },
+      '3 Months': { external: 0.40, features: 0.50, unexplained: 0.60 }
     };
+
+    function getIllustrativeDriversForModel(modelKey) {
+      const row = prelimBstsResults[modelKey];
+      const horizon = row ? row.horizon : '6 Months';
+      return illustrativeDriverSharesByHorizon[horizon] || illustrativeDriverSharesByHorizon['6 Months'];
+    }
 
     const metricBaselines = {
       Revenue: 185200,
@@ -1721,6 +1844,7 @@
     let activeMethodology = 'approach'; // 'approach' | 'clustering' | 'testcontrol' | 'modeling'
 
     let selectedWfModel = 'Legacy to Dollar Tree Plus';
+    let selectedTopOppFallbackModel = 'Overall Multi Price Point';
     let selectedDeepDiveMppModel = 'Legacy to Dollar Tree Plus';
     let selectedClusterModel = 'Legacy to Dollar Tree Plus';
     let selectedClusterMetric = 'Revenue';
@@ -1731,11 +1855,10 @@
 
     const charts = {};
 
-    function formatLiftPctSmart(val, minDecimals = 2) {
-      const sign = val >= 0 ? '+' : '';
-      const hasThirdDecimal = Math.abs(val * 100 - Math.round(val * 100)) > 0.001;
-      const dec = hasThirdDecimal ? 3 : minDecimals;
-      return `${sign}${val.toFixed(dec)}%`;
+    function formatLiftPctSmart(val) {
+      const clean = Math.abs(val) < 0.005 ? 0 : val;
+      const sign = clean >= 0 ? '+' : '';
+      return `${sign}${clean.toFixed(2)}%`;
     }
 
     function formatMetricVal(metric, val, isDiff = false) {
@@ -1748,8 +1871,8 @@
     }
 
     function getActiveDeepDiveModelKey() {
-      if (activeInitiative === 'dc') return 'Dedicated Cashier (Overall)';
-      if (activeInitiative === 'pp') return 'Paint & Powder (Overall)';
+      if (activeInitiative === 'dc') return 'Dedicated Cashier';
+      if (activeInitiative === 'pp') return 'Paint & Powder';
       return selectedDeepDiveMppModel;
     }
 
@@ -1878,15 +2001,15 @@
           if (!bar || !Array.isArray(val)) continue;
 
           const diff = i === 4 ? val[1] : (val[1] - val[0]);
-          const useMinDec = (i === 2 || i === 4) ? minModelDec : 2;
-          const mainLabel = formatLiftPctSmart(diff, useMinDec);
+          const formattedVal = Math.abs(diff) < 0.005 ? 0 : diff;
+          const mainLabel = `${formattedVal >= 0 ? '+' : ''}${formattedVal.toFixed(2)}%`;
 
           let shareLabel = '';
           if (i === 4) {
             shareLabel = '(100% total)';
           } else {
-            const sharePct = denom > 0 ? ((Math.abs(diff) / denom) * 100) : 0;
-            shareLabel = `(${sharePct.toFixed(1)}% ${diff < 0 ? 'drag' : 'share'})`;
+            const sharePct = denom > 0 ? Math.round((Math.abs(diff) / denom) * 100) : 0;
+            shareLabel = `(${sharePct}% ${diff < 0 ? 'drag' : 'share'})`;
           }
 
           const p0 = chart.scales.y.getPixelForValue(val[0]);
@@ -1925,8 +2048,8 @@
         data: {
           labels: ['External Factors', 'Store Features (Pop/Inc/Loc)', 'Initiative Impact (BSTS)', 'Unexplained', 'Total Lift (Est.)'],
           datasets: [{
-            label: 'Revenue Lift Contribution (%)',
-            data: [[0, 1], [1, 2], [2, 4.02], [4.02, 5.02], [0, 5.02]],
+            label: 'Sales Lift (%)',
+            data: [[0, 0.8], [0.8, 1.3], [1.3, 3.68], [3.68, 4.88], [0, 4.88]],
             backgroundColor: ['#4E79A7', '#7C6FA6', '#00733B', '#94A3B8', '#0F172A'],
             borderColor: ['#3E638B', '#64588B', '#004d27', '#64748B', '#0F172A'],
             borderWidth: 1,
@@ -1945,16 +2068,14 @@
                 label(context) {
                   const val = context.raw;
                   const row = prelimBstsResults[selectedWfModel];
-                  const minModelDec = (row && row.precision) ? row.precision : 2;
-                  const diff = context.dataIndex === 4 ? Number(val[1].toFixed(3)) : Number((val[1] - val[0]).toFixed(3));
-                  const useMinDec = (context.dataIndex === 2 || context.dataIndex === 4) ? minModelDec : 2;
-                  const formattedDiff = formatLiftPctSmart(diff, useMinDec);
-                  const drivers = illustrativeDriverShares.Revenue;
+                  const diff = context.dataIndex === 4 ? Number(val[1].toFixed(2)) : Number((val[1] - val[0]).toFixed(2));
+                  const formattedDiff = formatLiftPctSmart(diff);
+                  const drivers = getIllustrativeDriversForModel(selectedWfModel);
                   const initVal = row ? row.Revenue : 0;
                   const totalSum = drivers.external + drivers.features + initVal + drivers.unexplained;
                   const allPositive = totalSum > 0 && drivers.external >= 0 && drivers.features >= 0 && initVal >= 0 && drivers.unexplained >= 0;
                   const denom = allPositive ? totalSum : (Math.abs(drivers.external) + Math.abs(drivers.features) + Math.abs(initVal) + Math.abs(drivers.unexplained));
-                  if (context.dataIndex === 4) return `Total Combined Revenue Lift: ${formattedDiff} (100% of total)`;
+                  if (context.dataIndex === 4) return `Total Sales Lift: ${formattedDiff} (100% of total)`;
                   const sharePct = denom > 0 ? ((Math.abs(diff) / denom) * 100).toFixed(1) : '0.0';
                   return `Contribution: ${formattedDiff} (${sharePct}% ${diff < 0 ? 'drag' : 'share'})`;
                 }
@@ -1970,11 +2091,15 @@
               grace: '14%',
               grid: { color: '#F1F5F9' },
               ticks: {
-                callback: v => (v > 0 ? '+' : '') + Number(v).toFixed(1) + '%',
+                stepSize: 1,
+                callback: v => {
+                  const n = Math.round(v) || 0;
+                  return (n > 0 ? '+' : '') + n + '%';
+                },
                 font: { family: 'JetBrains Mono', size: 10 },
                 color: '#64748B'
               },
-              title: { display: true, text: 'Revenue Lift Percentage Points (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
+              title: { display: true, text: 'Sales Lift (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
             }
           }
         }
@@ -1982,8 +2107,9 @@
     }
 
     const execWeeklyLiftByModel = {
-      'Dedicated Cashier (Overall)': [-0.01, -0.08, -0.12, 0.03, 1.46, 1.42, 0.38, -0.19, 1.31, 0.78, 0.48, 0.29, 0.60],
-      'Paint & Powder (Overall)': [-0.18, -0.24, -0.10, -0.09, -0.19, -0.34, -0.10, -0.31, -0.39, -0.42, -0.40, -0.32, -0.65],
+      'Dedicated Cashier': [-0.01, -0.08, -0.12, 0.03, 1.46, 1.42, 0.38, -0.19, 1.31, 0.78, 0.48, 0.29, 0.60],
+      'Paint & Powder': [-0.18, -0.24, -0.10, -0.09, -0.19, -0.34, -0.10, -0.31, -0.39, -0.42, -0.40, -0.32, -0.65],
+      'Combined Lift of 3 Initiatives': [0.35, 0.57, 1.28, 2.21, 3.82, 3.34, 2.08, 1.41, 2.35, 2.40, 1.73, 1.48, 1.64],
       'Legacy to Multi Price Point Soft Launch': [0.04, 0.56, 0.57, 1.20, 0.23, 0.41, 0.48, 0.25, -0.35, 1.27, 1.22, 0.32, 0.10, -0.05, 0.31, -0.09, 0.12, 0.16, 0.26, 0.55, 0.63, 0.03, 0.24, -0.26, 0.12, 0.44, 0.52],
       'Legacy to Multi Price Point Roll Out': [1.52, 5.33, 5.52, 5.03, 4.53, 4.94, 5.05, 4.67, 4.39, 4.57, 5.18, 4.54, 4.18, 3.92, 4.99, 4.11, 3.87, 2.63, 3.92, 3.91, 2.86, 3.26, 3.64, 3.57, 2.68, 2.44, 2.77],
       'Legacy to Dollar Tree Plus': [0.83, 1.46, 2.41, 3.71, 4.18, 3.74, 2.80, 3.04, 2.87, 3.07, 2.48, 2.56, 3.04, 2.86, 2.93, 2.45, 2.52, 2.36, 2.08, 2.17, 1.73, 1.74, 1.70, 1.89, 1.87, 1.89, 1.97],
@@ -1993,19 +2119,20 @@
     };
 
     function getTimelineProfileForModel(modelKey) {
-      const extBase = illustrativeDriverShares.Revenue.external;
-      const featBase = illustrativeDriverShares.Revenue.features;
-      const unexpBase = illustrativeDriverShares.Revenue.unexplained;
+      const drivers = getIllustrativeDriversForModel(modelKey);
+      const extBase = drivers.external;
+      const featBase = drivers.features;
+      const unexpBase = drivers.unexplained;
 
       const initSeries = (execWeeklyLiftByModel[modelKey] || execWeeklyLiftByModel['Legacy to Dollar Tree Plus']).slice();
       const weekCount = initSeries.length;
       const labels = Array.from({ length: weekCount }, (_, i) => `Wk ${i + 1}`);
 
-      const extSeries = labels.map((_, i) => Number((extBase + Math.sin(i * 0.7) * 0.05).toFixed(2)));
-      const featSeries = labels.map((_, i) => Number((featBase + Math.cos(i * 0.6) * 0.03).toFixed(2)));
-      const unexpSeries = labels.map((_, i) => Number((unexpBase + Math.sin(i * 1.1 + 0.5) * 0.03).toFixed(2)));
+      const extSeries = labels.map(() => extBase);
+      const featSeries = labels.map(() => featBase);
+      const unexpSeries = labels.map(() => unexpBase);
       const totalSeries = labels.map((_, idx) =>
-        Number((extSeries[idx] + featSeries[idx] + unexpSeries[idx] + initSeries[idx]).toFixed(3))
+        Number((extSeries[idx] + featSeries[idx] + unexpSeries[idx] + initSeries[idx]).toFixed(2))
       );
 
       return { weekCount, labels, extSeries, featSeries, unexpSeries, initSeries, totalSeries };
@@ -2019,11 +2146,11 @@
         data: {
           labels: [],
           datasets: [
-            { label: 'External Factors', data: [], borderColor: '#6E9EC0', backgroundColor: 'rgba(110, 158, 192, 0.24)', borderWidth: 1.6, pointRadius: 2.5, tension: 0.25, fill: true, stack: 'factors', order: 4 },
-            { label: 'Store Features (Pop/Inc/Loc)', data: [], borderColor: '#C6925E', backgroundColor: 'rgba(198, 146, 94, 0.24)', borderWidth: 1.6, pointRadius: 2.5, tension: 0.25, fill: true, stack: 'factors', order: 3 },
-            { label: 'Unexplained', data: [], borderColor: '#94A3B8', backgroundColor: 'rgba(184, 194, 204, 0.30)', borderWidth: 1.5, pointRadius: 2.5, tension: 0.25, fill: true, stack: 'factors', order: 2 },
-            { label: 'Initiative Impact (BSTS)', data: [], borderColor: '#5B9A77', backgroundColor: 'rgba(91, 154, 119, 0.25)', borderWidth: 1.8, pointRadius: 2.5, tension: 0.25, fill: true, stack: 'factors', order: 1 },
-            { label: 'Net Total Revenue Lift', data: [], borderColor: '#1E293B', backgroundColor: '#1E293B', borderWidth: 2.2, borderDash: [5, 3], pointRadius: 3, pointBackgroundColor: '#1E293B', tension: 0.25, fill: false, stack: 'net', order: 0 }
+            { label: 'External Factors', data: [], borderColor: '#6E9EC0', backgroundColor: '#6E9EC0', borderWidth: 1.8, pointRadius: 2, tension: 0.2, fill: false, order: 4 },
+            { label: 'Store Features (Pop/Inc/Loc)', data: [], borderColor: '#C6925E', backgroundColor: '#C6925E', borderWidth: 1.8, borderDash: [5, 3], pointRadius: 2, tension: 0.2, fill: false, order: 3 },
+            { label: 'Unexplained', data: [], borderColor: '#94A3B8', backgroundColor: '#94A3B8', borderWidth: 1.8, borderDash: [2, 3], pointRadius: 2, tension: 0.2, fill: false, order: 2 },
+            { label: 'Initiative Impact (BSTS)', data: [], borderColor: '#5B9A77', backgroundColor: '#5B9A77', borderWidth: 2.3, pointRadius: 2.8, tension: 0.25, fill: false, order: 1 },
+            { label: 'Net Total Revenue Lift', data: [], borderColor: '#1E293B', backgroundColor: '#1E293B', borderWidth: 2.4, borderDash: [6, 3], pointRadius: 3, pointBackgroundColor: '#1E293B', tension: 0.25, fill: false, order: 0 }
           ]
         },
         options: {
@@ -2041,11 +2168,19 @@
           scales: {
             x: { grid: { display: false }, ticks: { font: { family: 'JetBrains Mono', size: 10.5, weight: '600' }, color: '#334155' } },
             y: {
-              stacked: true,
+              stacked: false,
               grace: '12%',
               grid: { color: '#F1F5F9' },
-              ticks: { callback: v => (v > 0 ? '+' : '') + Number(v).toFixed(1) + '%', font: { family: 'JetBrains Mono', size: 10 }, color: '#64748B' },
-              title: { display: true, text: 'Stacked Factor Contribution (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
+              ticks: {
+                stepSize: 1,
+                callback: v => {
+                  const n = Math.round(v) || 0;
+                  return (n > 0 ? '+' : '') + n + '%';
+                },
+                font: { family: 'JetBrains Mono', size: 10 },
+                color: '#64748B'
+              },
+              title: { display: true, text: 'Sales Lift (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
             }
           }
         }
@@ -2059,64 +2194,66 @@
       updateOverviewWaterfall();
     }
 
+    function selectTopOppFallbackModel(model) {
+      selectedTopOppFallbackModel = model;
+      updateTopOpportunitiesTable(selectedWfModel);
+    }
+
     function openSelectedModelDeepDive() {
-      const initKey = getInitiativeForModel(selectedWfModel);
-      if (initKey === 'mpp') selectedDeepDiveMppModel = selectedWfModel;
+      const targetModel = selectedWfModel === 'Combined Lift of 3 Initiatives' ? selectedTopOppFallbackModel : selectedWfModel;
+      const initKey = getInitiativeForModel(targetModel);
+      if (initKey === 'mpp') selectedDeepDiveMppModel = targetModel;
       navigateTo('init', { initiative: initKey });
     }
 
     function updateOverviewWaterfall() {
       const row = prelimBstsResults[selectedWfModel];
-      const drivers = illustrativeDriverShares.Revenue;
+      const drivers = getIllustrativeDriversForModel(selectedWfModel);
       if (!row) return;
 
-      const dec = row.precision || 2;
       const ext = drivers.external;
       const feat = drivers.features;
       const initLift = row.Revenue;
       const unexp = drivers.unexplained;
 
       const s1Start = 0;
-      const s1End = Number(ext.toFixed(3));
+      const s1End = Number(ext.toFixed(2));
       const s2Start = s1End;
-      const s2End = Number((s2Start + feat).toFixed(3));
+      const s2End = Number((s2Start + feat).toFixed(2));
       const s3Start = s2End;
-      const s3End = Number((s3Start + initLift).toFixed(3));
+      const s3End = Number((s3Start + initLift).toFixed(2));
       const s4Start = s3End;
-      const s4End = Number((s4Start + unexp).toFixed(3));
+      const s4End = Number((s4Start + unexp).toFixed(2));
       const totalLift = s4End;
 
-      const totalEl = document.getElementById('wfTotalLiftValue');
-      const initEl = document.getElementById('wfInitiativeLiftValue');
-      const summaryLabel = document.getElementById('wfSummaryLabel');
       const readoutTotalEl = document.getElementById('wfReadoutTotal');
       const readoutInitEl = document.getElementById('wfReadoutInitiative');
+      const readoutInitCardEl = document.getElementById('wfReadoutInitCard');
       const evalMetaEl = document.getElementById('wfEvalWindowMeta');
       const horizonNoteEl = document.getElementById('wfWaterfallHorizonNote');
       const timelineMetaEl = document.getElementById('wfTimelineMeta');
       const timelineDescEl = document.getElementById('wfTimelineDesc');
       const initSwatchEl = document.getElementById('wfTimelineInitSwatch');
 
-      if (summaryLabel) summaryLabel.innerText = `Revenue Total Lift (${row.horizon})`;
-      if (totalEl) totalEl.innerText = `${totalLift >= 0 ? '+' : ''}${totalLift.toFixed(dec)}%`;
-      if (initEl) {
-        initEl.innerText = `${initLift >= 0 ? '+' : ''}${initLift.toFixed(dec)}%`;
-        initEl.className = `text-base font-bold font-mono tabular-nums ${initLift >= 0 ? 'text-emerald-300' : 'text-rose-300'}`;
-      }
-      if (readoutTotalEl) readoutTotalEl.innerText = `${totalLift >= 0 ? '+' : ''}${totalLift.toFixed(dec)}%`;
+      if (readoutTotalEl) readoutTotalEl.innerText = `${totalLift >= 0 ? '+' : ''}${totalLift.toFixed(2)}%`;
       if (readoutInitEl) {
-        readoutInitEl.innerText = `${initLift >= 0 ? '+' : ''}${initLift.toFixed(dec)}%`;
-        readoutInitEl.className = `font-mono font-bold tabular-nums ml-1 ${initLift >= 0 ? 'text-dt-emerald' : 'text-rose-700'}`;
+        readoutInitEl.innerText = `${initLift >= 0 ? '+' : ''}${initLift.toFixed(2)}%`;
+        readoutInitEl.className = `font-mono text-sm font-extrabold tabular-nums ${initLift >= 0 ? 'text-dt-emerald' : 'text-rose-700'}`;
+      }
+      if (readoutInitCardEl) {
+        readoutInitCardEl.className = `h-10 rounded-md px-3.5 flex items-center justify-between gap-2 text-xs shadow-xs border ${initLift >= 0 ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`;
       }
       const tl = getTimelineProfileForModel(selectedWfModel);
-      if (evalMetaEl) evalMetaEl.innerText = `Sales Lift Breakdown \u00B7 ${row.badge} \u00B7 MAPE < 5%`;
+      if (evalMetaEl) evalMetaEl.innerText = 'Sales Lift Breakdown';
       if (horizonNoteEl) horizonNoteEl.innerText = `${row.horizon} Evaluation Average`;
       if (timelineMetaEl) timelineMetaEl.innerText = `${tl.weekCount}-Week Trajectory (Wk 1\u2013Wk ${tl.weekCount})`;
       if (timelineDescEl) {
-        timelineDescEl.innerText = `Stacked factor revenue contributions and weekly BSTS lift for ${selectedWfModel} across its ${tl.weekCount}-week evaluation trajectory (MPP: 27 Weeks \u00B7 DC & P&P: 13 Weeks).`;
+        timelineDescEl.innerText = selectedWfModel === 'Combined Lift of 3 Initiatives'
+          ? 'Combined weekly sales lift summing Overall Multi Price Point + Dedicated Cashier + Paint & Powder across their shared 3-month (13-week) evaluation timeline.'
+          : `Weekly factor sales lift lines and net total lift for ${selectedWfModel} across its ${tl.weekCount}-week evaluation timeline (${row.horizon}).`;
       }
       if (initSwatchEl) {
-        initSwatchEl.className = `w-2.5 h-2.5 rounded-sm inline-block ${initLift >= 0 ? 'bg-[#5B9A77]' : 'bg-[#C47C88]'}`;
+        initSwatchEl.className = `w-3.5 h-0.5 inline-block ${initLift >= 0 ? 'bg-[#5B9A77]' : 'bg-[#C47C88]'}`;
       }
 
       if (charts.liftWaterfall) {
@@ -2136,7 +2273,7 @@
         charts.liftTimeline.data.datasets[2].data = tl.unexpSeries;
         charts.liftTimeline.data.datasets[3].data = tl.initSeries;
         charts.liftTimeline.data.datasets[3].borderColor = initLift >= 0 ? '#5B9A77' : '#C47C88';
-        charts.liftTimeline.data.datasets[3].backgroundColor = initLift >= 0 ? 'rgba(91, 154, 119, 0.25)' : 'rgba(196, 124, 136, 0.25)';
+        charts.liftTimeline.data.datasets[3].backgroundColor = initLift >= 0 ? '#5B9A77' : '#C47C88';
         charts.liftTimeline.data.datasets[4].data = tl.totalSeries;
         charts.liftTimeline.update();
       }
@@ -2145,9 +2282,18 @@
     }
 
     function updateTopOpportunitiesTable(modelKey) {
-      const base = prelimBstsResults[modelKey] || prelimBstsResults['Legacy to Dollar Tree Plus'];
-      const cfg = capitalRecommendationByModel[modelKey] || { isEmpiricalCells: true };
-      const breakdown = programClusterZoneBreakdowns[modelKey];
+      const isCombined = modelKey === 'Combined Lift of 3 Initiatives';
+      const noteBarEl = document.getElementById('capexCombinedNoteBar');
+      const overrideSelEl = document.getElementById('capexModelOverrideSelect');
+      if (noteBarEl) noteBarEl.classList.toggle('hidden', !isCombined);
+      if (overrideSelEl && overrideSelEl.value !== selectedTopOppFallbackModel) {
+        overrideSelEl.value = selectedTopOppFallbackModel;
+      }
+
+      const effectiveKey = isCombined ? selectedTopOppFallbackModel : modelKey;
+      const base = prelimBstsResults[effectiveKey] || prelimBstsResults['Legacy to Dollar Tree Plus'];
+      const cfg = capitalRecommendationByModel[effectiveKey] || { isEmpiricalCells: true };
+      const breakdown = programClusterZoneBreakdowns[effectiveKey];
 
       let enrichedCombos = [];
       if (breakdown && breakdown.cells && cfg.isEmpiricalCells) {
@@ -2158,7 +2304,6 @@
             clusterId: cell.cluster,
             zone: cell.zone,
             stores: cell.stores || 0,
-            waves: cell.waves || 0,
             arch,
             comboLiftPct
           };
@@ -2169,23 +2314,23 @@
           const arch = archetypesData.find(a => a.id === c.clusterId) || archetypesData[0];
           const clusterOffset = offsets[c.clusterId] ? offsets[c.clusterId].revOffset : 0;
           const comboLiftPct = Number((base.Revenue + clusterOffset + c.zoneBonus).toFixed(2));
-          return { ...c, arch, stores: c.stores || 0, waves: c.waves || 0, comboLiftPct };
+          return { ...c, arch, stores: c.stores || 0, comboLiftPct };
         }).sort((a, b) => b.comboLiftPct - a.comboLiftPct);
       }
 
       const nameEl = document.getElementById('wfCapexModelName');
       const tbody = document.getElementById('capexTopTableBody');
-      if (nameEl) nameEl.innerText = modelKey;
+      if (nameEl) nameEl.innerText = isCombined ? `${effectiveKey} (Individual Initiative View)` : effectiveKey;
       if (!tbody) return;
 
       tbody.innerHTML = enrichedCombos.map((c, idx) => {
         const isPos = c.comboLiftPct >= 0;
         const pctStr = `${isPos ? '+' : ''}${c.comboLiftPct.toFixed(2)}%`;
         const storeLabel = c.stores > 0
-          ? `<span class="font-bold text-slate-900">${c.stores.toLocaleString()}</span> <span class="text-[11px] font-normal text-slate-500">(${c.waves}w)</span>`
+          ? `<span class="font-bold text-slate-900">${c.stores.toLocaleString()}</span>`
           : '&mdash;';
         return `
-          <tr onclick="jumpFromOpportunityRow('${modelKey.replace(/'/g, "\\'")}', ${c.clusterId}, ${c.zone})" class="cursor-pointer hover:bg-emerald-50/40 transition-colors ${idx === 0 ? 'bg-emerald-50/20' : ''}">
+          <tr onclick="jumpFromOpportunityRow('${effectiveKey.replace(/'/g, "\\'")}', ${c.clusterId}, ${c.zone})" class="cursor-pointer hover:bg-emerald-50/40 transition-colors ${idx === 0 ? 'bg-emerald-50/20' : ''}">
             <td class="py-3 px-4 font-mono font-bold ${idx === 0 ? 'text-dt-emerald' : 'text-slate-600'}">#${idx + 1}${idx === 0 ? ' Top' : ''}</td>
             <td class="py-3 px-4 font-semibold text-slate-900">Cohort ${c.clusterId}: ${c.arch.name}</td>
             <td class="py-3 px-4 text-slate-700 font-medium">Zone ${c.zone} (${usZoneNames[c.zone] || ''})</td>
@@ -2293,9 +2438,10 @@
       const isOverallMppCluster = selectedClusterModel === 'Overall Multi Price Point';
       selectedClusterMetric = 'Revenue';
 
-      const modelOptions = Object.keys(prelimBstsResults).map(m =>
-        `<option value="${m}" ${m === selectedClusterModel ? 'selected' : ''}>${m}</option>`
-      ).join('');
+      const modelOptions = Object.keys(prelimBstsResults)
+        .filter(m => m !== 'Combined Lift of 3 Initiatives')
+        .map(m => `<option value="${m}" ${m === selectedClusterModel ? 'selected' : ''}>${m}</option>`)
+        .join('');
 
       const liftRows = getClusterLiftRows(selectedClusterModel);
       const metricMeta = { prop: 'rev', label: 'Revenue Lift' };
@@ -2303,7 +2449,7 @@
       const dataBasisNote = isOverallMppCluster
         ? 'Revenue Cohort Lifts: Store-Weighted Average Across All 5 MPP Models'
         : (empiricalModelObj
-          ? 'Revenue Cohort Lifts: Store-Weighted Empirical Waves'
+          ? 'Revenue Cohort Lifts: Store-Weighted Test Store Reads'
           : 'Revenue Cohort Lifts: Preliminary Model Read');
 
       const tilesHtml = archetypesData.map(arch => {
@@ -2316,7 +2462,7 @@
         const valCls = isSelected
           ? (isEmpty ? 'text-slate-300' : (pos ? 'text-emerald-200' : 'text-rose-200'))
           : (isEmpty ? 'text-slate-400' : (pos ? 'text-dt-emerald' : 'text-rose-700'));
-        const valDisplay = isEmpty ? '&mdash; (0w)' : `${pos ? '+' : ''}${liftVal.toFixed(2)}%`;
+        const valDisplay = isEmpty ? '&mdash; (0 stores)' : `${pos ? '+' : ''}${liftVal.toFixed(2)}%`;
         const testStoresDisplay = cEmp ? cEmp.stores.toLocaleString() : '0';
 
         return `
@@ -2359,7 +2505,7 @@
       container.innerHTML = `
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Store Cohort Archetype Profiles &amp; LCA Inspector</h2>
+            <h2 class="text-base font-bold text-slate-900">Store Cohort Profiles &amp; Store Mix</h2>
             <p class="text-xs text-slate-500 mt-0.5">
               ${dataBasisNote} &middot; 7,569 Cohort Stores &middot; Select a cohort tile to inspect its profile
             </p>
@@ -2381,14 +2527,14 @@
         <div class="bg-white rounded-lg border border-slate-200 p-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Selected LCA Cohort Inspector</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Selected Store Cohort</div>
               <h3 class="text-lg font-bold text-slate-900 mt-0.5">${arch.title}</h3>
               <p class="text-xs text-slate-600 mt-1 max-w-3xl leading-relaxed">${arch.desc}</p>
             </div>
             <button type="button" onclick="toggleClusterArchetypeDetails()" aria-expanded="${isArchetypeDetailsOpen ? 'true' : 'false'}" class="shrink-0 text-left px-4 py-3 rounded-lg border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/80 transition-colors flex items-center gap-3">
               <div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Weighted Tier Basis</div>
-                <div class="text-xs font-bold text-slate-900">Exact LCA Bucket Probability Distributions (%)</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Cohort Composition</div>
+                <div class="text-xs font-bold text-slate-900">Store Mix Breakdown Across Key Tiers (%)</div>
               </div>
               <span class="w-7 h-7 rounded bg-white border border-emerald-200 text-emerald-800 flex items-center justify-center text-xs">
                 <i class="fa-solid ${isArchetypeDetailsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}"></i>
@@ -2534,7 +2680,7 @@
       const modelKey = getActiveDeepDiveModelKey();
       const modelRow = prelimBstsResults[modelKey];
       const mppFunnelRows = poolFunnelRows.filter(r =>
-        r.model !== 'Dedicated Cashier (Overall)' && r.model !== 'Paint & Powder (Overall)'
+        r.model !== 'Dedicated Cashier' && r.model !== 'Paint & Powder'
       );
       const funnelRow = modelKey === 'Overall Multi Price Point'
         ? {
@@ -2547,13 +2693,15 @@
           }
         : poolFunnelRows.find(r => r.model === modelKey);
 
-      // Update sub-tabs
+      // Update top-right program tiles (depicts selected heading cleanly)
       ['mpp', 'dc', 'pp'].forEach(k => {
         const btn = document.getElementById(`initTab-${k}`);
         if (!btn) return;
-        btn.className = k === activeInitiative
-          ? 'px-3.5 py-2 text-xs font-semibold rounded transition-colors bg-dt-emerald text-white'
-          : 'px-3.5 py-2 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900';
+        const isSel = k === activeInitiative;
+        btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        btn.className = isSel
+          ? 'px-3.5 py-2 text-xs font-bold rounded-md border transition-all bg-dt-emerald text-white border-dt-emerald shadow-xs flex items-center gap-1.5'
+          : 'px-3.5 py-2 text-xs font-semibold rounded-md border transition-all bg-white text-slate-600 border-slate-300 hover:border-dt-emerald hover:text-slate-900 flex items-center gap-1.5';
       });
 
       document.getElementById('initSectionEyebrow').innerText = meta.eyebrow;
@@ -2568,8 +2716,8 @@
       // 4-Card Headline Lift Strip (Revenue-only for combined Overall Multi Price Point)
       const isOverallMpp = modelKey === 'Overall Multi Price Point';
       const empHeadlineInfo = programClusterZoneBreakdowns[modelKey];
-      const empStoresHeadline = empHeadlineInfo ? ` \u00B7 ${empHeadlineInfo.totalStores.toLocaleString()} Stores` : '';
-      document.getElementById('initHeadlineLabel').innerText = `Overall Model Read \u00B7 ${modelKey} (${modelRow.horizon}${empStoresHeadline} \u00B7 ${modelRow.waves} Waves)`;
+      const empStoresHeadline = empHeadlineInfo ? ` \u00B7 ${empHeadlineInfo.totalStores.toLocaleString()} Test Stores` : '';
+      document.getElementById('initHeadlineLabel').innerText = `Model results \u00B7 ${modelKey} (${modelRow.horizon}${empStoresHeadline})`;
       const headlineBasisEl = document.getElementById('initHeadlineBasis');
       if (headlineBasisEl) {
         headlineBasisEl.innerText = isOverallMpp
@@ -2587,9 +2735,9 @@
         ? [{ key: 'Revenue', label: 'Revenue Lift', val: modelRow.Revenue, sub: 'Combined Weighted Average (5 MPP Models)' }]
         : [
             { key: 'Revenue', label: 'Revenue Lift', val: modelRow.Revenue, sub: 'Total Sales Impact' },
-            { key: 'Transactions', label: 'Transactions Lift', val: modelRow.Transactions, sub: 'Customer Traffic (pp)' },
-            { key: 'UPT', label: 'UPT Lift', val: modelRow.UPT, sub: 'Units Per Transaction (pp)' },
-            { key: 'AUR', label: 'AUR Lift', val: modelRow.AUR, sub: 'Average Unit Retail (pp)' }
+            { key: 'Transactions', label: 'Transactions Lift', val: modelRow.Transactions, sub: 'Customer Traffic (%)' },
+            { key: 'UPT', label: 'UPT Lift', val: modelRow.UPT, sub: 'Units Per Transaction (%)' },
+            { key: 'AUR', label: 'AUR Lift', val: modelRow.AUR, sub: 'Average Unit Retail (%)' }
           ];
       const headlineStripEl = document.getElementById('initHeadlineStrip');
       headlineStripEl.className = isOverallMpp
@@ -2597,14 +2745,11 @@
         : 'grid grid-cols-2 lg:grid-cols-4 gap-4';
       headlineStripEl.innerHTML = metricsList.map(m => {
         const isPos = m.val >= 0;
-        const isRev = m.key === 'Revenue';
-        const mDec = isRev ? (modelRow.precision || 2) : (modelRow.ppPrecision || 4);
-        const unitSuffix = isRev ? '%' : ' pp';
         return `
           <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${m.label}</div>
             <div class="text-2xl font-extrabold font-mono tabular-nums mt-1 ${isPos ? 'text-dt-emerald' : 'text-rose-700'}">
-              ${isPos ? '+' : ''}${m.val.toFixed(mDec)}${unitSuffix}
+              ${isPos ? '+' : ''}${m.val.toFixed(2)}%
             </div>
             <div class="text-xs text-slate-500 mt-0.5">${m.sub}</div>
           </div>
@@ -2640,7 +2785,7 @@
         const badgeLiftEl = document.getElementById('overallMppTotalLiftBadge');
         const badgeStoresEl = document.getElementById('overallMppTotalStoresBadge');
         if (badgeLiftEl) badgeLiftEl.innerText = `${modelRow.Revenue >= 0 ? '+' : ''}${modelRow.Revenue.toFixed(2)}%`;
-        if (badgeStoresEl && overallEmp) badgeStoresEl.innerText = `${overallEmp.totalStores.toLocaleString()} Stores \u00B7 ${overallEmp.totalWaves} Waves`;
+        if (badgeStoresEl && overallEmp) badgeStoresEl.innerText = `${overallEmp.totalStores.toLocaleString()} Test Stores`;
         if (tbodyEl && overallEmp) {
           tbodyEl.innerHTML = archetypesData.map(arch => {
             const c = overallEmp.clusters[arch.id];
@@ -2650,7 +2795,6 @@
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-3 px-4 font-mono font-bold text-slate-700">${c ? c.code : 'c0' + arch.id}</td>
                 <td class="py-3 px-4 font-semibold text-slate-900">Cohort ${arch.id}: ${arch.name}</td>
-                <td class="py-3 px-4 text-right font-mono tabular-nums text-slate-600">${c ? c.waves : 0}</td>
                 <td class="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900">${c ? c.stores.toLocaleString() : 0}</td>
                 <td class="py-3 px-4 text-right font-mono tabular-nums font-bold ${isPos ? 'text-dt-emerald' : 'text-rose-700'}">${isPos ? '+' : ''}${rev.toFixed(2)}%</td>
               </tr>
@@ -2662,7 +2806,6 @@
           tfootEl.innerHTML = `
             <tr class="bg-slate-100 border-t-2 border-slate-300 font-mono tabular-nums text-xs font-bold text-slate-900">
               <td class="py-3 px-4 font-sans" colspan="2">All Cohorts Combined (Store-Weighted Average)</td>
-              <td class="py-3 px-4 text-right">${overallEmp.totalWaves}</td>
               <td class="py-3 px-4 text-right">${overallEmp.totalStores.toLocaleString()}</td>
               <td class="py-3 px-4 text-right ${totPos ? 'text-emerald-800' : 'text-rose-800'}">${totPos ? '+' : ''}${modelRow.Revenue.toFixed(2)}%</td>
             </tr>
@@ -2670,12 +2813,9 @@
         }
       } else {
         const testPoolStr = (funnelRow && funnelRow.testRaw !== null) ? `${funnelRow.testRaw.toLocaleString()} Stores` : '—';
-        const finalReadyStr = (funnelRow && funnelRow.testReady !== null) ? `${funnelRow.testReady.toLocaleString()} Stores` : '—';
+        const finalReadyStr = (funnelRow && funnelRow.testReady !== null) ? `${funnelRow.testReady.toLocaleString()} Test Stores` : '—';
         const preGatePct = (funnelRow && funnelRow.testRaw && funnelRow.testReady)
-          ? `${funnelRow.modelReadyBeforeGate.toLocaleString()} pre-gate \u00B7 ${((funnelRow.testReady / funnelRow.testRaw) * 100).toFixed(1)}% of pool`
-          : 'Post-MAPE < 5% Pass Gate';
-        const waveSubStr = (funnelRow && funnelRow.ctrlReady)
-          ? `${funnelRow.ratio} Donor Ratio (${funnelRow.ctrlReady.toLocaleString()} Ctrl)`
+          ? `${((funnelRow.testReady / funnelRow.testRaw) * 100).toFixed(1)}% survival (Post-MAPE < 5% gate)`
           : 'Post-MAPE < 5% Pass Gate';
         document.getElementById('initCohortScopeGrid').innerHTML = `
           <div class="p-3.5 rounded bg-slate-50 border border-slate-200">
@@ -2683,21 +2823,62 @@
             <div class="text-xs font-bold text-slate-900 mt-1">${modelKey}</div>
           </div>
           <div class="p-3.5 rounded bg-slate-50 border border-slate-200">
-            <div class="text-[11px] text-slate-500 uppercase font-semibold">Test Pool (Initial)</div>
+            <div class="text-[11px] text-slate-500 uppercase font-semibold">Initial Test Pool</div>
             <div class="text-sm font-bold font-mono tabular-nums text-slate-900 mt-1">${testPoolStr}</div>
             <div class="text-[11px] text-slate-500 mt-0.5">Before qualification rules</div>
           </div>
           <div class="p-3.5 rounded bg-emerald-50/50 border border-emerald-200">
-            <div class="text-[11px] text-emerald-900 uppercase font-semibold">Final Stores Ready for Model</div>
+            <div class="text-[11px] text-emerald-900 uppercase font-semibold">Final Test Stores Ready for Model</div>
             <div class="text-sm font-bold font-mono tabular-nums text-dt-emerald mt-1">${finalReadyStr}</div>
             <div class="text-[11px] text-emerald-800 mt-0.5">${preGatePct}</div>
           </div>
-          <div class="p-3.5 rounded bg-slate-50 border border-slate-200">
-            <div class="text-[11px] text-slate-500 uppercase font-semibold">Qualifying Waves</div>
-            <div class="text-sm font-bold font-mono tabular-nums text-slate-900 mt-1">${modelRow.waves} Waves</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">${waveSubStr}</div>
-          </div>
         `;
+
+        // Simple Store Reduction Funnel by Rules for Selected Model
+        const funnelWrapEl = document.getElementById('initCohortScopeFunnel');
+        if (funnelWrapEl && funnelRow && funnelRow.testRaw) {
+          const steps = [
+            { label: 'Initial Test Pool', count: funnelRow.testRaw, color: 'bg-slate-400', textCls: 'text-slate-800' },
+            { label: 'After Rule 1 · Initiative Isolation', count: funnelRow.afterRule1, color: 'bg-slate-500', textCls: 'text-slate-800' },
+            { label: 'After Rule 2 · Positive Weekly Sales', count: funnelRow.afterRule2, color: 'bg-slate-600', textCls: 'text-slate-800' },
+            { label: 'After Rule 3 · 3-Mi MPP Proximity', count: funnelRow.afterRule3, color: 'bg-teal-600', textCls: 'text-slate-900' },
+            { label: 'After Rule 4 · 3-Mi Store Events', count: funnelRow.afterRule4, color: 'bg-teal-700', textCls: 'text-slate-900' },
+            { label: 'Model Ready (Pre-Gate)', count: funnelRow.modelReadyBeforeGate, color: 'bg-emerald-600', textCls: 'text-emerald-950' },
+            { label: 'Final Model Test Stores (MAPE < 5%)', count: funnelRow.testReady, color: 'bg-dt-emerald', textCls: 'text-dt-emerald', isFinal: true }
+          ];
+          const baseCnt = funnelRow.testRaw;
+          const survPct = ((funnelRow.testReady / baseCnt) * 100).toFixed(1);
+          funnelWrapEl.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="text-xs font-bold text-slate-800">Test Store Reduction Funnel &mdash; ${modelKey}</div>
+              <div class="text-[11px] font-mono font-bold text-dt-emerald">${funnelRow.testReady.toLocaleString()} / ${baseCnt.toLocaleString()} stores retained (${survPct}%)</div>
+            </div>
+            <div class="space-y-2">
+              ${steps.map((st, idx) => {
+                const pct = (st.count / baseCnt) * 100;
+                const prev = idx === 0 ? st.count : steps[idx - 1].count;
+                const drop = prev - st.count;
+                const barW = Math.max(pct, 3.5);
+                return `
+                  <div class="grid grid-cols-12 items-center gap-3 ${st.isFinal ? 'bg-emerald-50/70 border border-emerald-200 rounded px-2 py-1.5' : 'px-1 py-0.5'}">
+                    <div class="col-span-5 sm:col-span-4 text-[11px] font-semibold ${st.isFinal ? 'text-emerald-950 font-bold' : 'text-slate-700'} truncate" title="${st.label}">${st.label}</div>
+                    <div class="col-span-4 sm:col-span-5">
+                      <div class="w-full h-4 bg-white border border-slate-200/80 rounded overflow-hidden flex items-center px-0.5">
+                        <div class="h-2.5 ${st.color} rounded-xs transition-all duration-300" style="width: ${barW.toFixed(1)}%"></div>
+                      </div>
+                    </div>
+                    <div class="col-span-3 text-right font-mono tabular-nums text-[11px]">
+                      <span class="font-bold ${st.textCls}">${st.count.toLocaleString()}</span>
+                      <span class="text-slate-500 ml-1">(${pct.toFixed(0)}%${idx > 0 && drop > 0 ? `, <span class="text-rose-700">-${drop.toLocaleString()}</span>` : ''})</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (funnelWrapEl) {
+          funnelWrapEl.innerHTML = '';
+        }
 
         // Section 2 Filters (pre-fill if jumping from Top 3 row, else keep/reset to valid cohort & zone options)
         const clusterSel = document.getElementById('simClusterSelect');
@@ -2721,12 +2902,12 @@
       let totalLabelSuffix = '';
       if (empirical) {
         if (zoneVal === 'all') {
-          totalLabelSuffix = ` (${empirical.totalWaves}w \u00B7 ${empirical.totalStores.toLocaleString()} stores)`;
+          totalLabelSuffix = ` (${empirical.totalStores.toLocaleString()} test stores)`;
         } else {
           const zRow = empirical.zones[parseInt(zoneVal, 10)];
           totalLabelSuffix = zRow
-            ? ` (${zRow.waves}w \u00B7 ${zRow.stores.toLocaleString()} stores)`
-            : ' (0w \u00B7 0 stores)';
+            ? ` (${zRow.stores.toLocaleString()} test stores)`
+            : ' (0 test stores)';
         }
       }
 
@@ -2737,13 +2918,13 @@
           if (zoneVal === 'all') {
             const cRow = empirical.clusters[arch.id];
             suffix = cRow
-              ? ` (${cRow.waves}w \u00B7 ${cRow.stores.toLocaleString()} stores)`
-              : ' (0w \u00B7 0 stores)';
+              ? ` (${cRow.stores.toLocaleString()} test stores)`
+              : ' (0 test stores)';
           } else {
             const cell = empirical.cells[`${arch.id}-${zoneVal}`];
             suffix = cell
-              ? ` (${cell.waves}w \u00B7 ${cell.stores.toLocaleString()} stores)`
-              : ' (0w \u00B7 0 stores)';
+              ? ` (${cell.stores.toLocaleString()} test stores)`
+              : ' (0 test stores)';
           }
         }
         optionsHtml += `<option value="${arch.id}">Cohort ${arch.id}: ${arch.name}${suffix}</option>`;
@@ -2765,32 +2946,32 @@
       let totalLabelSuffix = '';
       if (empirical) {
         if (clusterVal === 'all') {
-          totalLabelSuffix = ` (${empirical.totalWaves}w \u00B7 ${empirical.totalStores.toLocaleString()} stores)`;
+          totalLabelSuffix = ` (${empirical.totalStores.toLocaleString()} test stores)`;
         } else {
           const cRow = empirical.clusters[parseInt(clusterVal, 10)];
           totalLabelSuffix = cRow
-            ? ` (${cRow.waves}w \u00B7 ${cRow.stores.toLocaleString()} stores)`
-            : ' (0w \u00B7 0 stores)';
+            ? ` (${cRow.stores.toLocaleString()} test stores)`
+            : ' (0 test stores)';
         }
       }
 
       let optionsHtml = `<option value="all">All Zones (Program Total${totalLabelSuffix})</option>`;
       for (let z = 1; z <= maxZone; z++) {
-        let waveSuffix = '';
+        let storeSuffix = '';
         if (empirical) {
           if (clusterVal === 'all') {
             const zRow = empirical.zones[z];
-            waveSuffix = zRow
-              ? ` (${zRow.waves}w \u00B7 ${zRow.stores.toLocaleString()} stores)`
-              : ' (0w \u00B7 0 stores)';
+            storeSuffix = zRow
+              ? ` (${zRow.stores.toLocaleString()} test stores)`
+              : ' (0 test stores)';
           } else {
             const cRow = empirical.cells[`${clusterVal}-${z}`];
-            waveSuffix = cRow
-              ? ` (${cRow.waves}w \u00B7 ${cRow.stores.toLocaleString()} stores)`
-              : ' (0w \u00B7 0 stores)';
+            storeSuffix = cRow
+              ? ` (${cRow.stores.toLocaleString()} test stores)`
+              : ' (0 test stores)';
           }
         }
-        optionsHtml += `<option value="${z}">Zone ${z} &mdash; ${usZoneNames[z] || ''}${waveSuffix}</option>`;
+        optionsHtml += `<option value="${z}">Zone ${z} &mdash; ${usZoneNames[z] || ''}${storeSuffix}</option>`;
       }
       zoneSel.innerHTML = optionsHtml;
 
@@ -2810,16 +2991,14 @@
       // Mode 1: Overall (All x All)
       if (isAllClusters && isAllZones) {
         const overallStores = empirical ? empirical.totalStores : (funnelRow ? funnelRow.testReady : 0);
-        const overallPrecision = metric === 'Revenue' ? (baseModel.precision || 2) : (baseModel.ppPrecision || 4);
         return {
           mode: 'Overall',
           hasData: true,
           liftPct: baseModel[metric],
-          waves: baseModel.waves,
           stores: overallStores,
-          precision: overallPrecision,
-          unitSuffix: metric === 'Revenue' ? '%' : ' pp',
-          basisNote: 'Overall Program Model Read',
+          precision: 2,
+          unitSuffix: '%',
+          basisNote: 'Model results',
           availableZonesNote: ''
         };
       }
@@ -2830,16 +3009,15 @@
         const cObj = empirical ? empirical.clusters[cId] : null;
         if (empirical && !cObj) {
           const availableCohorts = Object.keys(empirical.clusters)
-            .map(k => `Cohort ${k} (${empirical.clusters[k].waves}w, ${empirical.clusters[k].stores} stores)`)
+            .map(k => `Cohort ${k} (${empirical.clusters[k].stores} test stores)`)
             .join(', ') || 'None';
           return {
             mode: 'Cohort Total',
             hasData: false,
             liftPct: 0,
-            waves: 0,
             stores: 0,
             precision: 2,
-            basisNote: `No Tested Waves in Cohort ${cId}`,
+            basisNote: `No Test Stores in Cohort ${cId}`,
             availableZonesNote: availableCohorts
           };
         }
@@ -2848,7 +3026,6 @@
             mode: 'Cohort Total',
             hasData: true,
             liftPct: cObj[fieldKey],
-            waves: cObj.waves,
             stores: cObj.stores || 0,
             precision: 2,
             basisNote: `Exact Cohort Total (Cohort ${cId})`,
@@ -2863,7 +3040,6 @@
           mode: 'Cohort Total',
           hasData: true,
           liftPct: Number((baseModel[metric] + off[offKey]).toFixed(2)),
-          waves: cObj ? cObj.waves : Math.max(1, Math.round(baseModel.waves * (archetypesData[cId - 1].stores / fleetBaselineData.stores))),
           stores: cObj ? (cObj.stores || 0) : 0,
           precision: 2,
           basisNote: `Model-Aligned Cohort Total (Cohort ${cId})`,
@@ -2877,16 +3053,15 @@
         const zObj = empirical ? empirical.zones[zId] : null;
         if (empirical && !zObj) {
           const availableZones = Object.keys(empirical.zones)
-            .map(k => `Zone ${k} (${empirical.zones[k].waves}w, ${empirical.zones[k].stores} stores)`)
+            .map(k => `Zone ${k} (${empirical.zones[k].stores} test stores)`)
             .join(', ') || 'None';
           return {
             mode: 'Zone Total',
             hasData: false,
             liftPct: 0,
-            waves: 0,
             stores: 0,
             precision: 2,
-            basisNote: `No Tested Waves in Zone ${zId}`,
+            basisNote: `No Test Stores in Zone ${zId}`,
             availableZonesNote: availableZones
           };
         }
@@ -2895,7 +3070,6 @@
             mode: 'Zone Total',
             hasData: true,
             liftPct: zObj[fieldKey],
-            waves: zObj.waves,
             stores: zObj.stores || 0,
             precision: 2,
             basisNote: `Exact Zone Total (Zone ${zId})`,
@@ -2907,7 +3081,6 @@
           mode: 'Zone Total',
           hasData: true,
           liftPct: Number((baseModel[metric] + zoneShift).toFixed(2)),
-          waves: zObj ? zObj.waves : Math.max(1, Math.round(baseModel.waves / 9)),
           stores: zObj ? (zObj.stores || 0) : 0,
           precision: 2,
           basisNote: `Model-Aligned Zone Total (Zone ${zId})`,
@@ -2922,16 +3095,15 @@
       if (empirical && !cell) {
         const available = Object.values(empirical.cells)
           .filter(x => x.cluster === cId)
-          .map(x => `Zone ${x.zone} (${x.waves}w, ${x.stores} stores)`)
+          .map(x => `Zone ${x.zone} (${x.stores} test stores)`)
           .join(', ') || 'None';
         return {
           mode: 'Cohort × Zone Cell',
           hasData: false,
           liftPct: 0,
-          waves: 0,
           stores: 0,
           precision: 2,
-          basisNote: `No Tested Waves in Cohort ${cId} \u00D7 Zone ${zId}`,
+          basisNote: `No Test Stores in Cohort ${cId} \u00D7 Zone ${zId}`,
           availableZonesNote: available
         };
       }
@@ -2940,7 +3112,6 @@
           mode: 'Cohort × Zone Cell',
           hasData: true,
           liftPct: cell[fieldKey],
-          waves: cell.waves,
           stores: cell.stores || 0,
           precision: 2,
           basisNote: `Exact Cohort \u00D7 Zone Read (Cohort ${cId} \u00D7 Zone ${zId})`,
@@ -2998,13 +3169,15 @@
             y: {
               grid: { color: '#F1F5F9' },
               ticks: {
+                stepSize: 1,
                 callback(v) {
-                  return (v > 0 ? '+' : '') + Number(v).toFixed(1) + '%';
+                  const n = Math.round(v) || 0;
+                  return (n > 0 ? '+' : '') + n + '%';
                 },
                 font: { family: 'JetBrains Mono', size: 10 },
                 color: '#64748B'
               },
-              title: { display: true, text: 'Revenue Lift vs. Baseline (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
+              title: { display: true, text: 'Sales Lift (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
             }
           }
         }
@@ -3065,15 +3238,14 @@
       const clusterTitle = isAllClusters ? 'All Cohorts' : `Cohort ${cId} (${arch.name})`;
       const zoneTitle = isAllZones ? 'All Zones' : `Zone ${zId} (${usZoneNames[zId] || ''})`;
       const storeWord = read.stores === 1 ? 'Store' : 'Stores';
-      const waveWord = read.waves === 1 ? 'Wave' : 'Waves';
 
       document.getElementById('simDataSourceText').innerText = read.hasData
         ? `Read Mode: ${read.mode} \u00B7 ${read.basisNote} (${read.stores.toLocaleString()} Test ${storeWord})`
         : `Read Mode: ${read.mode} \u00B7 ${read.basisNote}`;
       document.getElementById('simSelectionHeader').innerText = `${modelKey} \u00B7 ${clusterTitle} \u00B7 ${zoneTitle} \u00B7 Revenue Lift`;
       document.getElementById('simWindowMeta').innerText = read.hasData
-        ? `${read.stores.toLocaleString()} Test ${storeWord} \u00B7 ${read.waves} ${waveWord}`
-        : '0 Test Stores \u00B7 0 Waves';
+        ? `${read.stores.toLocaleString()} Test ${storeWord}`
+        : '0 Test Stores';
 
       const phaseSeed = (cId * 2 + zId) % 12;
       const periodHeaderEl = document.getElementById('simTablePeriodColHeader');
@@ -3086,7 +3258,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="2" class="py-8 px-4 text-center font-sans bg-amber-50/40">
-              <div class="text-xs font-bold text-amber-900">0 qualifying waves (0 test stores) observed for ${modelKey} in ${scopeLabel}.</div>
+              <div class="text-xs font-bold text-amber-900">0 test stores observed for ${modelKey} in ${scopeLabel}.</div>
               <div class="text-xs text-slate-600 mt-1">Available tested scope: <span class="font-mono font-semibold text-slate-900">${read.availableZonesNote}</span></div>
             </td>
           </tr>
@@ -3097,9 +3269,6 @@
       }
 
       const weeklyData = getWeeklyTrajectorySeries(modelKey, clusterVal, zoneVal, read);
-      const unitSuffix = read.unitSuffix || '%';
-      const liftFormatted = `${read.liftPct >= 0 ? '+' : ''}${read.liftPct.toFixed(read.precision)}${unitSuffix}`;
-      const liftColorOverall = read.liftPct >= 0 ? 'text-emerald-800' : 'text-rose-800';
 
       if (weeklyData) {
         // Weekly lift table removed when graph is active
@@ -3143,7 +3312,7 @@
         charts.bstsTrajectory.data.labels = weeklyData.labels;
         charts.bstsTrajectory.data.datasets[0].data = weeklyData.series;
         charts.bstsTrajectory.data.datasets[1].data = zeroSeries;
-        charts.bstsTrajectory.options.scales.y.title.text = 'Weekly Revenue Lift vs. Baseline (%)';
+        charts.bstsTrajectory.options.scales.y.title.text = 'Sales Lift (%)';
         charts.bstsTrajectory.update();
 
         if (titleEl) {
@@ -3160,7 +3329,6 @@
       } else if (showZoneSpotlight) {
         const isPosSpot = read.liftPct >= 0;
         const storeWordSpot = read.stores === 1 ? 'store' : 'stores';
-        const waveWordSpot = read.waves === 1 ? 'wave' : 'waves';
         if (zoneSpotCardEl) {
           zoneSpotCardEl.className = isPosSpot
             ? 'rounded-lg border-2 border-emerald-200 bg-emerald-50/40 px-6 py-7 text-center space-y-2'
@@ -3174,7 +3342,7 @@
           zoneSpotValEl.className = `text-4xl font-extrabold font-mono tabular-nums ${isPosSpot ? 'text-dt-emerald' : 'text-rose-700'}`;
         }
         if (zoneSpotMetaEl) {
-          zoneSpotMetaEl.innerText = `Based on ${read.stores.toLocaleString()} test ${storeWordSpot} across ${read.waves} qualifying ${waveWordSpot}`;
+          zoneSpotMetaEl.innerText = `Based on ${read.stores.toLocaleString()} test ${storeWordSpot}`;
         }
       }
 
@@ -3185,12 +3353,12 @@
           avgLiftEl.className = 'text-2xl font-extrabold font-mono tabular-nums mt-1 text-slate-400';
         }
         if (avgPctEl) {
-          avgPctEl.innerText = '0 test stores \u00B7 0 waves';
+          avgPctEl.innerText = '0 test stores';
           avgPctEl.className = 'text-xs text-amber-800 font-medium mt-1';
         }
         if (wavesWrapEl) wavesWrapEl.className = 'p-4 rounded-lg bg-amber-50/70 border-2 border-amber-200 shadow-xs';
         if (wavesEl) {
-          wavesEl.innerText = '0 Stores \u00B7 0 Waves';
+          wavesEl.innerText = '0 Test Stores';
           wavesEl.className = 'text-2xl font-extrabold font-mono tabular-nums mt-1 text-amber-700';
         }
         if (cohortNoteEl) {
@@ -3216,10 +3384,9 @@
       }
 
       const storeWord = read.stores === 1 ? 'Store' : 'Stores';
-      const waveWord = read.waves === 1 ? 'Wave' : 'Waves';
       if (wavesWrapEl) wavesWrapEl.className = 'p-4 rounded-lg bg-emerald-50/70 border-2 border-emerald-200 shadow-xs';
       if (wavesEl) {
-        wavesEl.innerText = `${read.stores.toLocaleString()} ${storeWord} \u00B7 ${read.waves} ${waveWord}`;
+        wavesEl.innerText = `${read.stores.toLocaleString()} Test ${storeWord}`;
         wavesEl.className = 'text-2xl font-extrabold font-mono tabular-nums mt-1 text-dt-emerald';
       }
       if (cohortNoteEl) {
@@ -3256,72 +3423,29 @@
       renderMethodologyTestControlView();
     }
 
-    function toggleMethRuleDropdown(ruleNum) {
-      expandedMethRules[ruleNum] = !expandedMethRules[ruleNum];
-      renderMethodologyTestControlView();
-    }
-
     function renderMethodologyTestControlView() {
       const activeRow = poolFunnelRows.find(r => r.model === selectedMethTestControlModel) || poolFunnelRows[0];
       const sel = document.getElementById('methTestControlModelSelect');
       if (sel) sel.value = activeRow.model;
 
-      // 1. Render 4 Rule Cards with inline dropdown beside each rule
+      // 1. Render 4 Rule Cards (selected model only, no per-rule All Models dropdown)
       const rulesContainer = document.getElementById('methRuleCardsContainer');
       if (rulesContainer) {
         rulesContainer.innerHTML = qualificationRulesMeta.map(rule => {
-          const isOpen = Boolean(expandedMethRules[rule.num]);
           const beforeVal = activeRow[rule.prevField];
           const afterVal = activeRow[rule.field];
           const dropCount = beforeVal - afterVal;
-          const allModelsRows = poolFunnelRows.map(r => {
-            const b = r[rule.prevField];
-            const a = r[rule.field];
-            const d = b - a;
-            const isSel = r.model === activeRow.model;
-            return `
-              <tr class="${isSel ? 'bg-emerald-50/70 font-semibold text-emerald-950' : 'text-slate-700'} cursor-pointer hover:bg-slate-100" onclick="selectMethTestControlModel('${r.model.replace(/'/g, "\\'")}')">
-                <td class="py-1.5 px-2 truncate max-w-[160px]">${r.model}</td>
-                <td class="py-1.5 px-2 text-right font-mono tabular-nums text-slate-500">${b.toLocaleString()}</td>
-                <td class="py-1.5 px-2 text-right font-mono tabular-nums text-rose-700">${d > 0 ? '-' + d.toLocaleString() : '0'}</td>
-                <td class="py-1.5 px-2 text-right font-mono tabular-nums font-bold">${a.toLocaleString()}</td>
-              </tr>
-            `;
-          }).join('');
 
           return `
-            <div class="rounded-lg border ${isOpen ? 'border-emerald-300 bg-white' : 'border-slate-200 bg-slate-50'} p-3.5 transition-colors">
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
               <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-slate-900">${rule.title}</div>
-                  <div class="text-[11px] font-mono tabular-nums text-slate-600 mt-0.5">
-                    Selected: <strong class="text-slate-900">${afterVal.toLocaleString()}</strong> stores
-                    <span class="text-rose-700 ml-1">(${dropCount > 0 ? '-' + dropCount.toLocaleString() : '0'})</span>
-                  </div>
+                <div class="text-xs font-bold text-slate-900">${rule.title}</div>
+                <div class="text-[11px] font-mono tabular-nums text-slate-600 shrink-0">
+                  <strong class="text-slate-900">${afterVal.toLocaleString()}</strong> stores
+                  <span class="text-rose-700 ml-1">(${dropCount > 0 ? '-' + dropCount.toLocaleString() : '0'})</span>
                 </div>
-                <button type="button" onclick="toggleMethRuleDropdown(${rule.num})" aria-expanded="${isOpen ? 'true' : 'false'}" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors">
-                  <span>All Models</span>
-                  <i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px] text-slate-500"></i>
-                </button>
               </div>
               <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">${rule.desc}</p>
-              ${isOpen ? `
-                <div class="mt-3 pt-2.5 border-t border-slate-200 overflow-x-auto">
-                  <table class="w-full text-left text-[11px] border-collapse">
-                    <thead>
-                      <tr class="text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                        <th class="py-1 px-2">Model</th>
-                        <th class="py-1 px-2 text-right font-mono">Before</th>
-                        <th class="py-1 px-2 text-right font-mono">Dropped</th>
-                        <th class="py-1 px-2 text-right font-mono">After</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                      ${allModelsRows}
-                    </tbody>
-                  </table>
-                </div>
-              ` : ''}
             </div>
           `;
         }).join('');

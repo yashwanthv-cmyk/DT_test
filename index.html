@@ -329,12 +329,12 @@
         <!-- ======================================================== -->
         <section id="view-initiatives" class="space-y-6 hidden">
 
-          <!-- Header & Top-Right Program Tiles -->
+          <!-- Header & Top-Left Program Tiles -->
           <div class="border-b border-slate-200 pb-5 space-y-3">
-            <div class="flex justify-end">
+            <div class="flex justify-start">
               <div class="inline-flex flex-wrap items-center gap-2" role="tablist" aria-label="Select Initiative Deep-Dive">
                 <button type="button" id="initTab-mpp" onclick="navigateTo('init', { initiative: 'mpp' })" aria-selected="true" class="px-3.5 py-2 text-xs font-bold rounded-md border transition-all bg-dt-emerald text-white border-dt-emerald shadow-xs flex items-center gap-1.5">
-                  <span>Multi-Price Point (MPP)</span>
+                  <span>Multi-Price Point</span>
                 </button>
                 <button type="button" id="initTab-dc" onclick="navigateTo('init', { initiative: 'dc' })" aria-selected="false" class="px-3.5 py-2 text-xs font-semibold rounded-md border transition-all bg-white text-slate-600 border-slate-300 hover:border-dt-emerald hover:text-slate-900 flex items-center gap-1.5">
                   <span>Dedicated Cashier</span>
@@ -346,11 +346,8 @@
             </div>
 
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald" id="initSectionEyebrow">Initiative Deep-Dive &middot; MPP</div>
-              <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1" id="initPageTitle">Multi-Price Point (MPP)</h1>
-              <p class="text-sm text-slate-600 mt-1 max-w-3xl" id="initPageSubtitle">
-                Cohort evaluation across all 5 MPP store conversion paths using 12 months pre-launch and 6 months post-launch Causal BSTS modeling.
-              </p>
+              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald" id="initSectionEyebrow">Initiative Deep-Dive &middot; Multi-Price Point</div>
+              <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1" id="initPageTitle">Multi-Price Point</h1>
             </div>
           </div>
 
@@ -358,8 +355,7 @@
           <div class="bg-white rounded-lg border border-slate-200 p-5 space-y-4">
             <div id="initModelSelectorRow" class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
               <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">MPP Conversion Model</div>
-                <div id="initModelSelectorSub" class="text-xs text-slate-600 mt-0.5">Switching transition models updates the 4-metric headline lift strip, cohort scope, and Cohort &times; Zone simulator below.</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Select the Model/Initiative</div>
               </div>
               <div class="w-full md:w-[440px]">
                 <select id="deepDiveMppModelSelect" onchange="selectDeepDiveMppModel(this.value)" class="w-full h-10 text-xs bg-white border border-slate-300 rounded px-3 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
@@ -387,17 +383,10 @@
 
           <!-- Section 1: Store Coverage & Rollout Footprint -->
           <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Section 1 &middot; Store Coverage &amp; Rollout Footprint</div>
-                <h2 class="text-base font-bold text-slate-900 mt-0.5" id="initCoverageTitle">Multi-Price Point 2024&ndash;2026 Deployment &amp; Active Cohort Scope</h2>
-              </div>
-              <div class="text-xs font-mono text-slate-600">Comparable US Fleet Base: 8,994 Stores</div>
+            <div class="pb-3 border-b border-slate-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Section 1 &middot; Store Coverage &amp; Rollout Footprint</div>
+              <h2 class="text-base font-bold text-slate-900 mt-0.5" id="initCoverageTitle">Multi-Price Point 2024&ndash;2026 Deployment &amp; Active Cohort Scope</h2>
             </div>
-
-            <p class="text-xs text-slate-600 leading-relaxed" id="initCadenceSummary">
-              Even 3-year rollout cadence (~2,000 stores annually), expanding from 2,167 stores (23%) in 2024 to 6,150 cumulative stores (66% fleet coverage) by 2026.
-            </p>
 
             <!-- 2024-2026 Rollout Cards -->
             <div id="initRolloutCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -416,14 +405,14 @@
             </div>
           </div>
 
-          <!-- Overall MPP Showcase: Cohort-Wise Revenue Lifts Only -->
+          <!-- Overall Multi-Price Point Showcase: Cohort-Wise Revenue Lifts Only -->
           <div id="initOverallMppCohortSection" class="bg-white rounded-lg border border-slate-200 p-6 space-y-5 hidden">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200">
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Overall Multi-Price Point &middot; Cohort-Wise Revenue Lifts</div>
-                <h2 class="text-base font-bold text-slate-900 mt-0.5">Weighted Average Revenue Lift by Store Cohort (All 5 MPP Models Combined)</h2>
+                <h2 class="text-base font-bold text-slate-900 mt-0.5">Weighted Average Revenue Lift by Store Cohort (All 5 Multi-Price Point Models Combined)</h2>
                 <p class="text-xs text-slate-500 mt-0.5">
-                  Store-weighted Revenue lift across the 6 LCA store cohorts. Transactions, UPT, AUR, and Cohort &times; Zone splits are available in the individual MPP models.
+                  Store-weighted Revenue lift across the 6 LCA store cohorts. Transactions, UPT, AUR, and Cohort &times; Zone splits are available in the individual Multi-Price Point models.
                 </p>
               </div>
               <div class="bg-slate-900 text-white px-4 py-2.5 rounded-lg shrink-0 flex items-center gap-4">
@@ -463,17 +452,8 @@
 
           <!-- Section 2: Lift Estimates by Store Cohort & Zone -->
           <div id="initSection2Simulator" class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200">
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Section 2 &middot; Lift Estimates by Store Cohort &amp; Zone</div>
-                <h2 class="text-base font-bold text-slate-900 mt-0.5">Cohort, Zone &amp; Overall Counterfactual Comparison</h2>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Automatically switches between Overall (All &times; All), Cohort Total (Cohort &times; All), Zone Total (All &times; Zone), and Cohort &times; Zone Cell Revenue reads.
-                </p>
-              </div>
-              <div id="simDataSourceText" class="text-xs font-semibold text-slate-800 font-mono">
-                Read Mode: Overall
-              </div>
+            <div class="pb-4 border-b border-slate-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Section 2 &middot; Lift Estimates by Store Cohort &amp; Zone</div>
             </div>
 
             <!-- 2 Dropdown Filters -->
@@ -575,17 +555,12 @@
               </div>
             </div>
 
-              <!-- 2 Highlighted KPI Summary Cards -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200">
+              <!-- Highlighted KPI Summary Card -->
+              <div class="pt-4 border-t border-slate-200">
                 <div id="bstsCardAvgLiftWrap" class="p-4 rounded-lg bg-emerald-50/70 border-2 border-emerald-200 shadow-xs">
                   <div class="text-xs font-bold uppercase tracking-wider text-emerald-900">Avg Revenue Lift (%)</div>
                   <div class="text-2xl font-extrabold text-dt-emerald font-mono tabular-nums mt-1" id="bstsCardAvgLift">+2.38%</div>
                   <div class="text-xs text-emerald-800 font-medium mt-1" id="bstsCardAvgPct">Evaluation Window Read</div>
-                </div>
-                <div id="bstsCardWavesWrap" class="p-4 rounded-lg bg-emerald-50/70 border-2 border-emerald-200 shadow-xs">
-                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-900" id="bstsCardPoolLabel">Tested Stores</div>
-                  <div class="text-2xl font-extrabold text-dt-emerald font-mono tabular-nums mt-1" id="bstsCardWaves">1,321 Test Stores</div>
-                  <div class="text-xs text-emerald-800 font-medium mt-1" id="bstsCardCohortNote">Overall &middot; Based on 1,321 test stores</div>
                 </div>
               </div>
           </div>
@@ -1275,14 +1250,12 @@
 
     const programCoverageMeta = {
       mpp: {
-        eyebrow: 'Initiative Deep-Dive · MPP',
-        title: 'Multi-Price Point (MPP)',
-        subtitle: 'Cohort evaluation across all 5 MPP store conversion paths using 12 months pre-launch and 6 months post-launch Causal BSTS modeling.',
-        cadence: 'Even deployment pacing across 3 years (~2,000 stores/year), expanding from 2,167 stores (23%) in 2024 to 6,150 cumulative stores (66% fleet coverage) by 2026.',
+        eyebrow: 'Initiative Deep-Dive · Multi-Price Point',
+        title: 'Multi-Price Point',
         rollout: [
-          { year: '2024 Rollout', stores: '2,167', share: '23% fleet' },
-          { year: '2025 Rollout', stores: '2,009', share: '22% fleet' },
-          { year: '2026 Rollout', stores: '1,974', share: '21% fleet' },
+          { year: '2024', stores: '2,167', share: '23% fleet' },
+          { year: '2025', stores: '2,009', share: '22% fleet' },
+          { year: '2026', stores: '1,974', share: '21% fleet' },
           { year: 'Cumulative Total', stores: '6,150', share: '66% of 8,994 fleet', highlight: true }
         ],
         maxZone: 9
@@ -1290,12 +1263,10 @@
       dc: {
         eyebrow: 'Initiative Deep-Dive · Dedicated Cashier',
         title: 'Dedicated Cashier',
-        subtitle: '3-month post-launch evaluation across 464 test stores with full empirical Revenue coverage across Cohort (c01–c06), Zone (z01–z09), and Cohort × Zone cells.',
-        cadence: 'Initial pilot of 400 stores (4%) in 2025 followed by a rapid fleet surge of 4,046 stores (43%) in 2026, totaling 4,446 stores (48% fleet coverage).',
         rollout: [
-          { year: '2024 Rollout', stores: '—', share: 'Not yet launched' },
-          { year: '2025 Pilot', stores: '400', share: '4% fleet' },
-          { year: '2026 Surge', stores: '4,046', share: '43% fleet' },
+          { year: '2024', stores: '—', share: 'Not yet launched' },
+          { year: '2025', stores: '400', share: '4% fleet' },
+          { year: '2026', stores: '4,046', share: '43% fleet' },
           { year: 'Cumulative Total', stores: '4,446', share: '48% of 8,994 fleet', highlight: true }
         ],
         maxZone: 9
@@ -1303,12 +1274,10 @@
       pp: {
         eyebrow: 'Initiative Deep-Dive · Paint & Powder',
         title: 'Paint & Powder',
-        subtitle: '3-month (12-week) post-launch evaluation across 344 test stores covering interior store refresh conversions across Cohort (c01–c06) and Zone (z01–z09).',
-        cadence: 'Zero deployments in 2024–2025; 100% of the 2,849 store interior refresh program (30% fleet coverage) executed across 2026 overnight conversions.',
         rollout: [
-          { year: '2024 Rollout', stores: '—', share: 'Not yet launched' },
-          { year: '2025 Rollout', stores: '—', share: 'Not yet launched' },
-          { year: '2026 Refresh', stores: '2,849', share: '30% fleet' },
+          { year: '2024', stores: '—', share: 'Not yet launched' },
+          { year: '2025', stores: '—', share: 'Not yet launched' },
+          { year: '2026', stores: '2,849', share: '30% fleet' },
           { year: 'Cumulative Total', stores: '2,849', share: '30% of 8,994 fleet', highlight: true }
         ],
         maxZone: 9
@@ -1885,7 +1854,7 @@
     function getInitiativeLabel(initKey) {
       if (initKey === 'dc') return 'Dedicated Cashier';
       if (initKey === 'pp') return 'Paint & Powder';
-      return 'MPP';
+      return 'Multi-Price Point';
     }
 
     // =========================================================================
@@ -2706,7 +2675,6 @@
 
       document.getElementById('initSectionEyebrow').innerText = meta.eyebrow;
       document.getElementById('initPageTitle').innerText = meta.title;
-      document.getElementById('initPageSubtitle').innerText = meta.subtitle;
 
       const modelRowEl = document.getElementById('initModelSelectorRow');
       const mppSelEl = document.getElementById('deepDiveMppModelSelect');
@@ -2721,18 +2689,12 @@
       const headlineBasisEl = document.getElementById('initHeadlineBasis');
       if (headlineBasisEl) {
         headlineBasisEl.innerText = isOverallMpp
-          ? 'Store-Weighted Average Across All 5 MPP Models'
+          ? 'Store-Weighted Average Across All 5 Multi-Price Point Models'
           : 'Revenue = Transactions \u00D7 UPT \u00D7 AUR';
-      }
-      const selectorSubEl = document.getElementById('initModelSelectorSub');
-      if (selectorSubEl) {
-        selectorSubEl.innerText = isOverallMpp
-          ? 'Combined store-weighted revenue lift and 2024\u20132026 rollout footprint across all 5 Multi-Price Point transition models.'
-          : 'Switching transition models updates the 4-metric headline lift strip, cohort scope, and Cohort \u00D7 Zone simulator below.';
       }
 
       const metricsList = isOverallMpp
-        ? [{ key: 'Revenue', label: 'Revenue Lift', val: modelRow.Revenue, sub: 'Combined Weighted Average (5 MPP Models)' }]
+        ? [{ key: 'Revenue', label: 'Revenue Lift', val: modelRow.Revenue, sub: 'Combined Weighted Average (5 Multi-Price Point Models)' }]
         : [
             { key: 'Revenue', label: 'Revenue Lift', val: modelRow.Revenue, sub: 'Total Sales Impact' },
             { key: 'Transactions', label: 'Transactions Lift', val: modelRow.Transactions, sub: 'Customer Traffic (%)' },
@@ -2760,7 +2722,6 @@
       document.getElementById('initCoverageTitle').innerText = isOverallMpp
         ? `${meta.title} 2024\u20132026 Deployment`
         : `${meta.title} 2024\u20132026 Deployment & Active Cohort Scope`;
-      document.getElementById('initCadenceSummary').innerText = meta.cadence;
       document.getElementById('initRolloutCards').innerHTML = meta.rollout.map(card => `
         <div class="p-4 rounded-lg border ${card.highlight ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
           <div class="text-[11px] font-bold uppercase tracking-wider ${card.highlight ? 'text-emerald-900' : 'text-slate-500'}">${card.year}</div>
@@ -2896,38 +2857,11 @@
     function refreshDeepDiveClusterOptions(modelKey, zoneVal = 'all', desiredCluster) {
       const clusterSel = document.getElementById('simClusterSelect');
       if (!clusterSel) return;
-      const empirical = programClusterZoneBreakdowns[modelKey];
       const prevCluster = desiredCluster !== undefined ? String(desiredCluster) : clusterSel.value;
 
-      let totalLabelSuffix = '';
-      if (empirical) {
-        if (zoneVal === 'all') {
-          totalLabelSuffix = ` (${empirical.totalStores.toLocaleString()} test stores)`;
-        } else {
-          const zRow = empirical.zones[parseInt(zoneVal, 10)];
-          totalLabelSuffix = zRow
-            ? ` (${zRow.stores.toLocaleString()} test stores)`
-            : ' (0 test stores)';
-        }
-      }
-
-      let optionsHtml = `<option value="all">All Cohorts (Program Total${totalLabelSuffix})</option>`;
+      let optionsHtml = `<option value="all">All Cohorts (Program Total)</option>`;
       for (const arch of archetypesData) {
-        let suffix = '';
-        if (empirical) {
-          if (zoneVal === 'all') {
-            const cRow = empirical.clusters[arch.id];
-            suffix = cRow
-              ? ` (${cRow.stores.toLocaleString()} test stores)`
-              : ' (0 test stores)';
-          } else {
-            const cell = empirical.cells[`${arch.id}-${zoneVal}`];
-            suffix = cell
-              ? ` (${cell.stores.toLocaleString()} test stores)`
-              : ' (0 test stores)';
-          }
-        }
-        optionsHtml += `<option value="${arch.id}">Cohort ${arch.id}: ${arch.name}${suffix}</option>`;
+        optionsHtml += `<option value="${arch.id}">Cohort ${arch.id}: ${arch.name}</option>`;
       }
       clusterSel.innerHTML = optionsHtml;
 
@@ -2939,39 +2873,12 @@
       const zoneSel = document.getElementById('simZoneSelect');
       if (!zoneSel) return;
       const meta = programCoverageMeta[activeInitiative] || programCoverageMeta.mpp;
-      const empirical = programClusterZoneBreakdowns[modelKey];
       const maxZone = meta.maxZone || 9;
       const prevZone = desiredZone !== undefined ? String(desiredZone) : zoneSel.value;
 
-      let totalLabelSuffix = '';
-      if (empirical) {
-        if (clusterVal === 'all') {
-          totalLabelSuffix = ` (${empirical.totalStores.toLocaleString()} test stores)`;
-        } else {
-          const cRow = empirical.clusters[parseInt(clusterVal, 10)];
-          totalLabelSuffix = cRow
-            ? ` (${cRow.stores.toLocaleString()} test stores)`
-            : ' (0 test stores)';
-        }
-      }
-
-      let optionsHtml = `<option value="all">All Zones (Program Total${totalLabelSuffix})</option>`;
+      let optionsHtml = `<option value="all">All Zones (Program Total)</option>`;
       for (let z = 1; z <= maxZone; z++) {
-        let storeSuffix = '';
-        if (empirical) {
-          if (clusterVal === 'all') {
-            const zRow = empirical.zones[z];
-            storeSuffix = zRow
-              ? ` (${zRow.stores.toLocaleString()} test stores)`
-              : ' (0 test stores)';
-          } else {
-            const cRow = empirical.cells[`${clusterVal}-${z}`];
-            storeSuffix = cRow
-              ? ` (${cRow.stores.toLocaleString()} test stores)`
-              : ' (0 test stores)';
-          }
-        }
-        optionsHtml += `<option value="${z}">Zone ${z} &mdash; ${usZoneNames[z] || ''}${storeSuffix}</option>`;
+        optionsHtml += `<option value="${z}">Zone ${z} &mdash; ${usZoneNames[z] || ''}</option>`;
       }
       zoneSel.innerHTML = optionsHtml;
 
@@ -3239,9 +3146,6 @@
       const zoneTitle = isAllZones ? 'All Zones' : `Zone ${zId} (${usZoneNames[zId] || ''})`;
       const storeWord = read.stores === 1 ? 'Store' : 'Stores';
 
-      document.getElementById('simDataSourceText').innerText = read.hasData
-        ? `Read Mode: ${read.mode} \u00B7 ${read.basisNote} (${read.stores.toLocaleString()} Test ${storeWord})`
-        : `Read Mode: ${read.mode} \u00B7 ${read.basisNote}`;
       document.getElementById('simSelectionHeader').innerText = `${modelKey} \u00B7 ${clusterTitle} \u00B7 ${zoneTitle} \u00B7 Revenue Lift`;
       document.getElementById('simWindowMeta').innerText = read.hasData
         ? `${read.stores.toLocaleString()} Test ${storeWord}`
@@ -3298,9 +3202,6 @@
       const avgLiftWrapEl = document.getElementById('bstsCardAvgLiftWrap');
       const avgLiftEl = document.getElementById('bstsCardAvgLift');
       const avgPctEl = document.getElementById('bstsCardAvgPct');
-      const wavesWrapEl = document.getElementById('bstsCardWavesWrap');
-      const wavesEl = document.getElementById('bstsCardWaves');
-      const cohortNoteEl = document.getElementById('bstsCardCohortNote');
 
       const showChart = Boolean(weeklyData && read.hasData);
       const showZoneSpotlight = Boolean(!weeklyData && read.hasData);
@@ -3324,7 +3225,7 @@
         if (footnoteEl) {
           footnoteEl.innerText = weeklyData.isEmpirical
             ? `Actual weekly lift trajectory for ${modelKey} (${clusterTitle}, Launch Week to Week +${weeklyData.weekCount - 1}).`
-            : 'Illustrative 27-week trajectory scaled to model read — awaiting weekly MPP cohort actuals.';
+            : 'Illustrative 27-week trajectory scaled to model read \u2014 awaiting weekly Multi-Price Point cohort actuals.';
         }
       } else if (showZoneSpotlight) {
         const isPosSpot = read.liftPct >= 0;
@@ -3356,15 +3257,6 @@
           avgPctEl.innerText = '0 test stores';
           avgPctEl.className = 'text-xs text-amber-800 font-medium mt-1';
         }
-        if (wavesWrapEl) wavesWrapEl.className = 'p-4 rounded-lg bg-amber-50/70 border-2 border-amber-200 shadow-xs';
-        if (wavesEl) {
-          wavesEl.innerText = '0 Test Stores';
-          wavesEl.className = 'text-2xl font-extrabold font-mono tabular-nums mt-1 text-amber-700';
-        }
-        if (cohortNoteEl) {
-          cohortNoteEl.innerText = read.basisNote;
-          cohortNoteEl.className = 'text-xs text-amber-800 font-medium mt-1';
-        }
         return;
       }
 
@@ -3381,17 +3273,6 @@
       if (avgPctEl) {
         avgPctEl.innerText = `${read.mode} \u00B7 Evaluation Window Read`;
         avgPctEl.className = `text-xs font-medium mt-1 ${isPosLift ? 'text-emerald-800' : 'text-rose-800'}`;
-      }
-
-      const storeWord = read.stores === 1 ? 'Store' : 'Stores';
-      if (wavesWrapEl) wavesWrapEl.className = 'p-4 rounded-lg bg-emerald-50/70 border-2 border-emerald-200 shadow-xs';
-      if (wavesEl) {
-        wavesEl.innerText = `${read.stores.toLocaleString()} Test ${storeWord}`;
-        wavesEl.className = 'text-2xl font-extrabold font-mono tabular-nums mt-1 text-dt-emerald';
-      }
-      if (cohortNoteEl) {
-        cohortNoteEl.innerText = `${read.mode} \u00B7 Based on ${read.stores.toLocaleString()} test ${storeWord.toLowerCase()}`;
-        cohortNoteEl.className = 'text-xs text-emerald-800 font-medium mt-1';
       }
     }
 

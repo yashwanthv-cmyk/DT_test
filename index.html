@@ -156,35 +156,89 @@
         <!-- ======================================================== -->
         <section id="view-overview" class="space-y-6">
 
-          <!-- Total Revenue Lift Breakdown & Evaluation Timeline -->
+          <!-- Section 1: Total Sales Breakdown by Business Factors (FY26 Q1 & Q2) -->
           <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
-            <div class="pb-4 border-b border-slate-200">
-              <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald" id="wfEvalWindowMeta">
-                Sales Lift Breakdown
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">
+                  FY26 Q1 &amp; FY26 Q2 Feature Contribution
+                </div>
+                <h2 class="text-lg font-bold text-slate-900 mt-0.5">Total sales breakdown by business factors</h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Contribution of macro, operational, seasonal, and initiative drivers across FY26 Q1 and FY26 Q2.
+                </p>
               </div>
-              <h2 class="text-lg font-bold text-slate-900 mt-0.5">Total Revenue Lift Breakdown &amp; Evaluation Timeline</h2>
-              <p class="text-xs text-slate-500 mt-0.5">
-                Isolating preliminary initiative revenue lift from external factors, store characteristics (population, income, location), and unexplained changes across each initiative's evaluation horizon.
-              </p>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <div class="inline-flex rounded-md border border-slate-300 bg-slate-50 p-0.5" role="tablist" aria-label="Select Fiscal Quarter">
+                  <button type="button" id="wfQuarterTab-q1" onclick="selectWfQuarter('q1')" class="px-3.5 py-1.5 text-xs font-bold rounded transition-colors bg-dt-emerald text-white">
+                    FY26 Q1
+                  </button>
+                  <button type="button" id="wfQuarterTab-q2" onclick="selectWfQuarter('q2')" class="px-3.5 py-1.5 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900">
+                    FY26 Q2
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <!-- Controls Bar -->
+            <!-- Initiative Contribution Readout -->
+            <div>
+              <div class="h-11 bg-emerald-50 border border-emerald-300 rounded-md px-4 flex items-center justify-between gap-2 text-xs shadow-xs">
+                <span class="font-bold uppercase tracking-wide text-[11px] text-emerald-900">Total Initiative Contribution (MPP + DC + P&amp;P):</span>
+                <strong id="wfFactorInitTotal" class="font-mono text-base font-extrabold tabular-nums text-dt-emerald">+2.05%</strong>
+              </div>
+            </div>
+
+            <!-- Chart A (11-Factor Waterfall) -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-mono text-slate-500" id="wfWaterfallHorizonNote">FY26 Q1 Feature Contribution Waterfall (%)</span>
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#4E79A7] inline-block"></span>Business / Macro (+)</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#BE123C] inline-block"></span>Drag (&minus;)</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#00733B] inline-block"></span>Initiative Impact</span>
+                  <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-3 h-3 rounded-xs bg-[#0F172A] inline-block"></span>Net Factor Contribution</span>
+                </div>
+              </div>
+              <div class="h-80 w-full relative">
+                <span class="absolute top-1.5 right-2 z-10 pointer-events-none px-2.5 py-0.5 rounded border border-amber-300 bg-amber-50 text-[10px] font-bold uppercase tracking-wider text-amber-800 shadow-2xs">WIP</span>
+                <canvas id="liftWaterfallChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Note -->
+            <div class="rounded-md border border-slate-200 bg-slate-50 px-4 py-2.5 flex items-start gap-2.5 text-xs text-slate-700">
+              <i class="fa-solid fa-circle-info text-slate-500 mt-0.5 shrink-0"></i>
+              <p>
+                <span class="font-bold uppercase tracking-wide text-[11px] text-slate-900">Note:</span>
+                The mentioned contributions are for Total sales apart from Macro Economic Indicators
+              </p>
+            </div>
+          </div>
+
+          <!-- Section 2: Initiative Lifts Across the Evaluation Period -->
+          <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
+            <div class="pb-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Evaluation Timeline</div>
+                <h2 class="text-lg font-bold text-slate-900 mt-0.5">Initiative Lifts Across the Evaluation Period</h2>
+                <p class="text-xs text-slate-500 mt-0.5" id="wfTimelineDesc">
+                  Cumulative initiative sales lift across the evaluation period (MPP: 27 Weeks &middot; DC &amp; P&amp;P: 13 Weeks).
+                </p>
+              </div>
+              <span class="text-xs font-mono text-slate-500 shrink-0" id="wfTimelineMeta">27-Week Cumulative Lift (Wk 1&ndash;Wk 27)</span>
+            </div>
+
+            <!-- Controls Bar (Initiatives with Cumulative Lift Trajectories) -->
             <div class="bg-slate-50 rounded-lg border border-slate-200 p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-              <div class="md:col-span-6">
+              <div class="md:col-span-7">
                 <label for="wfModelSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   Select Initiative / Model
                 </label>
                 <select id="wfModelSelect" onchange="selectWfModel(this.value)" class="w-full h-10 text-xs bg-white border border-slate-300 rounded px-3 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
-                  <optgroup label="Combined Portfolio">
-                    <option value="Combined Lift of 3 Initiatives">Combined lift of 3 initiatives (Overall MPP + Dedicated Cashier + Paint &amp; Powder)</option>
-                  </optgroup>
                   <optgroup label="Multi-Price Point">
-                    <option value="Overall Multi Price Point">Overall Multi Price Point (All 5 Models Combined)</option>
                     <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch</option>
-                    <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out</option>
                     <option value="Legacy to Dollar Tree Plus" selected>Legacy to Dollar Tree Plus</option>
                     <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch</option>
-                    <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out</option>
                   </optgroup>
                   <optgroup label="Other Store Initiatives">
                     <option value="Dedicated Cashier">Dedicated Cashier</option>
@@ -192,61 +246,29 @@
                   </optgroup>
                 </select>
               </div>
-              <div class="md:col-span-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">Revenue Split</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div class="h-10 bg-slate-900 text-white rounded-md px-3.5 flex items-center justify-between gap-2 text-xs shadow-xs">
-                    <span class="font-bold uppercase tracking-wide text-[10px] text-slate-300">Total Sales Lift:</span>
-                    <strong id="wfReadoutTotal" class="font-mono text-sm font-extrabold tabular-nums text-white">+4.88%</strong>
-                  </div>
-                  <div id="wfReadoutInitCard" class="h-10 bg-emerald-50 border border-emerald-300 rounded-md px-3.5 flex items-center justify-between gap-2 text-xs shadow-xs">
-                    <span class="font-bold uppercase tracking-wide text-[10px] text-emerald-900">Initiative Lift:</span>
-                    <strong id="wfReadoutInitiative" class="font-mono text-sm font-extrabold tabular-nums text-dt-emerald">+2.38%</strong>
-                  </div>
+              <div class="md:col-span-5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">Model Evaluation Readout</div>
+                <div id="wfReadoutInitCard" class="h-10 bg-emerald-50 border border-emerald-300 rounded-md px-4 flex items-center justify-between gap-3 text-xs shadow-xs">
+                  <span class="font-bold uppercase tracking-wide text-[10px] text-emerald-900">Initiative Lift:</span>
+                  <strong id="wfReadoutInitiative" class="font-mono text-sm font-extrabold tabular-nums text-dt-emerald">+2.38%</strong>
+                  <span class="h-4 w-px bg-emerald-200 shrink-0"></span>
+                  <span id="wfReadoutHorizon" class="font-mono text-[11px] font-semibold text-slate-600">27 Weeks</span>
                 </div>
               </div>
             </div>
 
-            <!-- Chart A (Waterfall) -->
-            <div>
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Total sales breakdown by business factors
-                </h3>
-                <span class="text-xs font-mono text-slate-500" id="wfWaterfallHorizonNote">6-Month Evaluation Average</span>
+            <!-- Cumulative Lift (%) + Weekly Actual vs. Baseline Revenue Dual-Axis Chart -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-end gap-4 text-xs text-slate-600">
+                <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-3.5 h-0.5 bg-[#00733B] inline-block" id="wfTimelineInitSwatch"></span><span id="wfTimelineSeriesLabel">Cumulative Lift (%)</span></span>
+                <span id="wfTimelineRevLegend" class="flex flex-wrap items-center gap-4">
+                  <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-3.5 h-0.5 bg-[#2563EB] inline-block"></span>Weekly Actual ($M)</span>
+                  <span class="flex items-center gap-1.5 text-slate-600"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>Weekly Baseline ($M)</span>
+                </span>
               </div>
               <div class="h-80 w-full relative">
-                <canvas id="liftWaterfallChart"></canvas>
-              </div>
-            </div>
-
-            <!-- Chart B (Line Chart Timeline) -->
-            <div class="pt-5 border-t border-slate-200 space-y-3">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div>
-                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">
-                    B. Lift Trajectory &amp; Factor Decomposition Across Evaluation Timeline
-                    <span class="font-mono font-normal text-slate-500 ml-2" id="wfTimelineMeta">27-Week Trajectory (Wk 1&ndash;Wk 27)</span>
-                  </h3>
-                  <p class="text-xs text-slate-500 mt-0.5" id="wfTimelineDesc">
-                    Weekly factor sales lift lines and net total lift across the evaluation timeline (MPP: 27 Weeks &middot; DC &amp; P&amp;P / Combined: 13 Weeks).
-                  </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 shrink-0">
-                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 bg-[#6E9EC0] inline-block"></span>External</span>
-                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-[#C6925E] inline-block"></span>Store Features</span>
-                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 bg-[#5B9A77] inline-block" id="wfTimelineInitSwatch"></span>Initiative (BSTS)</span>
-                  <span class="flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dotted border-[#94A3B8] inline-block"></span>Unexplained</span>
-                  <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-slate-800 inline-block"></span>Net Total Lift</span>
-                </div>
-              </div>
-              <div class="h-72 w-full relative">
                 <canvas id="liftTimelineChart"></canvas>
               </div>
-            </div>
-
-            <div class="text-center text-xs text-slate-500 italic font-medium pt-1">
-              Initiative Impact reflects actual weekly BSTS lift trajectories (MPP: 27 Weeks &middot; DC &amp; P&amp;P / Combined: 13 Weeks); External (0.80% for 27W &middot; 0.40% for 13W), Store Features (0.50%), and Unexplained (1.20% for 27W &middot; 0.60% for 13W) reflect consistent horizon assumptions.
             </div>
           </div>
 
@@ -260,24 +282,6 @@
                 </p>
               </div>
               <span class="text-xs font-mono text-slate-500">Ranked by Revenue Lift (%)</span>
-            </div>
-            <div id="capexCombinedNoteBar" class="hidden px-5 py-3 bg-amber-50/70 border-b border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div class="text-xs text-amber-950 font-medium">
-                Please select an individual initiative to show Top 3 Cohort &times; Zone combinations (Cohort &times; Zone reads are tracked per individual initiative).
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <label for="capexModelOverrideSelect" class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Individual Initiative:</label>
-                <select id="capexModelOverrideSelect" onchange="selectTopOppFallbackModel(this.value)" class="h-9 text-xs bg-white border border-amber-300 rounded px-2.5 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
-                  <option value="Overall Multi Price Point">Overall Multi Price Point</option>
-                  <option value="Legacy to Dollar Tree Plus">Legacy to Dollar Tree Plus</option>
-                  <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch</option>
-                  <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out</option>
-                  <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch</option>
-                  <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out</option>
-                  <option value="Dedicated Cashier">Dedicated Cashier</option>
-                  <option value="Paint & Powder">Paint &amp; Powder</option>
-                </select>
-              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs border-collapse">
@@ -359,12 +363,12 @@
               </div>
               <div class="w-full md:w-[440px]">
                 <select id="deepDiveMppModelSelect" onchange="selectDeepDiveMppModel(this.value)" class="w-full h-10 text-xs bg-white border border-slate-300 rounded px-3 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
-                  <option value="Overall Multi Price Point">Overall Multi Price Point (All 5 Models &middot; 2,779 test stores)</option>
-                  <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch (506 test stores)</option>
-                  <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out (94 test stores)</option>
-                  <option value="Legacy to Dollar Tree Plus" selected>Legacy to Dollar Tree Plus (1,321 test stores)</option>
-                  <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch (805 test stores)</option>
-                  <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out (53 test stores)</option>
+                  <option value="Overall Multi Price Point">Overall Multi Price Point (All 5 Models)</option>
+                  <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch</option>
+                  <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out</option>
+                  <option value="Legacy to Dollar Tree Plus" selected>Legacy to Dollar Tree Plus</option>
+                  <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch</option>
+                  <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out</option>
                 </select>
               </div>
             </div>
@@ -485,9 +489,6 @@
                 <div class="text-xs font-bold text-slate-800" id="simSelectionHeader">
                   Legacy to Dollar Tree Plus &middot; All Cohorts &middot; All Zones &middot; Revenue Lift
                 </div>
-                <span id="simWindowMeta" class="text-xs font-mono text-slate-600">
-                  1,321 Test Stores
-                </span>
               </div>
               <div id="simTableScrollWrap" class="hidden overflow-x-auto border-t border-slate-200">
                 <table class="w-full text-left text-xs border-collapse">
@@ -498,7 +499,7 @@
                     </tr>
                   </thead>
                   <tbody id="simSimpleTableBody" class="divide-y divide-slate-100 font-mono tabular-nums text-xs">
-                    <!-- Populated via JS for Zone-level / empty reads -->
+                    <!-- Populated via JS for empty reads -->
                   </tbody>
                   <tfoot id="simSimpleTableFoot">
                     <!-- Populated via JS -->
@@ -507,62 +508,18 @@
               </div>
             </div>
 
-            <!-- Weekly Revenue Lift Trajectory (%) - Shown ONLY when All Zones is selected -->
-            <div id="bstsTrajectoryChartWrap" class="pt-4 border-t border-slate-200 space-y-4">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div>
-                  <h3 class="text-base font-bold text-slate-900" id="bstsChartTitle">13-Week Revenue Lift Trajectory (%)</h3>
-                  <p class="text-xs text-slate-500 mt-0.5" id="bstsChartSubtitle">
-                    Weekly Revenue lift (%) from Launch Week through evaluation horizon (All Zones).
-                  </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-4 text-xs shrink-0">
-                  <span class="flex items-center gap-1.5 font-medium text-slate-800">
-                    <span class="w-3 h-0.5 bg-dt-emerald inline-block"></span>
-                    <span>Weekly Lift (%)</span>
-                  </span>
-                  <span class="flex items-center gap-1.5 font-medium text-slate-600">
-                    <span class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>
-                    <span>Baseline Reference (0%)</span>
-                  </span>
-                </div>
+            <!-- Compact 2-Card Readout: Revenue Lift & Test Stores -->
+            <div id="simLiftCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div id="bstsCardAvgLiftWrap" class="p-4 rounded-lg bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between gap-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Revenue Lift (%)</div>
+                <div class="text-2xl font-extrabold text-dt-emerald font-mono tabular-nums" id="bstsCardAvgLift">+2.38%</div>
               </div>
 
-              <div class="h-72 w-full relative">
-                <canvas id="bstsTrajectoryChart"></canvas>
-              </div>
-
-              <div class="text-center text-xs text-slate-500 italic font-medium" id="bstsChartFootnote">
-                Actual weekly lift trajectory (Launch Week to Week 12).
+              <div id="simStoreCountCardWrap" class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between gap-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Test Stores</div>
+                <div class="text-2xl font-extrabold text-slate-900 font-mono tabular-nums" id="simStoreCountValue">1,321</div>
               </div>
             </div>
-
-            <!-- Direct Cohort x Zone / Zone Lift Readout (shown instead of line chart when a specific Zone is selected) -->
-            <div id="bstsZoneLiftSpotlight" class="hidden pt-4 border-t border-slate-200">
-              <div id="bstsZoneSpotlightCard" class="rounded-lg border-2 border-emerald-200 bg-emerald-50/40 px-6 py-7 text-center space-y-2">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600" id="bstsZoneSpotlightScope">
-                  Selected Cohort &times; Zone Revenue Lift
-                </div>
-                <div class="text-4xl font-extrabold font-mono tabular-nums text-dt-emerald" id="bstsZoneSpotlightValue">
-                  +0.00%
-                </div>
-                <div class="text-xs font-semibold text-slate-800" id="bstsZoneSpotlightMeta">
-                  Based on 0 test stores
-                </div>
-                <p class="text-xs text-slate-500 max-w-2xl mx-auto pt-1">
-                  Evaluation-window causal revenue lift for the selected scope (weekly trajectory charts are available at the Model and Cohort level when <strong class="text-slate-700">All Zones</strong> is selected).
-                </p>
-              </div>
-            </div>
-
-              <!-- Highlighted KPI Summary Card -->
-              <div class="pt-4 border-t border-slate-200">
-                <div id="bstsCardAvgLiftWrap" class="p-4 rounded-lg bg-emerald-50/70 border-2 border-emerald-200 shadow-xs">
-                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-900">Avg Revenue Lift (%)</div>
-                  <div class="text-2xl font-extrabold text-dt-emerald font-mono tabular-nums mt-1" id="bstsCardAvgLift">+2.38%</div>
-                  <div class="text-xs text-emerald-800 font-medium mt-1" id="bstsCardAvgPct">Evaluation Window Read</div>
-                </div>
-              </div>
           </div>
 
         </section>
@@ -1203,8 +1160,7 @@
       'Dollar Tree Plus to Multi Price Point Soft Launch':     { waves: 82,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue:  0.11, Transactions:  0.2779, UPT: -0.0164, AUR: -0.1562 },
       'Dollar Tree Plus to Multi Price Point Roll Out':        { waves: 13,  horizon: '6 Months',            badge: 'Pre-12M / Post-6M',      family: 'MPP', precision: 2, ppPrecision: 2, Revenue: -1.44, Transactions: -1.7631, UPT: -1.2918, AUR:  1.6116 },
       'Dedicated Cashier':                                     { waves: 38,  horizon: '3 Months',            badge: 'Pre-12M / Post-3M',      family: 'DC',  precision: 2, ppPrecision: 2, Revenue:  0.57, Transactions:  0.4813, UPT:  0.0932, AUR: -0.0038 },
-      'Paint & Powder':                                        { waves: 55,  horizon: '3 Months',            badge: 'Pre-12M / Post-3M',      family: 'PP',  precision: 2, ppPrecision: 2, Revenue: -0.51, Transactions: -0.6026, UPT:  0.1679, AUR: -0.0790 },
-      'Combined Lift of 3 Initiatives':                        { waves: 428, horizon: '3 Months',            badge: '3-Month Horizon',        family: 'COMBINED', precision: 2, ppPrecision: 2, Revenue: 1.44, Transactions: null, UPT: null, AUR: null }
+      'Paint & Powder':                                        { waves: 55,  horizon: '3 Months',            badge: 'Pre-12M / Post-3M',      family: 'PP',  precision: 2, ppPrecision: 2, Revenue: -0.51, Transactions: -0.6026, UPT:  0.1679, AUR: -0.0790 }
     };
 
     const poolFunnelRows = [
@@ -1633,98 +1589,6 @@
       }
     };
 
-    // Weekly Revenue Lift Trajectories (All Zones only: 13 weeks W0..W12 for DC & P&P; 27 weeks W0..W26 for MPP)
-    const weeklyCohortTrajectoryData = {
-      'Dedicated Cashier': {
-        weekCount: 13,
-        isEmpirical: true,
-        overall: [-0.03, -0.10, -0.15, 0.02, 1.44, 1.38, 0.37, -0.24, 1.27, 0.79, 0.45, 0.28, 0.58],
-        cohorts: {
-          1: [ 1.06,  1.17,  0.00,  1.26,  2.01,  3.09,  2.95,  2.07,  2.28,  1.86,  1.06,  0.68,  2.67],
-          2: [ 0.88, -0.20,  0.88, -0.78,  1.58,  1.89, -0.68, -1.17,  1.96, -0.07,  0.92,  0.37, -0.16],
-          3: [-0.96,  3.88, -0.98, -4.99,  4.38, -0.04,  4.37, -4.74, -1.44,  1.65,  1.13,  0.21,  2.21],
-          4: [-3.87,  3.70,  3.27,  0.62,  1.67,  2.80, -0.44,  0.63, -0.03,  1.41,  1.28,  3.00,  1.47],
-          5: [-1.11, -1.03, -0.92,  0.29,  0.02,  0.24, -0.62, -1.18,  0.37,  0.45, -0.22,  0.57,  1.01],
-          6: [-0.40, -0.49, -0.55, -0.10,  1.94,  0.77,  0.10, -0.03,  0.99,  0.99,  0.15, -0.43, -0.69]
-        }
-      },
-      'Paint & Powder': {
-        weekCount: 13,
-        isEmpirical: true,
-        overall: [-0.14, -0.17, -0.03, 0.04, -0.02, -0.14, 0.13, -0.13, -0.15, -0.13, -0.28, -0.14, -0.40],
-        cohorts: {
-          1: [-1.29, -0.62, -0.91, -0.76, -1.20, -1.64, -1.39, -0.40, -0.59, -1.71, -1.23, -1.55, -2.36],
-          2: [ 0.42, -0.32,  0.13,  0.84,  0.65,  0.74,  0.59,  0.46,  0.61,  0.95,  0.30,  0.67,  0.98],
-          3: [ 0.79, -0.15,  0.30, -0.21, -0.97, -0.67, -0.56, -1.37, -1.36, -1.31, -1.20, -0.84, -1.30],
-          4: [-0.16,  0.13,  0.41, -0.71,  0.89, -0.44,  0.69, -1.50, -2.22, -1.81,  0.34, -0.79, -1.91],
-          5: [-5.08,  0.49, -1.49, -8.79, -6.74, -7.06, -0.73, -3.72, -8.45, -3.66, -6.79, -6.45, -3.67],
-          6: [ 1.10,  2.25,  2.08,  3.08,  4.09,  4.87,  5.26,  3.20,  5.26,  6.31,  3.73,  5.59,  4.80]
-        }
-      },
-      'Legacy to Multi Price Point Roll Out': {
-        weekCount: 27,
-        isEmpirical: true,
-        overall: [1.41, 5.37, 5.46, 5.00, 4.66, 4.95, 5.07, 4.70, 4.52, 4.65, 5.48, 4.33, 4.13, 4.10, 5.08, 4.32, 3.91, 2.81, 4.08, 4.06, 2.98, 3.50, 3.83, 3.81, 2.99, 2.67, 2.77],
-        cohorts: {
-          1: [ 1.74, 4.95,  5.19,  4.66,  3.18,  4.93, 4.83,  4.03,  3.11, 3.83,  4.16,  4.98,  3.81, 3.31, 4.57,  3.35,  3.76,  1.94, 3.51,  3.71,  2.66,  2.70,  3.37,  2.18,  2.02,  1.99,  1.67],
-          2: [-0.83, 4.50,  5.05,  5.45,  6.58,  2.76, 2.60,  2.59,  4.89, 4.18,  3.21,  1.03,  4.57, 6.71, 6.37,  5.15,  3.43,  3.83, 6.28,  5.97,  4.46,  6.51,  8.72,  4.43,  7.01,  8.45,  5.87],
-          4: [ 6.60, 7.37, 14.28, 13.00, 10.88, 12.42, 9.08, 11.63, 10.64, 4.82, 25.25, 10.53, 12.53, 4.06, 2.54, -0.54, -2.48, -0.40, 0.25, -0.22, -0.46, -1.00, -2.80, -0.22, -8.89, -6.63, -3.35],
-          5: [ 1.78, 7.13,  6.58,  4.40,  7.87,  4.47, 6.22,  6.05,  7.85, 8.61,  7.56,  5.76,  6.09, 5.61, 7.65,  7.38,  6.24,  7.18, 5.22,  4.01,  4.47,  4.64,  5.75,  8.17,  6.65,  4.60,  7.88],
-          6: [-0.04, 4.56,  3.13,  5.00,  2.91,  5.51, 5.10,  5.14,  3.38, 2.33,  4.56,  0.62,  0.24, 3.14, 2.96,  4.15,  2.91, -0.18, 3.95,  5.11,  1.79,  3.84,  0.95,  4.24,  1.33,  0.61, -1.21]
-        }
-      },
-      'Legacy to Multi Price Point Soft Launch': {
-        weekCount: 27,
-        isEmpirical: true,
-        overall: [-0.10, 0.35, 0.35, 1.07, 0.13, 0.37, 0.39, 0.21, -0.42, 1.18, 1.21, 0.22, 0.10, -0.13, 0.21, -0.19, 0.09, -0.01, 0.07, 0.36, 0.57, -0.19, 0.13, -0.38, 0.15, 0.41, 0.46],
-        cohorts: {
-          1: [ 1.01,  1.36,  1.87, 1.51, -0.18,  0.01, -0.01,  0.41, -0.53,  0.68,  0.54,  0.35, -1.48, -0.02,  0.25,  0.36, -0.43, -0.03,  0.18,  0.24,  0.03, -0.24, -0.49, -1.38, -0.39, -0.70,  0.25],
-          2: [ 0.75,  0.41,  1.45, 1.83,  1.31,  0.52,  2.04,  1.55,  0.45,  1.19,  2.17,  0.60,  1.24,  0.83,  0.52,  0.61,  0.55,  1.09,  1.70,  2.90,  1.80,  1.39,  1.31,  0.03,  1.26,  1.71,  2.53],
-          3: [ 1.02,  2.60,  2.73, 2.39,  2.78,  2.33,  2.32,  1.82,  1.09,  4.90,  2.37,  2.08,  1.85,  1.21,  1.69,  1.36,  0.69,  3.38,  3.67,  3.56,  2.30,  3.61,  3.01,  2.56,  1.48,  1.84,  1.09],
-          4: [-2.48,  3.35,  0.10, 2.39, -1.09,  0.29,  0.07, -0.03, -3.12, -2.73, -1.11, -3.84, -2.48, -2.71,  1.54, -1.36,  1.15, -2.31, -4.31, -3.82,  3.34,  0.85, -1.16,  1.72, -1.26,  2.65, -1.16],
-          5: [-1.47, -1.01, -1.03, 0.30, -1.56, -1.15, -0.87, -2.21, -1.17, -0.18,  0.83, -0.51, -0.10, -1.09, -1.27, -2.05, -0.10, -2.28, -2.43, -2.49, -1.91, -2.03, -0.99, -0.87, -2.41, -1.18, -1.74],
-          6: [-0.37, -0.10, -0.71, 0.56,  0.36,  1.09,  0.28,  0.72, -0.46,  1.75,  1.30,  0.27,  0.41, -0.16,  0.61,  0.04,  0.13,  0.36,  0.32,  0.66,  1.40, -0.64,  0.11, -0.45,  1.43,  1.06,  1.03]
-        }
-      },
-      'Legacy to Dollar Tree Plus': {
-        weekCount: 27,
-        isEmpirical: true,
-        overall: [0.85, 1.51, 2.47, 3.81, 4.21, 3.76, 2.80, 3.02, 2.84, 3.05, 2.41, 2.51, 2.96, 2.78, 2.83, 2.40, 2.43, 2.33, 2.04, 2.11, 1.72, 1.74, 1.69, 1.84, 1.91, 1.92, 1.99],
-        cohorts: {
-          1: [ 1.01,  2.85, 3.49, 4.11, 4.80, 4.27, 3.15, 3.67, 2.20, 2.73, 2.28, 1.55,  2.58, 2.17, 2.12, 1.54, 1.81, 2.61, 1.84,  2.51,  0.80, 1.45,  1.00, 1.36,  1.00, 0.63,  1.18],
-          2: [ 0.66,  0.78, 1.26, 2.76, 3.67, 3.57, 2.40, 2.51, 3.22, 3.23, 2.88, 3.17,  4.03, 3.72, 3.96, 3.11, 3.49, 2.47, 2.64,  2.72,  2.49, 2.26,  2.62, 2.71,  2.35, 2.46,  2.78],
-          3: [ 2.01, -1.27, 2.11, 2.21, 2.66, 3.25, 5.42, 6.08, 5.11, 2.75, 3.53, 1.07, -2.66, 2.77, 3.37, 4.70, 4.17, 1.23, 1.05, -0.10, -0.28, 0.09,  0.70, 1.38, -1.52, 0.84, -1.20],
-          4: [-1.34, -0.21, 0.51, 1.89, 2.65, 1.87, 2.12, 2.88, 2.81, 3.87, 3.50, 3.79,  3.77, 2.37, 4.03, 1.94, 1.89, 3.40, 1.25,  0.45,  1.07, 0.12, -0.04, 2.60,  1.07, 1.48,  0.72],
-          5: [ 1.12,  2.00, 3.50, 4.50, 4.06, 3.65, 2.09, 2.77, 2.53, 2.29, 1.60, 1.56,  2.21, 1.76, 1.71, 1.96, 1.63, 1.80, 1.19,  1.32,  1.30, 1.69,  1.33, 1.31,  2.23, 2.45,  1.55],
-          6: [ 0.91,  1.20, 2.40, 4.66, 5.01, 4.04, 3.90, 3.33, 3.11, 3.89, 2.60, 3.45,  2.88, 3.30, 2.97, 2.62, 2.41, 2.40, 2.58,  2.22,  2.16, 1.65,  1.73, 1.57,  2.04, 1.79,  2.52]
-        }
-      },
-      'Dollar Tree Plus to Multi Price Point Soft Launch': {
-        weekCount: 27,
-        isEmpirical: true,
-        overall: [0.33, -0.25, 0.19, 0.43, 1.15, 0.72, 0.72, 0.92, 0.00, 0.78, 0.39, 0.36, 0.53, 0.25, 0.09, 0.11, -0.21, 0.71, 0.62, 0.34, -0.03, 0.10, 0.19, 0.59, 0.13, 0.06, -0.33],
-        cohorts: {
-          1: [-0.15, -0.55,  0.27, 0.63, 0.97, 0.67, 0.64, 0.90, -0.12,  0.57,  0.25, 0.49, 0.27,  0.06, -0.01,  0.48, -0.41,  0.29,  0.44, -0.30, -1.02, -0.49,  0.03,  0.43, -0.10, -0.53, -1.10],
-          2: [ 1.59, -0.95, -0.48, 1.18, 1.28, 2.31, 2.31, 1.16, -0.52, -0.79, -0.94, 0.90, 0.41,  0.02,  0.86, -0.37, -2.23,  0.15,  1.04,  1.02,  0.44, -0.91, -1.34, -0.26, -1.83, -1.93, -0.83],
-          3: [ 1.98, -0.04,  1.71, 1.46, 4.63, 3.67, 5.43, 9.30,  5.75,  6.34,  0.50, 0.03, 2.64, -2.00, -4.33, -7.74, -1.40, -8.85, -9.05, -5.54, -2.79, -7.62, -4.96, -4.36, -0.19, -3.78, -1.93],
-          4: [ 2.01,  1.31,  0.83, 0.47, 3.47, 1.94, 0.45, 0.88, -0.53,  1.20,  0.37, 0.67, 0.03,  1.32,  1.16,  1.99,  1.36,  3.44,  2.01,  2.09,  0.59,  1.30,  2.02,  2.26,  2.06,  1.15,  0.79],
-          5: [ 0.04, -0.34,  0.28, 0.02, 0.82, 0.06, 0.41, 0.73,  0.23,  1.02,  0.56, 0.06, 0.46, -0.12, -0.44, -0.42, -0.59,  0.91,  0.39,  0.05,  0.17,  0.33, -0.01,  0.45,  0.16,  0.30,  0.07],
-          6: [ 0.58,  0.38, -0.43, 0.68, 0.93, 1.09, 0.89, 1.20,  0.03,  1.18,  1.19, 0.47, 1.98,  1.74,  1.16,  0.20,  2.20,  0.07,  1.10,  1.92,  1.63,  1.34,  1.43,  1.21,  0.72,  1.91,  0.19]
-        }
-      },
-      'Dollar Tree Plus to Multi Price Point Roll Out': {
-        weekCount: 27,
-        isEmpirical: true,
-        overall: [-1.34, -1.18, -0.39, -0.77, 0.61, 0.82, -0.19, -0.23, -0.85, -1.03, -2.42, -1.42, -2.74, -0.67, -2.99, -0.99, -0.15, -1.09, -2.60, -1.44, -1.26, -1.63, -2.27, -2.35, -0.75, -2.38, -0.34],
-        cohorts: {
-          1: [ 0.86,  0.48,  0.41,  0.12,  0.63,  0.21, -0.11,  0.15, -0.34, -1.76, -0.38, -1.71, -2.98, -0.59, -4.00,  0.56,  2.04, -0.82, -3.22, -1.68, -1.66, -0.36, -5.36, -4.43, -1.61, -2.55, -2.39],
-          2: [ 0.90, -5.45,  0.95, -3.37,  1.93,  5.16,  3.79,  2.37,  2.59,  0.30, -0.67, -3.20,  0.41, -0.29, -1.79,  0.71, -0.75,  0.40, -2.00, -0.60,  0.31, -2.96, -2.99, -6.26,  3.22,  0.98,  1.38],
-          5: [-3.74, -0.67, -0.07, -0.16,  1.47, -0.27, -0.23,  1.12,  0.61,  1.41, -2.94,  1.31, -2.26,  1.90, -1.32, -1.22,  0.37,  1.43, -0.16, -0.53,  1.02, -0.29,  2.33,  1.48, -0.35, -2.16,  1.38],
-          6: [-3.50, -1.08, -2.96, -0.87, -1.40, -0.26, -3.25, -4.34, -5.90, -3.76, -6.17, -2.84, -5.32, -4.06, -4.32, -4.31, -3.59, -5.57, -4.97, -2.76, -4.48, -4.09, -2.48, -0.77, -2.92, -4.89, -0.55]
-        }
-      }
-    };
-
     const clusterLiftProfilesByFamily = {
       sunbeltSuburban: {
         1: { revOffset:  0.48, txnOffset:  0.22, uptOffset:  0.12, aurOffset:  0.14 },
@@ -1787,16 +1651,19 @@
       }
     };
 
-    const illustrativeDriverSharesByHorizon = {
-      '6 Months': { external: 0.80, features: 0.50, unexplained: 1.20 },
-      '3 Months': { external: 0.40, features: 0.50, unexplained: 0.60 }
-    };
-
-    function getIllustrativeDriversForModel(modelKey) {
-      const row = prelimBstsResults[modelKey];
-      const horizon = row ? row.horizon : '6 Months';
-      return illustrativeDriverSharesByHorizon[horizon] || illustrativeDriverSharesByHorizon['6 Months'];
-    }
+    const fy26FactorContributions = [
+      { key: 'govt_payout',   label: 'Govt Payout',            shortLabel: 'Govt Payout',       q1:  1.27, q2:  0.77, isInit: false },
+      { key: 'holidays',      label: 'Holidays',               shortLabel: 'Holidays',          q1:  5.02, q2:  1.75, isInit: false },
+      { key: 'inventory',     label: 'Inventory Availability', shortLabel: 'Inventory Avail.',  q1: -0.10, q2: -0.10, isInit: false },
+      { key: 'marketing',     label: 'Marketing Spend',        shortLabel: 'Marketing Spend',   q1:  5.20, q2:  5.72, isInit: false },
+      { key: 'seasonality',   label: 'Seasonality',            shortLabel: 'Seasonality',       q1: -3.99, q2: -3.68, isInit: false },
+      { key: 'demographics',  label: 'Store Demographics',     shortLabel: 'Store Demog.',      q1:  0.24, q2:  0.24, isInit: false },
+      { key: 'operational',   label: 'Store Operational',      shortLabel: 'Store Oper.',       q1:  1.08, q2:  1.11, isInit: false },
+      { key: 'weather',       label: 'Weather',                shortLabel: 'Weather',           q1: -1.02, q2: -0.05, isInit: false },
+      { key: 'mpp_init',      label: 'MPP Initiative Impact',  shortLabel: 'MPP Impact',        q1:  1.69, q2:  1.73, isInit: true },
+      { key: 'dc_init',       label: 'DC Initiative Impact',   shortLabel: 'DC Impact',         q1:  0.34, q2:  0.17, isInit: true },
+      { key: 'pp_init',       label: 'P&P Initiative Impact',  shortLabel: 'P&P Impact',        q1:  0.02, q2:  0.06, isInit: true }
+    ];
 
     const metricBaselines = {
       Revenue: 185200,
@@ -1812,8 +1679,8 @@
     let activeInitiative = 'mpp';   // 'mpp' | 'dc' | 'pp'
     let activeMethodology = 'approach'; // 'approach' | 'clustering' | 'testcontrol' | 'modeling'
 
+    let selectedWfQuarter = 'q1';
     let selectedWfModel = 'Legacy to Dollar Tree Plus';
-    let selectedTopOppFallbackModel = 'Overall Multi Price Point';
     let selectedDeepDiveMppModel = 'Legacy to Dollar Tree Plus';
     let selectedClusterModel = 'Legacy to Dollar Tree Plus';
     let selectedClusterMetric = 'Revenue';
@@ -1935,16 +1802,15 @@
       id: 'waterfallConnector',
       afterDatasetsDraw(chart) {
         const meta = chart.getDatasetMeta(0);
-        if (!meta || !meta.data || meta.data.length < 5) return;
+        if (!meta || !meta.data || meta.data.length < 2) return;
         const { ctx } = chart;
         const raw = chart.data.datasets[0].data;
-        const modelRow = prelimBstsResults[selectedWfModel];
-        const minModelDec = (modelRow && modelRow.precision) ? modelRow.precision : 2;
+        const totalIdx = raw.length - 1;
         ctx.save();
 
         ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 1.2;
-        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([3, 3]);
         for (let i = 0; i < meta.data.length - 1; i++) {
           const currBar = meta.data[i];
           const nextBar = meta.data[i + 1];
@@ -1959,94 +1825,119 @@
 
         ctx.setLineDash([]);
         ctx.textAlign = 'center';
-        const stepDiffs = [0, 1, 2, 3].map(idx => Array.isArray(raw[idx]) ? (raw[idx][1] - raw[idx][0]) : 0);
-        const totalVal = Array.isArray(raw[4]) ? raw[4][1] : 0;
-        const allPositive = totalVal > 0 && stepDiffs.every(d => d >= 0);
-        const denom = allPositive ? totalVal : stepDiffs.reduce((acc, d) => acc + Math.abs(d), 0);
 
         for (let i = 0; i < meta.data.length; i++) {
           const bar = meta.data[i];
           const val = raw[i];
           if (!bar || !Array.isArray(val)) continue;
 
-          const diff = i === 4 ? val[1] : (val[1] - val[0]);
+          const diff = i === totalIdx ? val[1] : (val[1] - val[0]);
           const formattedVal = Math.abs(diff) < 0.005 ? 0 : diff;
           const mainLabel = `${formattedVal >= 0 ? '+' : ''}${formattedVal.toFixed(2)}%`;
-
-          let shareLabel = '';
-          if (i === 4) {
-            shareLabel = '(100% total)';
-          } else {
-            const sharePct = denom > 0 ? Math.round((Math.abs(diff) / denom) * 100) : 0;
-            shareLabel = `(${sharePct}% ${diff < 0 ? 'drag' : 'share'})`;
-          }
 
           const p0 = chart.scales.y.getPixelForValue(val[0]);
           const p1 = chart.scales.y.getPixelForValue(val[1]);
           const yTop = Math.min(p0, p1);
           const yBottom = Math.max(p0, p1);
           const isNeg = diff < 0;
+          const isInitBar = i < totalIdx && fy26FactorContributions[i] && fy26FactorContributions[i].isInit;
 
-          ctx.font = '700 11.5px "JetBrains Mono", monospace';
-          ctx.fillStyle = isNeg ? '#BE123C' : (i === 2 ? '#004d27' : '#0F172A');
+          ctx.font = '700 10.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = isNeg ? '#BE123C' : (isInitBar ? '#004d27' : '#0F172A');
 
           if (isNeg) {
             ctx.textBaseline = 'top';
             ctx.fillText(mainLabel, bar.x, yBottom + 5);
-            ctx.font = '600 10px "JetBrains Mono", monospace';
-            ctx.fillStyle = '#E11D48';
-            ctx.fillText(shareLabel, bar.x, yBottom + 19);
           } else {
             ctx.textBaseline = 'bottom';
-            ctx.fillText(mainLabel, bar.x, yTop - 16);
-            ctx.font = '600 10px "JetBrains Mono", monospace';
-            ctx.fillStyle = i === 2 ? '#047857' : '#475569';
-            ctx.fillText(shareLabel, bar.x, yTop - 4);
+            ctx.fillText(mainLabel, bar.x, yTop - 5);
           }
         }
         ctx.restore();
       }
     };
 
+    function getQuarterWaterfallDataset(quarterKey) {
+      let running = 0;
+      const bars = [];
+      const bgColors = [];
+      const borderColors = [];
+
+      for (const f of fy26FactorContributions) {
+        const val = f[quarterKey];
+        const start = Number(running.toFixed(2));
+        const end = Number((running + val).toFixed(2));
+        bars.push([start, end]);
+        running = end;
+
+        if (f.isInit) {
+          bgColors.push(val >= 0 ? '#00733B' : '#BE123C');
+          borderColors.push(val >= 0 ? '#004d27' : '#9F1239');
+        } else if (val < 0) {
+          bgColors.push('#BE123C');
+          borderColors.push('#9F1239');
+        } else {
+          bgColors.push('#4E79A7');
+          borderColors.push('#3E638B');
+        }
+      }
+
+      const totalVal = Number(running.toFixed(2));
+      bars.push([0, totalVal]);
+      bgColors.push('#0F172A');
+      borderColors.push('#0F172A');
+
+      const initTotal = Number(
+        fy26FactorContributions
+          .filter(f => f.isInit)
+          .reduce((s, f) => s + f[quarterKey], 0)
+          .toFixed(2)
+      );
+
+      return { bars, bgColors, borderColors, totalVal, initTotal };
+    }
+
     function initOverviewWaterfall() {
       const el = document.getElementById('liftWaterfallChart');
       if (!el) return;
+      const initialQ1 = getQuarterWaterfallDataset('q1');
       charts.liftWaterfall = new Chart(el.getContext('2d'), {
         type: 'bar',
         plugins: [waterfallConnectorPlugin],
         data: {
-          labels: ['External Factors', 'Store Features (Pop/Inc/Loc)', 'Initiative Impact (BSTS)', 'Unexplained', 'Total Lift (Est.)'],
+          labels: [...fy26FactorContributions.map(f => f.shortLabel), 'Net Total'],
           datasets: [{
-            label: 'Sales Lift (%)',
-            data: [[0, 0.8], [0.8, 1.3], [1.3, 3.68], [3.68, 4.88], [0, 4.88]],
-            backgroundColor: ['#4E79A7', '#7C6FA6', '#00733B', '#94A3B8', '#0F172A'],
-            borderColor: ['#3E638B', '#64588B', '#004d27', '#64748B', '#0F172A'],
+            label: 'Factor Contribution (%)',
+            data: initialQ1.bars,
+            backgroundColor: initialQ1.bgColors,
+            borderColor: initialQ1.borderColors,
             borderWidth: 1,
-            borderRadius: 4,
-            barPercentage: 0.56
+            borderRadius: 3,
+            barPercentage: 0.62
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 36, bottom: 26, left: 4, right: 8 } },
+          layout: { padding: { top: 34, bottom: 24, left: 4, right: 8 } },
           plugins: {
             legend: { display: false },
             tooltip: {
               callbacks: {
+                title(items) {
+                  const idx = items[0] ? items[0].dataIndex : 0;
+                  if (idx >= fy26FactorContributions.length) return 'Net Factor Contribution';
+                  return fy26FactorContributions[idx].label;
+                },
                 label(context) {
                   const val = context.raw;
-                  const row = prelimBstsResults[selectedWfModel];
-                  const diff = context.dataIndex === 4 ? Number(val[1].toFixed(2)) : Number((val[1] - val[0]).toFixed(2));
+                  const diff = context.dataIndex === fy26FactorContributions.length
+                    ? Number(val[1].toFixed(2))
+                    : Number((val[1] - val[0]).toFixed(2));
                   const formattedDiff = formatLiftPctSmart(diff);
-                  const drivers = getIllustrativeDriversForModel(selectedWfModel);
-                  const initVal = row ? row.Revenue : 0;
-                  const totalSum = drivers.external + drivers.features + initVal + drivers.unexplained;
-                  const allPositive = totalSum > 0 && drivers.external >= 0 && drivers.features >= 0 && initVal >= 0 && drivers.unexplained >= 0;
-                  const denom = allPositive ? totalSum : (Math.abs(drivers.external) + Math.abs(drivers.features) + Math.abs(initVal) + Math.abs(drivers.unexplained));
-                  if (context.dataIndex === 4) return `Total Sales Lift: ${formattedDiff} (100% of total)`;
-                  const sharePct = denom > 0 ? ((Math.abs(diff) / denom) * 100).toFixed(1) : '0.0';
-                  return `Contribution: ${formattedDiff} (${sharePct}% ${diff < 0 ? 'drag' : 'share'})`;
+                  return context.dataIndex === fy26FactorContributions.length
+                    ? `Net Factor Contribution: ${formattedDiff}`
+                    : `Contribution: ${formattedDiff}`;
                 }
               }
             }
@@ -2054,7 +1945,12 @@
           scales: {
             x: {
               grid: { display: false },
-              ticks: { font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }, color: '#334155' }
+              ticks: {
+                maxRotation: 25,
+                minRotation: 0,
+                font: { family: 'Plus Jakarta Sans', size: 10.5, weight: '600' },
+                color: '#334155'
+              }
             },
             y: {
               grace: '14%',
@@ -2075,36 +1971,108 @@
       });
     }
 
-    const execWeeklyLiftByModel = {
-      'Dedicated Cashier': [-0.01, -0.08, -0.12, 0.03, 1.46, 1.42, 0.38, -0.19, 1.31, 0.78, 0.48, 0.29, 0.60],
-      'Paint & Powder': [-0.18, -0.24, -0.10, -0.09, -0.19, -0.34, -0.10, -0.31, -0.39, -0.42, -0.40, -0.32, -0.65],
-      'Combined Lift of 3 Initiatives': [0.35, 0.57, 1.28, 2.21, 3.82, 3.34, 2.08, 1.41, 2.35, 2.40, 1.73, 1.48, 1.64],
-      'Legacy to Multi Price Point Soft Launch': [0.04, 0.56, 0.57, 1.20, 0.23, 0.41, 0.48, 0.25, -0.35, 1.27, 1.22, 0.32, 0.10, -0.05, 0.31, -0.09, 0.12, 0.16, 0.26, 0.55, 0.63, 0.03, 0.24, -0.26, 0.12, 0.44, 0.52],
-      'Legacy to Multi Price Point Roll Out': [1.52, 5.33, 5.52, 5.03, 4.53, 4.94, 5.05, 4.67, 4.39, 4.57, 5.18, 4.54, 4.18, 3.92, 4.99, 4.11, 3.87, 2.63, 3.92, 3.91, 2.86, 3.26, 3.64, 3.57, 2.68, 2.44, 2.77],
-      'Legacy to Dollar Tree Plus': [0.83, 1.46, 2.41, 3.71, 4.18, 3.74, 2.80, 3.04, 2.87, 3.07, 2.48, 2.56, 3.04, 2.86, 2.93, 2.45, 2.52, 2.36, 2.08, 2.17, 1.73, 1.74, 1.70, 1.89, 1.87, 1.89, 1.97],
-      'Dollar Tree Plus to Multi Price Point Soft Launch': [0.35, -0.23, 0.23, 0.47, 1.21, 0.77, 0.71, 0.91, -0.04, 0.75, 0.36, 0.39, 0.48, 0.24, 0.11, 0.17, -0.25, 0.76, 0.62, 0.32, -0.13, 0.06, 0.19, 0.62, 0.11, -0.01, -0.40],
-      'Dollar Tree Plus to Multi Price Point Roll Out': [-0.97, -1.15, -0.22, -0.97, 0.67, 0.96, 0.11, -0.04, -0.56, -1.08, -1.80, -1.59, -2.61, -0.53, -3.00, -0.61, 0.22, -0.89, -2.67, -1.45, -1.25, -1.79, -2.88, -2.95, -0.50, -2.21, -0.68],
-      'Overall Multi Price Point': [0.54, 0.89, 1.50, 2.27, 2.55, 2.26, 1.80, 1.91, 1.43, 2.04, 1.65, 1.51, 1.69, 1.54, 1.59, 1.32, 1.28, 1.44, 1.30, 1.33, 0.97, 0.93, 0.98, 1.10, 1.02, 1.02, 1.00]
+    function selectWfQuarter(q) {
+      selectedWfQuarter = q;
+      ['q1', 'q2'].forEach(k => {
+        const btn = document.getElementById(`wfQuarterTab-${k}`);
+        if (!btn) return;
+        const on = k === q;
+        btn.className = on
+          ? 'px-3.5 py-1.5 text-xs font-bold rounded transition-colors bg-dt-emerald text-white'
+          : 'px-3.5 py-1.5 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900';
+      });
+      updateFactorBreakdownSection();
+    }
+
+    function updateFactorBreakdownSection() {
+      const ds = getQuarterWaterfallDataset(selectedWfQuarter);
+      const qTitle = selectedWfQuarter === 'q1' ? 'FY26 Q1' : 'FY26 Q2';
+
+      const readoutInitEl = document.getElementById('wfFactorInitTotal');
+      const horizonNoteEl = document.getElementById('wfWaterfallHorizonNote');
+
+      if (readoutInitEl) readoutInitEl.innerText = `${ds.initTotal >= 0 ? '+' : ''}${ds.initTotal.toFixed(2)}%`;
+      if (horizonNoteEl) horizonNoteEl.innerText = `${qTitle} Feature Contribution Waterfall (%)`;
+
+      if (charts.liftWaterfall) {
+        charts.liftWaterfall.data.datasets[0].data = ds.bars;
+        charts.liftWaterfall.data.datasets[0].backgroundColor = ds.bgColors;
+        charts.liftWaterfall.data.datasets[0].borderColor = ds.borderColors;
+        charts.liftWaterfall.update();
+      }
+    }
+
+    const execCumulativeLiftByModel = {
+      'Paint & Powder': [-0.21, -0.28, -0.47, -0.38, -0.39, -0.42, -0.41, -0.38, -0.36, -0.36, -0.36, -0.39, -0.45],
+      'Dedicated Cashier': [0.03, -0.07, 0.00, 0.04, 0.32, 0.50, 0.47, 0.45, 0.55, 0.61, 0.63, 0.62, 0.62],
+      'Legacy to Multi Price Point Soft Launch': [0.29, 0.38, 0.56, 0.79, 1.03, 1.17, 1.20, 1.25, 1.24, 1.28, 1.28, 1.26, 1.24, 1.26, 1.28, 1.27, 1.27, 1.28, 1.29, 1.29, 1.29, 1.28, 1.28, 1.28, 1.27, 1.27, 1.26],
+      'Legacy to Dollar Tree Plus': [0.62, 0.99, 1.43, 1.96, 2.44, 2.69, 2.71, 2.76, 2.78, 2.82, 2.80, 2.75, 2.74, 2.74, 2.75, 2.71, 2.70, 2.69, 2.66, 2.64, 2.60, 2.57, 2.54, 2.51, 2.49, 2.46, 2.44],
+      'Dollar Tree Plus to Multi Price Point Soft Launch': [0.21, -0.20, -0.16, -0.07, 0.15, 0.24, 0.32, 0.46, 0.36, 0.40, 0.38, 0.38, 0.37, 0.36, 0.33, 0.31, 0.26, 0.28, 0.27, 0.26, 0.24, 0.23, 0.22, 0.23, 0.23, 0.22, 0.19]
     };
 
+    const execWeeklyRevenueByModel = {
+      'Paint & Powder': {
+        actual: [17016234.94, 18332940.62, 16925115.40, 16742511.89, 16660113.69, 16954374.78, 17317027.67, 17141951.87, 16886483.73, 17291952.84, 17285935.82, 17121543.19, 17228954.57],
+        baseline: [17051494.78, 18398120.81, 17073864.35, 16753858.95, 16732060.87, 17052359.29, 17375591.10, 17182247.01, 16919375.47, 17343252.37, 17348902.80, 17243399.33, 17432243.91]
+      },
+      'Dedicated Cashier': {
+        actual: [12767887.69, 13025315.94, 13915431.40, 14026845.80, 13599964.57, 14346357.73, 18399512.41, 12949997.81, 13146800.22, 13362417.49, 14066029.56, 15878606.08, 14056888.29],
+        baseline: [12764312.62, 13047466.95, 13896998.92, 14006649.52, 13405094.80, 14157907.97, 18334819.57, 12913307.79, 12961660.51, 13212535.11, 13950168.19, 15786814.56, 13967553.67]
+      },
+      'Legacy to Dollar Tree Plus': {
+        actual: [40050924.08, 40863220.01, 40911532.11, 39781065.78, 41939273.72, 43833849.10, 43398473.18, 41956443.28, 40958977.77, 42824288.59, 42155557.48, 42534699.68, 40800501.90, 41807948.89, 42299686.02, 42394303.75, 41542555.54, 41261134.53, 42467979.37, 43099198.13, 43518240.77, 41353663.92, 43077773.62, 44791243.28, 44412588.16, 46479320.25, 42458790.64],
+        baseline: [39803818.44, 40317115.29, 39984663.91, 38386785.41, 40209611.68, 42194773.33, 42215969.82, 40681614.52, 39798864.37, 41514547.00, 41075447.99, 41608171.84, 39753080.68, 40702216.62, 41129007.75, 41473327.52, 40514673.43, 40267899.88, 41595346.50, 42168610.62, 42663787.72, 40594600.62, 42277153.97, 43922615.29, 43606464.22, 45584200.89, 41698366.32]
+      },
+      'Dollar Tree Plus to Multi Price Point Soft Launch': {
+        actual: [29867469.27, 30940580.37, 32138044.09, 35285871.34, 24627500.62, 24912457.05, 26173540.67, 25889477.94, 25353665.75, 26758793.47, 27876367.77, 30170083.57, 25604914.14, 25530943.99, 26023978.63, 28259009.85, 25432268.40, 29172177.97, 25177561.18, 26328334.88, 25190692.30, 25306682.36, 25831679.34, 27991335.84, 25774690.03, 24860425.67, 24360287.87],
+        baseline: [29805613.38, 31122213.54, 32164291.51, 35231120.89, 24312090.79, 24716161.29, 25949588.78, 25490278.20, 25471114.50, 26552763.51, 27826275.76, 30075456.77, 25527937.84, 25463892.28, 26058758.84, 28280373.46, 25581497.66, 28997792.37, 25129005.98, 26314575.51, 25245998.90, 25350098.77, 25789999.65, 27872126.08, 25732604.67, 24889616.03, 24472065.75]
+      },
+      'Legacy to Multi Price Point Soft Launch': {
+        actual: [119188283.3, 123212053.9, 124780656.6, 125321923.5, 117034315.1, 119615058.4, 125415294.2, 117514819.7, 115754301.2, 120695739.5, 122932799.7, 126692491.2, 118368698.1, 86720237.86, 88350035.81, 91492729.02, 86143734.92, 89654656.43, 87905731.93, 90180938.62, 87796351.47, 86130893.83, 89321211.67, 93317779.23, 90826640.51, 91142673.87, 86592341.39],
+        baseline: [118840156.6, 122637187.8, 123668264.8, 123508695.0, 114666436.0, 117413980.3, 123725334.5, 115621875.9, 114443247.2, 118706041.0, 121376193.4, 125455100.7, 117123196.9, 85368614.45, 86961242.08, 90424848.35, 85056213.73, 88311422.49, 86706240.59, 88910677.96, 86713538.62, 85240183.82, 88231068.55, 92196374.67, 89856711.44, 90086939.47, 85736236.40]
+      }
+    };
+
+    const timelineZeroLinePlugin = {
+      id: 'timelineZeroLine',
+      beforeDatasetsDraw(chart) {
+        const yScale = chart.scales && chart.scales.y;
+        const area = chart.chartArea;
+        if (!yScale || !area) return;
+        const yZero = yScale.getPixelForValue(0);
+        if (yZero < area.top || yZero > area.bottom) return;
+        const { ctx } = chart;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.4;
+        ctx.moveTo(area.left, yZero);
+        ctx.lineTo(area.right, yZero);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    function formatDollarsMillions(val, includeSign = false) {
+      const m = val / 1e6;
+      const sign = includeSign ? (m >= 0 ? '+' : '-') : (m < 0 ? '-' : '');
+      return `${sign}$${Math.abs(m).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`;
+    }
+
     function getTimelineProfileForModel(modelKey) {
-      const drivers = getIllustrativeDriversForModel(modelKey);
-      const extBase = drivers.external;
-      const featBase = drivers.features;
-      const unexpBase = drivers.unexplained;
-
-      const initSeries = (execWeeklyLiftByModel[modelKey] || execWeeklyLiftByModel['Legacy to Dollar Tree Plus']).slice();
-      const weekCount = initSeries.length;
+      const cumulativeSeries = (execCumulativeLiftByModel[modelKey] || execCumulativeLiftByModel['Legacy to Dollar Tree Plus']).slice();
+      const weekCount = cumulativeSeries.length;
       const labels = Array.from({ length: weekCount }, (_, i) => `Wk ${i + 1}`);
-
-      const extSeries = labels.map(() => extBase);
-      const featSeries = labels.map(() => featBase);
-      const unexpSeries = labels.map(() => unexpBase);
-      const totalSeries = labels.map((_, idx) =>
-        Number((extSeries[idx] + featSeries[idx] + unexpSeries[idx] + initSeries[idx]).toFixed(2))
-      );
-
-      return { weekCount, labels, extSeries, featSeries, unexpSeries, initSeries, totalSeries };
+      const revObj = execWeeklyRevenueByModel[modelKey] || null;
+      return {
+        weekCount,
+        labels,
+        cumulativeSeries,
+        hasRevenueSeries: Boolean(revObj),
+        actualSeries: revObj ? revObj.actual.slice() : null,
+        baselineSeries: revObj ? revObj.baseline.slice() : null
+      };
     }
 
     function initOverviewTimelineChart() {
@@ -2112,14 +2080,13 @@
       if (!el) return;
       charts.liftTimeline = new Chart(el.getContext('2d'), {
         type: 'line',
+        plugins: [timelineZeroLinePlugin],
         data: {
           labels: [],
           datasets: [
-            { label: 'External Factors', data: [], borderColor: '#6E9EC0', backgroundColor: '#6E9EC0', borderWidth: 1.8, pointRadius: 2, tension: 0.2, fill: false, order: 4 },
-            { label: 'Store Features (Pop/Inc/Loc)', data: [], borderColor: '#C6925E', backgroundColor: '#C6925E', borderWidth: 1.8, borderDash: [5, 3], pointRadius: 2, tension: 0.2, fill: false, order: 3 },
-            { label: 'Unexplained', data: [], borderColor: '#94A3B8', backgroundColor: '#94A3B8', borderWidth: 1.8, borderDash: [2, 3], pointRadius: 2, tension: 0.2, fill: false, order: 2 },
-            { label: 'Initiative Impact (BSTS)', data: [], borderColor: '#5B9A77', backgroundColor: '#5B9A77', borderWidth: 2.3, pointRadius: 2.8, tension: 0.25, fill: false, order: 1 },
-            { label: 'Net Total Revenue Lift', data: [], borderColor: '#1E293B', backgroundColor: '#1E293B', borderWidth: 2.4, borderDash: [6, 3], pointRadius: 3, pointBackgroundColor: '#1E293B', tension: 0.25, fill: false, order: 0 }
+            { label: 'Cumulative Lift (%)', yAxisID: 'y', data: [], borderColor: '#00733B', backgroundColor: '#00733B', borderWidth: 2.8, pointRadius: 3.2, pointHoverRadius: 5, tension: 0.22, fill: false, order: 1 },
+            { label: 'Weekly Actual ($M)', yAxisID: 'y1', data: [], borderColor: '#2563EB', backgroundColor: '#2563EB', borderWidth: 2.1, pointRadius: 2.4, pointHoverRadius: 4.5, tension: 0.18, fill: false, order: 2 },
+            { label: 'Weekly Baseline ($M)', yAxisID: 'y1', data: [], borderColor: '#64748B', backgroundColor: '#64748B', borderDash: [5, 4], borderWidth: 1.9, pointRadius: 1.8, pointHoverRadius: 4, tension: 0.18, fill: false, order: 3 }
           ]
         },
         options: {
@@ -2130,13 +2097,30 @@
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: ctx => `${ctx.dataset.label}: ${Number(ctx.raw) >= 0 ? '+' : ''}${Number(ctx.raw).toFixed(2)}%`
+                title: items => {
+                  const lbl = items[0] ? items[0].label : '';
+                  return lbl;
+                },
+                label: ctx => {
+                  if (ctx.dataset.yAxisID === 'y1') {
+                    return `${ctx.dataset.label}: $${Number(ctx.raw).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`;
+                  }
+                  return `${ctx.dataset.label}: ${Number(ctx.raw) >= 0 ? '+' : ''}${Number(ctx.raw).toFixed(2)}%`;
+                },
+                afterBody: items => {
+                  const idx = items[0] ? items[0].dataIndex : -1;
+                  const tl = getTimelineProfileForModel(selectedWfModel);
+                  if (!tl.hasRevenueSeries || idx < 0 || idx >= tl.actualSeries.length) return [];
+                  const diff = tl.actualSeries[idx] - tl.baselineSeries[idx];
+                  return [`Weekly Revenue Diff: ${formatDollarsMillions(diff, true)}`];
+                }
               }
             }
           },
           scales: {
             x: { grid: { display: false }, ticks: { font: { family: 'JetBrains Mono', size: 10.5, weight: '600' }, color: '#334155' } },
             y: {
+              position: 'left',
               stacked: false,
               grace: '12%',
               grid: { color: '#F1F5F9' },
@@ -2149,7 +2133,22 @@
                 font: { family: 'JetBrains Mono', size: 10 },
                 color: '#64748B'
               },
-              title: { display: true, text: 'Sales Lift (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
+              title: { display: true, text: 'Cumulative Lift (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
+            },
+            y1: {
+              position: 'right',
+              display: true,
+              grace: '15%',
+              grid: { drawOnChartArea: false },
+              ticks: {
+                callback: v => {
+                  const rounded = Number(v.toFixed(1));
+                  return `$${Number.isInteger(rounded) ? rounded.toLocaleString() : rounded.toFixed(1)}M`;
+                },
+                font: { family: 'JetBrains Mono', size: 10 },
+                color: '#2563EB'
+              },
+              title: { display: true, text: 'Weekly Revenue ($M)', font: { size: 10, weight: 'bold' }, color: '#2563EB' }
             }
           }
         }
@@ -2163,87 +2162,71 @@
       updateOverviewWaterfall();
     }
 
-    function selectTopOppFallbackModel(model) {
-      selectedTopOppFallbackModel = model;
-      updateTopOpportunitiesTable(selectedWfModel);
-    }
-
     function openSelectedModelDeepDive() {
-      const targetModel = selectedWfModel === 'Combined Lift of 3 Initiatives' ? selectedTopOppFallbackModel : selectedWfModel;
-      const initKey = getInitiativeForModel(targetModel);
-      if (initKey === 'mpp') selectedDeepDiveMppModel = targetModel;
+      const initKey = getInitiativeForModel(selectedWfModel);
+      if (initKey === 'mpp') selectedDeepDiveMppModel = selectedWfModel;
       navigateTo('init', { initiative: initKey });
     }
 
     function updateOverviewWaterfall() {
+      updateFactorBreakdownSection();
+
       const row = prelimBstsResults[selectedWfModel];
-      const drivers = getIllustrativeDriversForModel(selectedWfModel);
       if (!row) return;
 
-      const ext = drivers.external;
-      const feat = drivers.features;
       const initLift = row.Revenue;
-      const unexp = drivers.unexplained;
-
-      const s1Start = 0;
-      const s1End = Number(ext.toFixed(2));
-      const s2Start = s1End;
-      const s2End = Number((s2Start + feat).toFixed(2));
-      const s3Start = s2End;
-      const s3End = Number((s3Start + initLift).toFixed(2));
-      const s4Start = s3End;
-      const s4End = Number((s4Start + unexp).toFixed(2));
-      const totalLift = s4End;
-
-      const readoutTotalEl = document.getElementById('wfReadoutTotal');
       const readoutInitEl = document.getElementById('wfReadoutInitiative');
       const readoutInitCardEl = document.getElementById('wfReadoutInitCard');
-      const evalMetaEl = document.getElementById('wfEvalWindowMeta');
-      const horizonNoteEl = document.getElementById('wfWaterfallHorizonNote');
+      const readoutHorizonEl = document.getElementById('wfReadoutHorizon');
       const timelineMetaEl = document.getElementById('wfTimelineMeta');
       const timelineDescEl = document.getElementById('wfTimelineDesc');
       const initSwatchEl = document.getElementById('wfTimelineInitSwatch');
+      const seriesLabelEl = document.getElementById('wfTimelineSeriesLabel');
+      const revLegendEl = document.getElementById('wfTimelineRevLegend');
 
-      if (readoutTotalEl) readoutTotalEl.innerText = `${totalLift >= 0 ? '+' : ''}${totalLift.toFixed(2)}%`;
       if (readoutInitEl) {
         readoutInitEl.innerText = `${initLift >= 0 ? '+' : ''}${initLift.toFixed(2)}%`;
         readoutInitEl.className = `font-mono text-sm font-extrabold tabular-nums ${initLift >= 0 ? 'text-dt-emerald' : 'text-rose-700'}`;
       }
       if (readoutInitCardEl) {
-        readoutInitCardEl.className = `h-10 rounded-md px-3.5 flex items-center justify-between gap-2 text-xs shadow-xs border ${initLift >= 0 ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`;
+        readoutInitCardEl.className = `h-10 rounded-md px-4 flex items-center justify-between gap-3 text-xs shadow-xs border ${initLift >= 0 ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`;
       }
       const tl = getTimelineProfileForModel(selectedWfModel);
-      if (evalMetaEl) evalMetaEl.innerText = 'Sales Lift Breakdown';
-      if (horizonNoteEl) horizonNoteEl.innerText = `${row.horizon} Evaluation Average`;
-      if (timelineMetaEl) timelineMetaEl.innerText = `${tl.weekCount}-Week Trajectory (Wk 1\u2013Wk ${tl.weekCount})`;
+      if (readoutHorizonEl) readoutHorizonEl.innerText = `${tl.weekCount} Weeks`;
+      if (timelineMetaEl) {
+        timelineMetaEl.innerText = `${tl.weekCount}-Week Cumulative Lift (Wk 1\u2013Wk ${tl.weekCount})`;
+      }
       if (timelineDescEl) {
-        timelineDescEl.innerText = selectedWfModel === 'Combined Lift of 3 Initiatives'
-          ? 'Combined weekly sales lift summing Overall Multi Price Point + Dedicated Cashier + Paint & Powder across their shared 3-month (13-week) evaluation timeline.'
-          : `Weekly factor sales lift lines and net total lift for ${selectedWfModel} across its ${tl.weekCount}-week evaluation timeline (${row.horizon}).`;
+        timelineDescEl.innerText = tl.hasRevenueSeries
+          ? `Cumulative sales lift (%) and weekly actual vs. baseline revenue ($M) for ${selectedWfModel} across Weeks 1\u2013${tl.weekCount} (${row.horizon}).`
+          : `Cumulative initiative sales lift for ${selectedWfModel} across Weeks 1\u2013${tl.weekCount} (${row.horizon}).`;
       }
       if (initSwatchEl) {
-        initSwatchEl.className = `w-3.5 h-0.5 inline-block ${initLift >= 0 ? 'bg-[#5B9A77]' : 'bg-[#C47C88]'}`;
+        initSwatchEl.className = `w-3.5 h-0.5 inline-block ${initLift >= 0 ? 'bg-[#00733B]' : 'bg-[#BE123C]'}`;
       }
-
-      if (charts.liftWaterfall) {
-        charts.liftWaterfall.data.datasets[0].data = [[s1Start, s1End], [s2Start, s2End], [s3Start, s3End], [s4Start, s4End], [0, totalLift]];
-        const initColor = initLift >= 0 ? '#00733B' : '#BE123C';
-        const initBorder = initLift >= 0 ? '#004d27' : '#9F1239';
-        const totalColor = totalLift >= 0 ? '#0F172A' : '#881337';
-        charts.liftWaterfall.data.datasets[0].backgroundColor = ['#4E79A7', '#7C6FA6', initColor, '#94A3B8', totalColor];
-        charts.liftWaterfall.data.datasets[0].borderColor = ['#3E638B', '#64588B', initBorder, '#64748B', totalColor];
-        charts.liftWaterfall.update();
-      }
+      if (seriesLabelEl) seriesLabelEl.innerText = 'Cumulative Lift (%)';
+      if (revLegendEl) revLegendEl.classList.toggle('hidden', !tl.hasRevenueSeries);
 
       if (charts.liftTimeline) {
         charts.liftTimeline.data.labels = tl.labels;
-        charts.liftTimeline.data.datasets[0].data = tl.extSeries;
-        charts.liftTimeline.data.datasets[1].data = tl.featSeries;
-        charts.liftTimeline.data.datasets[2].data = tl.unexpSeries;
-        charts.liftTimeline.data.datasets[3].data = tl.initSeries;
-        charts.liftTimeline.data.datasets[3].borderColor = initLift >= 0 ? '#5B9A77' : '#C47C88';
-        charts.liftTimeline.data.datasets[3].backgroundColor = initLift >= 0 ? '#5B9A77' : '#C47C88';
-        charts.liftTimeline.data.datasets[4].data = tl.totalSeries;
+        charts.liftTimeline.data.datasets[0].label = 'Cumulative Lift (%)';
+        charts.liftTimeline.data.datasets[0].data = tl.cumulativeSeries;
+        charts.liftTimeline.data.datasets[0].borderColor = initLift >= 0 ? '#00733B' : '#BE123C';
+        charts.liftTimeline.data.datasets[0].backgroundColor = initLift >= 0 ? '#00733B' : '#BE123C';
+
+        if (tl.hasRevenueSeries) {
+          charts.liftTimeline.data.datasets[1].data = tl.actualSeries.map(v => Number((v / 1e6).toFixed(2)));
+          charts.liftTimeline.data.datasets[1].hidden = false;
+          charts.liftTimeline.data.datasets[2].data = tl.baselineSeries.map(v => Number((v / 1e6).toFixed(2)));
+          charts.liftTimeline.data.datasets[2].hidden = false;
+          charts.liftTimeline.options.scales.y1.display = true;
+        } else {
+          charts.liftTimeline.data.datasets[1].data = [];
+          charts.liftTimeline.data.datasets[1].hidden = true;
+          charts.liftTimeline.data.datasets[2].data = [];
+          charts.liftTimeline.data.datasets[2].hidden = true;
+          charts.liftTimeline.options.scales.y1.display = false;
+        }
         charts.liftTimeline.update();
       }
 
@@ -2251,18 +2234,9 @@
     }
 
     function updateTopOpportunitiesTable(modelKey) {
-      const isCombined = modelKey === 'Combined Lift of 3 Initiatives';
-      const noteBarEl = document.getElementById('capexCombinedNoteBar');
-      const overrideSelEl = document.getElementById('capexModelOverrideSelect');
-      if (noteBarEl) noteBarEl.classList.toggle('hidden', !isCombined);
-      if (overrideSelEl && overrideSelEl.value !== selectedTopOppFallbackModel) {
-        overrideSelEl.value = selectedTopOppFallbackModel;
-      }
-
-      const effectiveKey = isCombined ? selectedTopOppFallbackModel : modelKey;
-      const base = prelimBstsResults[effectiveKey] || prelimBstsResults['Legacy to Dollar Tree Plus'];
-      const cfg = capitalRecommendationByModel[effectiveKey] || { isEmpiricalCells: true };
-      const breakdown = programClusterZoneBreakdowns[effectiveKey];
+      const base = prelimBstsResults[modelKey] || prelimBstsResults['Legacy to Dollar Tree Plus'];
+      const cfg = capitalRecommendationByModel[modelKey] || { isEmpiricalCells: true };
+      const breakdown = programClusterZoneBreakdowns[modelKey];
 
       let enrichedCombos = [];
       if (breakdown && breakdown.cells && cfg.isEmpiricalCells) {
@@ -2289,7 +2263,7 @@
 
       const nameEl = document.getElementById('wfCapexModelName');
       const tbody = document.getElementById('capexTopTableBody');
-      if (nameEl) nameEl.innerText = isCombined ? `${effectiveKey} (Individual Initiative View)` : effectiveKey;
+      if (nameEl) nameEl.innerText = modelKey;
       if (!tbody) return;
 
       tbody.innerHTML = enrichedCombos.map((c, idx) => {
@@ -2299,7 +2273,7 @@
           ? `<span class="font-bold text-slate-900">${c.stores.toLocaleString()}</span>`
           : '&mdash;';
         return `
-          <tr onclick="jumpFromOpportunityRow('${effectiveKey.replace(/'/g, "\\'")}', ${c.clusterId}, ${c.zone})" class="cursor-pointer hover:bg-emerald-50/40 transition-colors ${idx === 0 ? 'bg-emerald-50/20' : ''}">
+          <tr onclick="jumpFromOpportunityRow('${modelKey.replace(/'/g, "\\'")}', ${c.clusterId}, ${c.zone})" class="cursor-pointer hover:bg-emerald-50/40 transition-colors ${idx === 0 ? 'bg-emerald-50/20' : ''}">
             <td class="py-3 px-4 font-mono font-bold ${idx === 0 ? 'text-dt-emerald' : 'text-slate-600'}">#${idx + 1}${idx === 0 ? ' Top' : ''}</td>
             <td class="py-3 px-4 font-semibold text-slate-900">Cohort ${c.clusterId}: ${c.arch.name}</td>
             <td class="py-3 px-4 text-slate-700 font-medium">Zone ${c.zone} (${usZoneNames[c.zone] || ''})</td>
@@ -2847,25 +2821,30 @@
 
         const targetCluster = filterCluster !== undefined ? String(filterCluster) : (clusterSel ? clusterSel.value : 'all');
         const targetZone = filterZone !== undefined ? String(filterZone) : (zoneSel ? zoneSel.value : 'all');
-        refreshDeepDiveZoneOptions(modelKey, targetCluster, targetZone);
-        const syncedZone = zoneSel ? zoneSel.value : 'all';
-        refreshDeepDiveClusterOptions(modelKey, syncedZone, targetCluster);
+        refreshDeepDiveClusterOptions(modelKey, targetCluster);
+        const syncedCluster = clusterSel ? clusterSel.value : 'all';
+        refreshDeepDiveZoneOptions(modelKey, syncedCluster, targetZone);
         updateDeepDiveSimulator('init');
       }
     }
 
-    function refreshDeepDiveClusterOptions(modelKey, zoneVal = 'all', desiredCluster) {
+    function refreshDeepDiveClusterOptions(modelKey, desiredCluster) {
       const clusterSel = document.getElementById('simClusterSelect');
       if (!clusterSel) return;
+      const empirical = programClusterZoneBreakdowns[modelKey];
       const prevCluster = desiredCluster !== undefined ? String(desiredCluster) : clusterSel.value;
 
+      const availableClusters = archetypesData.filter(arch =>
+        !empirical || (empirical.clusters[arch.id] && empirical.clusters[arch.id].stores > 0)
+      );
+
       let optionsHtml = `<option value="all">All Cohorts (Program Total)</option>`;
-      for (const arch of archetypesData) {
+      for (const arch of availableClusters) {
         optionsHtml += `<option value="${arch.id}">Cohort ${arch.id}: ${arch.name}</option>`;
       }
       clusterSel.innerHTML = optionsHtml;
 
-      const validValues = ['all', ...archetypesData.map(a => String(a.id))];
+      const validValues = ['all', ...availableClusters.map(a => String(a.id))];
       clusterSel.value = validValues.includes(prevCluster) ? prevCluster : 'all';
     }
 
@@ -2873,16 +2852,32 @@
       const zoneSel = document.getElementById('simZoneSelect');
       if (!zoneSel) return;
       const meta = programCoverageMeta[activeInitiative] || programCoverageMeta.mpp;
+      const empirical = programClusterZoneBreakdowns[modelKey];
       const maxZone = meta.maxZone || 9;
       const prevZone = desiredZone !== undefined ? String(desiredZone) : zoneSel.value;
 
-      let optionsHtml = `<option value="all">All Zones (Program Total)</option>`;
+      const availableZones = [];
       for (let z = 1; z <= maxZone; z++) {
+        if (!empirical) {
+          availableZones.push(z);
+        } else if (clusterVal === 'all') {
+          if (empirical.zones[z] && empirical.zones[z].stores > 0) availableZones.push(z);
+        } else {
+          const cell = empirical.cells[`${clusterVal}-${z}`];
+          if (cell && cell.stores > 0) availableZones.push(z);
+        }
+      }
+
+      const allZonesLabel = clusterVal === 'all'
+        ? 'All Zones (Program Total)'
+        : `All Available Zones (Cohort ${clusterVal})`;
+      let optionsHtml = `<option value="all">${allZonesLabel}</option>`;
+      for (const z of availableZones) {
         optionsHtml += `<option value="${z}">Zone ${z} &mdash; ${usZoneNames[z] || ''}</option>`;
       }
       zoneSel.innerHTML = optionsHtml;
 
-      const validValues = ['all', ...Array.from({ length: maxZone }, (_, i) => String(i + 1))];
+      const validValues = ['all', ...availableZones.map(z => String(z))];
       zoneSel.value = validValues.includes(prevZone) ? prevZone : 'all';
     }
 
@@ -3044,80 +3039,6 @@
       };
     }
 
-    function initBSTSTrajectoryChart() {
-      const el = document.getElementById('bstsTrajectoryChart');
-      if (!el) return;
-      charts.bstsTrajectory = new Chart(el.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: [],
-          datasets: [
-            { label: 'Weekly Lift (%)', data: [], borderColor: '#00733B', backgroundColor: '#00733B', borderWidth: 2.4, pointRadius: 3.5, pointHoverRadius: 5.5, tension: 0.2, order: 1 },
-            { label: 'Baseline Reference (0%)', data: [], borderColor: '#64748B', borderDash: [5, 4], borderWidth: 1.8, pointRadius: 0, tension: 0, order: 2 }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label(ctx) {
-                  const val = Number(ctx.raw);
-                  return `${ctx.dataset.label}: ${val >= 0 ? '+' : ''}${val.toFixed(2)}%`;
-                }
-              }
-            }
-          },
-          scales: {
-            x: { grid: { display: false }, ticks: { font: { family: 'JetBrains Mono', size: 10 }, color: '#64748B' } },
-            y: {
-              grid: { color: '#F1F5F9' },
-              ticks: {
-                stepSize: 1,
-                callback(v) {
-                  const n = Math.round(v) || 0;
-                  return (n > 0 ? '+' : '') + n + '%';
-                },
-                font: { family: 'JetBrains Mono', size: 10 },
-                color: '#64748B'
-              },
-              title: { display: true, text: 'Sales Lift (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
-            }
-          }
-        }
-      });
-    }
-
-    function getWeeklyTrajectorySeries(modelKey, clusterVal, zoneVal, read) {
-      if (zoneVal !== 'all' || !read.hasData) return null;
-
-      const empWeekly = weeklyCohortTrajectoryData[modelKey];
-      if (empWeekly) {
-        const weekCount = empWeekly.weekCount;
-        const labels = Array.from({ length: weekCount }, (_, i) => (i === 0 ? 'Launch Wk' : `Wk +${i}`));
-        const series = clusterVal === 'all'
-          ? empWeekly.overall.slice()
-          : (empWeekly.cohorts[parseInt(clusterVal, 10)] || empWeekly.overall).slice();
-        return { weekCount, labels, series, isEmpirical: true };
-      }
-
-      // MPP models: 27 weeks (Launch Wk to Wk +26), illustrative trajectory until weekly actuals are supplied
-      const weekCount = 27;
-      const labels = Array.from({ length: weekCount }, (_, i) => (i === 0 ? 'Launch Wk' : `Wk +${i}`));
-      const cId = clusterVal === 'all' ? 0 : parseInt(clusterVal, 10);
-      const rawWeights = labels.map((_, i) => {
-        const ramp = 0.72 + 0.42 * (1 - Math.exp(-i / 6));
-        const wave = Math.sin((i + cId * 1.3) * 0.65) * 0.08;
-        return ramp + wave;
-      });
-      const meanWeight = rawWeights.reduce((a, b) => a + b, 0) / weekCount;
-      const series = rawWeights.map(w => Number(((read.liftPct * w) / (meanWeight || 1)).toFixed(2)));
-      return { weekCount, labels, series, isEmpirical: false };
-    }
-
     function updateDeepDiveSimulator(trigger = 'init') {
       const modelKey = getActiveDeepDiveModelKey();
       const clusterSel = document.getElementById('simClusterSelect');
@@ -3129,8 +3050,6 @@
       const clusterVal = clusterSel.value;
       if (trigger === 'cluster') {
         refreshDeepDiveZoneOptions(modelKey, clusterVal);
-      } else if (trigger === 'zone') {
-        refreshDeepDiveClusterOptions(modelKey, zoneSel.value);
       }
       const zoneVal = zoneSel.value;
       const metric = 'Revenue';
@@ -3144,14 +3063,9 @@
       const arch = isAllClusters ? null : archetypesData.find(a => a.id === cId);
       const clusterTitle = isAllClusters ? 'All Cohorts' : `Cohort ${cId} (${arch.name})`;
       const zoneTitle = isAllZones ? 'All Zones' : `Zone ${zId} (${usZoneNames[zId] || ''})`;
-      const storeWord = read.stores === 1 ? 'Store' : 'Stores';
 
       document.getElementById('simSelectionHeader').innerText = `${modelKey} \u00B7 ${clusterTitle} \u00B7 ${zoneTitle} \u00B7 Revenue Lift`;
-      document.getElementById('simWindowMeta').innerText = read.hasData
-        ? `${read.stores.toLocaleString()} Test ${storeWord}`
-        : '0 Test Stores';
 
-      const phaseSeed = (cId * 2 + zId) % 12;
       const periodHeaderEl = document.getElementById('simTablePeriodColHeader');
       const tableWrapEl = document.getElementById('simTableScrollWrap');
 
@@ -3168,111 +3082,49 @@
           </tr>
         `;
         tfoot.innerHTML = '';
-        updateDeepDiveChart(modelKey, clusterTitle, zoneTitle, phaseSeed, read, null);
+        updateDeepDiveChart(modelKey, clusterTitle, zoneTitle, read);
         return;
       }
 
-      const weeklyData = getWeeklyTrajectorySeries(modelKey, clusterVal, zoneVal, read);
+      if (tableWrapEl) tableWrapEl.classList.add('hidden');
+      tbody.innerHTML = '';
+      tfoot.innerHTML = '';
 
-      if (weeklyData) {
-        // Weekly lift table removed when graph is active
-        if (tableWrapEl) tableWrapEl.classList.add('hidden');
-        tbody.innerHTML = '';
-        tfoot.innerHTML = '';
-      } else {
-        // Zone / Cohort x Zone lift is displayed cleanly in bstsZoneLiftSpotlight and the 2 KPI cards
-        if (tableWrapEl) tableWrapEl.classList.add('hidden');
-        tbody.innerHTML = '';
-        tfoot.innerHTML = '';
-      }
-
-      updateDeepDiveChart(modelKey, clusterTitle, zoneTitle, phaseSeed, read, weeklyData);
+      updateDeepDiveChart(modelKey, clusterTitle, zoneTitle, read);
     }
 
-    function updateDeepDiveChart(modelKey, clusterTitle, zoneTitle, phaseSeed, read, weeklyData) {
-      const chartWrapEl = document.getElementById('bstsTrajectoryChartWrap');
-      const zoneSpotEl = document.getElementById('bstsZoneLiftSpotlight');
-      const zoneSpotCardEl = document.getElementById('bstsZoneSpotlightCard');
-      const zoneSpotScopeEl = document.getElementById('bstsZoneSpotlightScope');
-      const zoneSpotValEl = document.getElementById('bstsZoneSpotlightValue');
-      const zoneSpotMetaEl = document.getElementById('bstsZoneSpotlightMeta');
-      const titleEl = document.getElementById('bstsChartTitle');
-      const subtitleEl = document.getElementById('bstsChartSubtitle');
-      const footnoteEl = document.getElementById('bstsChartFootnote');
+    function updateDeepDiveChart(modelKey, clusterTitle, zoneTitle, read) {
       const avgLiftWrapEl = document.getElementById('bstsCardAvgLiftWrap');
       const avgLiftEl = document.getElementById('bstsCardAvgLift');
-      const avgPctEl = document.getElementById('bstsCardAvgPct');
-
-      const showChart = Boolean(weeklyData && read.hasData);
-      const showZoneSpotlight = Boolean(!weeklyData && read.hasData);
-      if (chartWrapEl) chartWrapEl.classList.toggle('hidden', !showChart);
-      if (zoneSpotEl) zoneSpotEl.classList.toggle('hidden', !showZoneSpotlight);
-
-      if (showChart && charts.bstsTrajectory) {
-        const zeroSeries = weeklyData.labels.map(() => 0);
-        charts.bstsTrajectory.data.labels = weeklyData.labels;
-        charts.bstsTrajectory.data.datasets[0].data = weeklyData.series;
-        charts.bstsTrajectory.data.datasets[1].data = zeroSeries;
-        charts.bstsTrajectory.options.scales.y.title.text = 'Sales Lift (%)';
-        charts.bstsTrajectory.update();
-
-        if (titleEl) {
-          titleEl.innerText = `${weeklyData.weekCount}-Week Revenue Lift Trajectory (%)`;
-        }
-        if (subtitleEl) {
-          subtitleEl.innerText = `Weekly Revenue lift (%) for ${clusterTitle} \u00B7 ${zoneTitle} (Launch Week through Week +${weeklyData.weekCount - 1}).`;
-        }
-        if (footnoteEl) {
-          footnoteEl.innerText = weeklyData.isEmpirical
-            ? `Actual weekly lift trajectory for ${modelKey} (${clusterTitle}, Launch Week to Week +${weeklyData.weekCount - 1}).`
-            : 'Illustrative 27-week trajectory scaled to model read \u2014 awaiting weekly Multi-Price Point cohort actuals.';
-        }
-      } else if (showZoneSpotlight) {
-        const isPosSpot = read.liftPct >= 0;
-        const storeWordSpot = read.stores === 1 ? 'store' : 'stores';
-        if (zoneSpotCardEl) {
-          zoneSpotCardEl.className = isPosSpot
-            ? 'rounded-lg border-2 border-emerald-200 bg-emerald-50/40 px-6 py-7 text-center space-y-2'
-            : 'rounded-lg border-2 border-rose-200 bg-rose-50/40 px-6 py-7 text-center space-y-2';
-        }
-        if (zoneSpotScopeEl) {
-          zoneSpotScopeEl.innerText = `${modelKey} \u00B7 ${clusterTitle} \u00B7 ${zoneTitle}`;
-        }
-        if (zoneSpotValEl) {
-          zoneSpotValEl.innerText = `${isPosSpot ? '+' : ''}${read.liftPct.toFixed(read.precision)}${read.unitSuffix || '%'}`;
-          zoneSpotValEl.className = `text-4xl font-extrabold font-mono tabular-nums ${isPosSpot ? 'text-dt-emerald' : 'text-rose-700'}`;
-        }
-        if (zoneSpotMetaEl) {
-          zoneSpotMetaEl.innerText = `Based on ${read.stores.toLocaleString()} test ${storeWordSpot}`;
-        }
-      }
+      const storeCardWrapEl = document.getElementById('simStoreCountCardWrap');
+      const storeValEl = document.getElementById('simStoreCountValue');
 
       if (!read.hasData) {
-        if (avgLiftWrapEl) avgLiftWrapEl.className = 'p-4 rounded-lg bg-amber-50/70 border-2 border-amber-200 shadow-xs';
+        if (avgLiftWrapEl) avgLiftWrapEl.className = 'p-4 rounded-lg bg-amber-50/70 border border-amber-200 flex flex-col justify-between gap-1';
         if (avgLiftEl) {
           avgLiftEl.innerText = '--';
-          avgLiftEl.className = 'text-2xl font-extrabold font-mono tabular-nums mt-1 text-slate-400';
+          avgLiftEl.className = 'text-2xl font-extrabold font-mono tabular-nums text-slate-400';
         }
-        if (avgPctEl) {
-          avgPctEl.innerText = '0 test stores';
-          avgPctEl.className = 'text-xs text-amber-800 font-medium mt-1';
-        }
+        if (storeCardWrapEl) storeCardWrapEl.className = 'p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between gap-1';
+        if (storeValEl) storeValEl.innerText = '0';
         return;
       }
 
       const isPosLift = read.liftPct >= 0;
       if (avgLiftWrapEl) {
         avgLiftWrapEl.className = isPosLift
-          ? 'p-4 rounded-lg bg-emerald-50/70 border-2 border-emerald-200 shadow-xs'
-          : 'p-4 rounded-lg bg-rose-50/70 border-2 border-rose-200 shadow-xs';
+          ? 'p-4 rounded-lg bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between gap-1'
+          : 'p-4 rounded-lg bg-rose-50/70 border border-rose-200 flex flex-col justify-between gap-1';
       }
       if (avgLiftEl) {
         avgLiftEl.innerText = `${isPosLift ? '+' : ''}${read.liftPct.toFixed(read.precision)}${read.unitSuffix || '%'}`;
-        avgLiftEl.className = `text-2xl font-extrabold font-mono tabular-nums mt-1 ${isPosLift ? 'text-dt-emerald' : 'text-rose-700'}`;
+        avgLiftEl.className = `text-2xl font-extrabold font-mono tabular-nums ${isPosLift ? 'text-dt-emerald' : 'text-rose-700'}`;
       }
-      if (avgPctEl) {
-        avgPctEl.innerText = `${read.mode} \u00B7 Evaluation Window Read`;
-        avgPctEl.className = `text-xs font-medium mt-1 ${isPosLift ? 'text-emerald-800' : 'text-rose-800'}`;
+      if (storeCardWrapEl) {
+        storeCardWrapEl.className = 'p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between gap-1';
+      }
+      if (storeValEl) {
+        storeValEl.innerText = read.stores.toLocaleString();
       }
     }
 
@@ -3399,7 +3251,6 @@
       initOverviewWaterfall();
       initOverviewTimelineChart();
       updateOverviewWaterfall();
-      initBSTSTrajectoryChart();
       navigateTo('overview');
     });
   </script>

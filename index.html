@@ -156,25 +156,31 @@
         <!-- ======================================================== -->
         <section id="view-overview" class="space-y-6">
 
-          <!-- Section 1: Total Sales Breakdown by Business Factors (FY26 Q1 & Q2) -->
+          <!-- Section 1: Total Sales Breakdown by Business Factors (FY26 Q1–Q3 & Overall) -->
           <div class="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">
-                  FY26 Q1 &amp; FY26 Q2 Feature Contribution
+                  FY26 Q1&ndash;Q3 &amp; Overall Feature Contribution
                 </div>
                 <h2 class="text-lg font-bold text-slate-900 mt-0.5">Total sales breakdown by business factors</h2>
                 <p class="text-xs text-slate-500 mt-0.5">
-                  Contribution of macro, operational, seasonal, and initiative drivers across FY26 Q1 and FY26 Q2.
+                  Contribution of business drivers across FY26 Q1, FY26 Q2, FY26 Q3, and overall period.
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-3 shrink-0">
-                <div class="inline-flex rounded-md border border-slate-300 bg-slate-50 p-0.5" role="tablist" aria-label="Select Fiscal Quarter">
+                <div class="inline-flex rounded-md border border-slate-300 bg-slate-50 p-0.5" role="tablist" aria-label="Select Fiscal Period">
                   <button type="button" id="wfQuarterTab-q1" onclick="selectWfQuarter('q1')" class="px-3.5 py-1.5 text-xs font-bold rounded transition-colors bg-dt-emerald text-white">
                     FY26 Q1
                   </button>
                   <button type="button" id="wfQuarterTab-q2" onclick="selectWfQuarter('q2')" class="px-3.5 py-1.5 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900">
                     FY26 Q2
+                  </button>
+                  <button type="button" id="wfQuarterTab-q3" onclick="selectWfQuarter('q3')" class="px-3.5 py-1.5 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900">
+                    FY26 Q3
+                  </button>
+                  <button type="button" id="wfQuarterTab-overall" onclick="selectWfQuarter('overall')" class="px-3.5 py-1.5 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900">
+                    Overall
                   </button>
                 </div>
               </div>
@@ -183,23 +189,31 @@
             <!-- Initiative Contribution Readout -->
             <div>
               <div class="h-11 bg-emerald-50 border border-emerald-300 rounded-md px-4 flex items-center justify-between gap-2 text-xs shadow-xs">
-                <span class="font-bold uppercase tracking-wide text-[11px] text-emerald-900">Total Initiative Contribution (MPP + DC + P&amp;P):</span>
+                <span class="font-bold uppercase tracking-wide text-[11px] text-emerald-900">Total Initiative Contribution (Multi-Price Point + Dedicated Cashier + Paint &amp; Powder):</span>
                 <strong id="wfFactorInitTotal" class="font-mono text-base font-extrabold tabular-nums text-dt-emerald">+2.05%</strong>
               </div>
             </div>
 
-            <!-- Chart A (11-Factor Waterfall) -->
+            <!-- Chart A (11-Factor Interactive Waterfall Bridge) -->
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-mono text-slate-500" id="wfWaterfallHorizonNote">FY26 Q1 Feature Contribution Waterfall (%)</span>
-                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600">
-                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#4E79A7] inline-block"></span>Business / Macro (+)</span>
-                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#BE123C] inline-block"></span>Drag (&minus;)</span>
-                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#00733B] inline-block"></span>Initiative Impact</span>
-                  <span class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-3 h-3 rounded-xs bg-[#0F172A] inline-block"></span>Net Factor Contribution</span>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="text-xs font-mono text-slate-500" id="wfWaterfallHorizonNote">FY26 Q1 Factor Contribution Bridge (% of Total Sales)</span>
+                  <button type="button" id="wfSortToggleBtn" onclick="toggleWfSortMode()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-700 transition-colors shrink-0">
+                    <span class="text-slate-500">Sort:</span>
+                    <span id="wfSortGroupedLabel" class="font-bold text-dt-emerald underline decoration-2 underline-offset-2">Grouped</span>
+                    <span class="text-slate-300">|</span>
+                    <span id="wfSortMagnitudeLabel" class="text-slate-500">By Magnitude</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600" id="wfWaterfallLegend">
+                  <span id="wfLeg-driver" onmouseenter="setWfLegendHighlight('driver')" onmouseleave="setWfLegendHighlight(null)" class="cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded transition-all hover:bg-slate-100 select-none"><span class="w-3 h-3 rounded-xs bg-[#4E79A7] inline-block"></span>Business / External Driver (+)</span>
+                  <span id="wfLeg-initiative" onmouseenter="setWfLegendHighlight('initiative')" onmouseleave="setWfLegendHighlight(null)" class="cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded transition-all hover:bg-slate-100 select-none"><span class="w-3 h-3 rounded-xs bg-[#00733B] inline-block"></span>Store Initiative Impact (+)</span>
+                  <span id="wfLeg-drag" onmouseenter="setWfLegendHighlight('drag')" onmouseleave="setWfLegendHighlight(null)" class="cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded transition-all hover:bg-slate-100 select-none"><span class="w-3 h-3 rounded-xs bg-[#BE123C] inline-block"></span>Negative Drag (&minus;)</span>
+                  <span id="wfLeg-subtotal" onmouseenter="setWfLegendHighlight('subtotal')" onmouseleave="setWfLegendHighlight(null)" class="cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded transition-all hover:bg-slate-100 font-semibold text-slate-800 select-none"><span class="w-3 h-3 rounded-xs bg-[#0F172A] inline-block"></span>Subtotal (Excl. Macro)</span>
                 </div>
               </div>
-              <div class="h-80 w-full relative">
+              <div class="h-[430px] w-full relative">
                 <span class="absolute top-1.5 right-2 z-10 pointer-events-none px-2.5 py-0.5 rounded border border-amber-300 bg-amber-50 text-[10px] font-bold uppercase tracking-wider text-amber-800 shadow-2xs">WIP</span>
                 <canvas id="liftWaterfallChart"></canvas>
               </div>
@@ -237,8 +251,10 @@
                 <select id="wfModelSelect" onchange="selectWfModel(this.value)" class="w-full h-10 text-xs bg-white border border-slate-300 rounded px-3 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
                   <optgroup label="Multi-Price Point">
                     <option value="Legacy to Multi Price Point Soft Launch">Legacy to Multi Price Point Soft Launch</option>
+                    <option value="Legacy to Multi Price Point Roll Out">Legacy to Multi Price Point Roll Out</option>
                     <option value="Legacy to Dollar Tree Plus" selected>Legacy to Dollar Tree Plus</option>
                     <option value="Dollar Tree Plus to Multi Price Point Soft Launch">Dollar Tree Plus to Multi Price Point Soft Launch</option>
+                    <option value="Dollar Tree Plus to Multi Price Point Roll Out">Dollar Tree Plus to Multi Price Point Roll Out</option>
                   </optgroup>
                   <optgroup label="Other Store Initiatives">
                     <option value="Dedicated Cashier">Dedicated Cashier</option>
@@ -314,7 +330,7 @@
               <div class="text-xs font-bold uppercase tracking-wider text-dt-emerald">Store Cohort</div>
               <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1">Store Cohort Profiles &amp; Store Mix</h1>
               <p class="text-sm text-slate-600 mt-1 max-w-3xl">
-                7,569 comparable US stores grouped into 6 store types based on local demographics, store layout, sales volume, and risk levels.
+                8,540 comparable US stores grouped into 6 store cohorts (Segments 1&ndash;6) based on site classification, mix format, anchor type, census zone, climate, demographics, sales volume, and risk levels.
               </p>
             </div>
             <button type="button" onclick="navigateTo('methodology', { section: 'clustering' })" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded transition-colors self-start md:self-auto shrink-0">
@@ -510,14 +526,17 @@
 
             <!-- Compact 2-Card Readout: Revenue Lift & Test Stores -->
             <div id="simLiftCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div id="bstsCardAvgLiftWrap" class="p-4 rounded-lg bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between gap-1">
+              <div id="bstsCardAvgLiftWrap" class="p-4 rounded-lg bg-emerald-50/70 border border-emerald-200 flex flex-col gap-1">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Revenue Lift (%)</div>
-                <div class="text-2xl font-extrabold text-dt-emerald font-mono tabular-nums" id="bstsCardAvgLift">+2.38%</div>
+                <div class="flex-1 flex items-center justify-center text-3xl font-extrabold text-dt-emerald font-mono tabular-nums" id="bstsCardAvgLift">+2.38%</div>
               </div>
 
               <div id="simStoreCountCardWrap" class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between gap-1">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Test Stores</div>
                 <div class="text-2xl font-extrabold text-slate-900 font-mono tabular-nums" id="simStoreCountValue">1,321</div>
+                <p id="simStoreCountNote" class="hidden mt-1.5 text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded px-2.5 py-2 leading-relaxed">
+                  Due to test-and-control store selection rules, some store cohorts had no eligible test stores. To estimate performance for these missing cohorts, we calculated similarity weights based on their shared profile characteristics (such as site class, traffic, revenue, and basket metrics) and assigned a weighted average of the observed lifts from comparable cohorts.
+                </p>
               </div>
             </div>
           </div>
@@ -581,7 +600,7 @@
                   <div class="text-sm font-bold text-slate-900">Store Cohort Grouping</div>
                   <div class="text-lg font-extrabold font-mono tabular-nums text-slate-900">6 Store Cohorts</div>
                   <p class="text-xs text-slate-600 leading-relaxed">
-                    Groups 7,569 comparable stores across 12 demographic, store layout, risk, and sales traits so test stores match similar peers.
+                    Groups 8,540 comparable stores across demographic, store layout, anchor, risk, and sales traits so test stores match similar peers.
                   </p>
                 </div>
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
@@ -896,17 +915,170 @@
     // =========================================================================
     // 1. MASTER DOMAIN DATA
     // =========================================================================
+    const cohortSegmentTotals = [2141, 1920, 1304, 915, 1230, 1030];
+    const cohortTotalStores = 8540;
+
+    const cohortDistributionTables = [
+      {
+        key: 'site',
+        label: 'Site Classification',
+        rows: [
+          { bucket: 'Rural', total: 1190, pct: 13.9, segs: [0, 124, 0, 0, 606, 460] },
+          { bucket: 'Suburban', total: 4944, pct: 57.9, segs: [2114, 1602, 197, 27, 618, 386] },
+          { bucket: 'Urban', total: 2406, pct: 28.2, segs: [27, 194, 1107, 888, 6, 184] }
+        ]
+      },
+      {
+        key: 'format',
+        label: 'Store Format (Mix Code)',
+        rows: [
+          { bucket: 'LO', total: 4236, pct: 49.6, segs: [1094, 986, 568, 439, 622, 527] },
+          { bucket: 'RT', total: 774, pct: 9.1, segs: [210, 130, 158, 96, 78, 102] },
+          { bucket: 'SO', total: 1353, pct: 15.8, segs: [289, 216, 151, 89, 370, 238] },
+          { bucket: 'XO', total: 2177, pct: 25.5, segs: [548, 588, 427, 291, 160, 163] }
+        ]
+      },
+      {
+        key: 'anchor',
+        label: 'Anchor Type',
+        rows: [
+          { bucket: 'Grocery', total: 1248, pct: 14.6, segs: [313, 312, 247, 108, 134, 134] },
+          { bucket: 'Mall', total: 12, pct: 0.1, segs: [1, 2, 2, 1, 4, 2] },
+          { bucket: 'No_Anchor', total: 2877, pct: 33.7, segs: [603, 642, 497, 248, 506, 381] },
+          { bucket: 'Other', total: 3288, pct: 38.5, segs: [906, 768, 490, 446, 331, 347] },
+          { bucket: 'Target', total: 273, pct: 3.2, segs: [93, 77, 33, 48, 11, 11] },
+          { bucket: 'Wal-Mart', total: 842, pct: 9.9, segs: [225, 119, 35, 64, 244, 155] }
+        ]
+      },
+      {
+        key: 'zone',
+        label: 'Census Zone Name',
+        rows: [
+          { bucket: 'East North Central', total: 1387, pct: 16.2, segs: [80, 721, 236, 0, 0, 350] },
+          { bucket: 'East South Central', total: 636, pct: 7.4, segs: [275, 25, 27, 14, 292, 3] },
+          { bucket: 'Middle Atlantic', total: 907, pct: 10.6, segs: [27, 449, 268, 0, 0, 163] },
+          { bucket: 'Mountain', total: 547, pct: 6.4, segs: [103, 100, 49, 203, 31, 61] },
+          { bucket: 'New England', total: 358, pct: 4.2, segs: [16, 186, 74, 0, 0, 82] },
+          { bucket: 'Pacific', total: 1024, pct: 12.0, segs: [256, 41, 497, 1, 66, 163] },
+          { bucket: 'South Atlantic', total: 1964, pct: 23.0, segs: [941, 49, 97, 347, 513, 17] },
+          { bucket: 'West North Central', total: 583, pct: 6.8, segs: [38, 319, 35, 0, 0, 191] },
+          { bucket: 'West South Central', total: 1134, pct: 13.3, segs: [405, 30, 21, 350, 328, 0] }
+        ]
+      },
+      {
+        key: 'climate',
+        label: 'Climate (Weather Combined)',
+        rows: [
+          { bucket: 'Hot / Hot', total: 627, pct: 7.3, segs: [300, 2, 9, 245, 71, 0] },
+          { bucket: 'Hot / Warm', total: 1612, pct: 18.9, segs: [635, 40, 27, 461, 445, 4] },
+          { bucket: 'Mild / Cold', total: 832, pct: 9.7, segs: [26, 419, 89, 0, 0, 298] },
+          { bucket: 'Mild / Moderate', total: 306, pct: 3.6, segs: [70, 84, 79, 8, 16, 49] },
+          { bucket: 'Moderate / Cold', total: 1150, pct: 13.5, segs: [49, 671, 172, 0, 1, 257] },
+          { bucket: 'Moderate / Moderate', total: 2529, pct: 29.6, segs: [539, 673, 504, 130, 383, 300] },
+          { bucket: 'Moderate / Warm', total: 1159, pct: 13.6, segs: [423, 21, 321, 50, 254, 90] },
+          { bucket: 'Other', total: 325, pct: 3.8, segs: [99, 10, 103, 21, 60, 32] }
+        ]
+      },
+      {
+        key: 'risk',
+        label: 'Risk Class',
+        rows: [
+          { bucket: 'Risk_0', total: 1756, pct: 20.6, segs: [229, 373, 5, 30, 622, 497] },
+          { bucket: 'Risk_1', total: 2917, pct: 34.2, segs: [957, 912, 110, 161, 472, 305] },
+          { bucket: 'Risk_2', total: 2697, pct: 31.6, segs: [840, 575, 579, 449, 126, 128] },
+          { bucket: 'Risk_3_4', total: 1170, pct: 13.7, segs: [115, 60, 610, 275, 10, 100] }
+        ]
+      },
+      {
+        key: 'pop',
+        label: 'Population (3-Mi Grouping)',
+        rows: [
+          { bucket: '1. Below 25k', total: 2508, pct: 29.4, segs: [298, 338, 15, 0, 1028, 829] },
+          { bucket: '2. 25k-50k', total: 1775, pct: 20.8, segs: [906, 721, 47, 0, 98, 3] },
+          { bucket: '3. 50k-100k', total: 2434, pct: 28.5, segs: [936, 834, 224, 306, 104, 30] },
+          { bucket: '4. Above 100k', total: 1823, pct: 21.3, segs: [1, 27, 1018, 609, 0, 168] }
+        ]
+      },
+      {
+        key: 'shrink',
+        label: 'Shrink Class',
+        rows: [
+          { bucket: 'Shrink_0', total: 882, pct: 10.3, segs: [129, 104, 4, 69, 276, 300] },
+          { bucket: 'Shrink_1', total: 1717, pct: 20.1, segs: [348, 447, 28, 103, 432, 359] },
+          { bucket: 'Shrink_2', total: 3376, pct: 39.5, segs: [1048, 1029, 318, 349, 427, 205] },
+          { bucket: 'Shrink_3', total: 1719, pct: 20.1, segs: [528, 302, 421, 278, 91, 99] },
+          { bucket: 'Shrink_4', total: 846, pct: 9.9, segs: [88, 38, 533, 116, 4, 67] }
+        ]
+      },
+      {
+        key: 'debit',
+        label: 'Debit / Credit Bucket',
+        rows: [
+          { bucket: 'B1 (<= 0.60)', total: 1252, pct: 14.7, segs: [219, 178, 325, 76, 296, 158] },
+          { bucket: 'B2 (0.60-0.65)', total: 1809, pct: 21.2, segs: [270, 366, 389, 111, 315, 358] },
+          { bucket: 'B3 (0.65-0.70)', total: 2368, pct: 27.7, segs: [489, 657, 368, 178, 310, 366] },
+          { bucket: 'B4 (0.70-0.75)', total: 1819, pct: 21.3, segs: [623, 472, 174, 210, 217, 123] },
+          { bucket: 'B5 (> 0.75)', total: 1292, pct: 15.1, segs: [540, 247, 48, 340, 92, 25] }
+        ]
+      },
+      {
+        key: 'revenue',
+        label: 'Revenue Bucket',
+        rows: [
+          { bucket: 'T1 (<= $1.7M)', total: 3050, pct: 35.7, segs: [561, 728, 171, 175, 761, 654] },
+          { bucket: 'T2 ($1.7M-$2.3M)', total: 2702, pct: 31.6, segs: [743, 692, 433, 291, 347, 196] },
+          { bucket: 'T3 (> $2.3M)', total: 2788, pct: 32.6, segs: [837, 500, 700, 449, 122, 180] }
+        ]
+      },
+      {
+        key: 'txns',
+        label: 'Transactions Bucket',
+        rows: [
+          { bucket: 'T1 (<= 225k)', total: 2917, pct: 34.2, segs: [498, 671, 110, 117, 827, 694] },
+          { bucket: 'T2 (225k-300k)', total: 2673, pct: 31.3, segs: [774, 721, 380, 290, 327, 181] },
+          { bucket: 'T3 (> 300k)', total: 2950, pct: 34.5, segs: [869, 528, 814, 508, 76, 155] }
+        ]
+      },
+      {
+        key: 'basket',
+        label: 'Basket Size Bucket (Rev/Txn)',
+        rows: [
+          { bucket: 'Q1 (<= $7.00)', total: 1707, pct: 20.0, segs: [479, 350, 379, 278, 147, 74] },
+          { bucket: 'Q2 ($7.01-$7.50)', total: 2260, pct: 26.5, segs: [531, 577, 426, 247, 261, 218] },
+          { bucket: 'Q3 ($7.51-$8.00)', total: 2261, pct: 26.5, segs: [568, 544, 275, 201, 328, 345] },
+          { bucket: 'Q4 (> $8.00)', total: 2312, pct: 27.1, segs: [563, 449, 224, 189, 494, 393] }
+        ]
+      },
+      {
+        key: 'income',
+        label: 'Median HH Income Bucket',
+        rows: [
+          { bucket: 'T1 (<= $60k)', total: 2243, pct: 26.3, segs: [544, 392, 198, 149, 635, 325] },
+          { bucket: 'T2 ($60k-$80k)', total: 3053, pct: 35.7, segs: [768, 665, 442, 384, 371, 423] },
+          { bucket: 'T3 ($80k-$100k)', total: 1740, pct: 20.4, segs: [421, 428, 358, 237, 143, 153] },
+          { bucket: 'T4 (>$100k)', total: 1504, pct: 17.6, segs: [408, 435, 306, 145, 81, 129] }
+        ]
+      }
+    ];
+
+    function buildSegmentBuckets(segIdx) {
+      const segTotal = cohortSegmentTotals[segIdx];
+      const out = {};
+      cohortDistributionTables.forEach(tbl => {
+        out[tbl.key] = tbl.rows.map(r => ({
+          label: r.bucket,
+          count: r.segs[segIdx],
+          val: Number(((r.segs[segIdx] / segTotal) * 100).toFixed(1))
+        }));
+      });
+      return out;
+    }
+
     const fleetBaselineData = {
-      stores: 7569,
-      radar: [51.7, 49.6, 42.7, 49.4, 45.7, 49.2],
-      avgTxns: 276237,
-      avgBasket: 7.50,
-      avgRev: 2079011,
-      avgDebitCredit: 0.677,
-      avgShrink: 1.97,
-      avgRisk: 1.44,
-      avgSqft: 8682,
-      avgAge: 13.8
+      stores: 8540,
+      radar: [50.2, 53.5, 43.1, 49.8, 46.1, 50.3],
+      avgShrink: 1.99,
+      avgRisk: 1.45
     };
 
     const archetypesData = [
@@ -914,229 +1086,127 @@
         id: 1,
         title: "1. SUNBELT HIGH-VELOCITY SUBURBAN",
         name: "Sunbelt High-Velocity Suburban",
-        stores: 1977,
-        pct: "26.1%",
-        zones: "Zones 5 (48%), 7 (21%), 6 (14%)",
-        climate: "Hot/Warm & Hot/Hot",
-        density: "100% Suburban (25k-100k Pop)",
-        highlights: [
-          { label: "HIGH TRANSACTIONS (43.4% > 300k Txns)", kind: "highlight" },
-          { label: "HIGH REVENUE (41.4% > $2.3M)", kind: "highlight" },
-          { label: "High Debit (B4/B5: 52.9% | Ratio 0.701)", kind: "normal" }
+        stores: 2141,
+        pct: "25.1%",
+        zones: "South Atlantic (44.0%) · West South Central (18.9%)",
+        climate: "Hot / Warm (29.7%) · Moderate / Moderate (25.2%)",
+        density: "Suburban (98.7%) · Urban (1.3%)",
+        signals: [
+          { title: "Strong Footfall & Sales", detail: "40.6% exceed 300k annual transactions; 39.1% generate over $2.3M.", tone: "positive" },
+          { title: "Debit-Heavy Checkout", detail: "54.3% of stores record high debit card share (>0.70 ratio).", tone: "neutral" },
+          { title: "Controlled Shrink", detail: "2.05 avg shrink class, concentrated in mid-tier levels.", tone: "positive" },
+          { title: "Moderate Security Risk", detail: "1.42 avg risk class; only 5.4% sit in the highest risk tier.", tone: "neutral" }
         ],
-        attributes: [
-          "Controlled Shrink (Shrink_2: 48.2%, Shrink_1: 15.3%)",
-          "Moderate Security Risk (Risk_1: 44.3%, Risk_2: 40.2%)"
-        ],
-        alerts: [],
-        radar: [62.0, 49.1, 43.0, 51.8, 47.2, 60.7],
-        avgTxns: 294895,
-        avgBasket: 7.49,
-        avgRev: 2222132,
-        avgDebitCredit: 0.701,
-        avgShrink: 2.07,
-        avgRisk: 1.45,
-        avgSqft: 8905,
-        avgAge: 14.9,
-        buckets: {
-          txns: [{ label: "T1 (<=225k)", val: 19.4 }, { label: "T2 (225k–300k)", val: 37.1 }, { label: "T3 (>300k)", val: 43.4 }],
-          basket: [{ label: "Q1 (<=$7.00)", val: 24.2 }, { label: "Q2 ($7.01–$7.50)", val: 26.5 }, { label: "Q3 ($7.51–$8.00)", val: 27.2 }, { label: "Q4 (>$8.00)", val: 22.2 }],
-          income: [{ label: "T1 (<=$60k)", val: 26.4 }, { label: "T2 ($60k–$80k)", val: 36.1 }, { label: "T3 ($80k–$100k)", val: 19.5 }, { label: "T4 (>$100k)", val: 18.0 }],
-          shrink: [{ label: "Shrink_0", val: 6.1 }, { label: "Shrink_1", val: 15.3 }, { label: "Shrink_2", val: 48.2 }, { label: "Shrink_3", val: 25.9 }, { label: "Shrink_4", val: 4.5 }],
-          risk: [{ label: "Risk_0", val: 9.9 }, { label: "Risk_1", val: 44.3 }, { label: "Risk_2", val: 40.2 }, { label: "Risk_3_4", val: 5.7 }],
-          debit: [{ label: "B1 (<=0.60)", val: 11.0 }, { label: "B2 (0.60–0.65)", val: 13.2 }, { label: "B3 (0.65–0.70)", val: 22.9 }, { label: "B4 (0.70–0.75)", val: 28.0 }, { label: "B5 (>0.75)", val: 24.9 }],
-          revenue: [{ label: "T1 (<=$1.7M)", val: 23.7 }, { label: "T2 ($1.7M–$2.3M)", val: 34.9 }, { label: "T3 (>$2.3M)", val: 41.4 }]
-        },
-        desc: "Largest store cohort (1,977 stores, 26.1% fleet share). High-velocity suburban footprint with strong debit tender share (0.701 ratio), $2.22M average annual sales, and mature 14.9-year store base."
+        radar: [58.7, 52.2, 44.1, 51.1, 46.4, 61.6],
+        avgShrink: 2.05,
+        avgRisk: 1.42,
+        buckets: buildSegmentBuckets(0),
+        desc: "Largest store cohort (2,141 stores, 25.1% of network). Predominantly suburban Sunbelt locations (98.7% Suburban) with high transaction throughput (40.6% > 300k), strong debit usage (54.3% in B4/B5), and LO-led store formats (51.1%)."
       },
       {
         id: 2,
         title: "2. MIDWEST & NORTH SUBURBAN",
         name: "Midwest & North Suburban",
-        stores: 1738,
-        pct: "23.0%",
-        zones: "Zones 3 (39%), 2 (25%), 4 (17%), 1 (11%)",
-        climate: "Mod/Cold & Mild/Cold",
-        density: "89% Suburban (25k-100k Pop)",
-        highlights: [
-          { label: "Upper Income (47.8% > $80k)", kind: "normal" },
-          { label: "Balanced Payment (B3: 33.7% | Ratio 0.688)", kind: "normal" }
+        stores: 1920,
+        pct: "22.5%",
+        zones: "East North Central (37.6%) · Middle Atlantic (23.4%)",
+        climate: "Moderate / Moderate (35.1%) · Moderate / Cold (34.9%)",
+        density: "Suburban (83.4%) · Urban (10.1%)",
+        signals: [
+          { title: "Affluent Trade Areas", detail: "45.0% of stores serve households earning above $80k median income.", tone: "positive" },
+          { title: "Steady Mid-Tier Volume", detail: "37.6% log 225k–300k transactions with balanced card/cash mix.", tone: "neutral" },
+          { title: "Controlled Shrink", detail: "1.86 avg shrink class, with 76.9% in moderate-to-low tiers.", tone: "positive" },
+          { title: "Low Security Risk", detail: "66.9% sit in the lowest two risk tiers (1.18 avg class).", tone: "positive" }
         ],
-        attributes: [
-          "Controlled Shrink (Shrink_2: 53.9%, Shrink_1: 22.7%)",
-          "Low Security Risk (Risk_1: 48.8%, Risk_0: 14.8%)"
-        ],
-        alerts: [],
-        radar: [50.9, 48.4, 51.4, 47.5, 41.6, 54.0],
-        avgTxns: 268748,
-        avgBasket: 7.47,
-        avgRev: 2019828,
-        avgDebitCredit: 0.688,
-        avgShrink: 1.90,
-        avgRisk: 1.27,
-        avgSqft: 8804,
-        avgAge: 14.4,
-        buckets: {
-          txns: [{ label: "T1 (<=225k)", val: 28.7 }, { label: "T2 (225k–300k)", val: 41.0 }, { label: "T3 (>300k)", val: 30.4 }],
-          basket: [{ label: "Q1 (<=$7.00)", val: 20.1 }, { label: "Q2 ($7.01–$7.50)", val: 32.5 }, { label: "Q3 ($7.51–$8.00)", val: 29.6 }, { label: "Q4 (>$8.00)", val: 17.8 }],
-          income: [{ label: "T1 (<=$60k)", val: 18.1 }, { label: "T2 ($60k–$80k)", val: 34.1 }, { label: "T3 ($80k–$100k)", val: 23.3 }, { label: "T4 (>$100k)", val: 24.5 }],
-          shrink: [{ label: "Shrink_0", val: 4.3 }, { label: "Shrink_1", val: 22.7 }, { label: "Shrink_2", val: 53.9 }, { label: "Shrink_3", val: 17.0 }, { label: "Shrink_4", val: 2.2 }],
-          risk: [{ label: "Risk_0", val: 14.8 }, { label: "Risk_1", val: 48.8 }, { label: "Risk_2", val: 32.9 }, { label: "Risk_3_4", val: 3.5 }],
-          debit: [{ label: "B1 (<=0.60)", val: 9.0 }, { label: "B2 (0.60–0.65)", val: 18.6 }, { label: "B3 (0.65–0.70)", val: 33.7 }, { label: "B4 (0.70–0.75)", val: 24.7 }, { label: "B5 (>0.75)", val: 14.0 }],
-          revenue: [{ label: "T1 (<=$1.7M)", val: 32.8 }, { label: "T2 ($1.7M–$2.3M)", val: 38.6 }, { label: "T3 (>$2.3M)", val: 28.6 }]
-        },
-        desc: "Second-largest segment (1,738 stores, 23.0% fleet share). Established Midwest and Northeast suburban stores featuring upper-middle household incomes (47.8% > $80k) and low security risk (1.27 avg class)."
+        radar: [46.3, 52.3, 49.1, 46.4, 38.9, 53.2],
+        avgShrink: 1.86,
+        avgRisk: 1.18,
+        buckets: buildSegmentBuckets(1),
+        desc: "Second-largest cohort (1,920 stores, 22.5% of network). Established Midwest and Northeast suburban stores (83.4% Suburban) with upper-middle household incomes (45.0% > $80k), cold/moderate climates, and low security risk (1.18 avg)."
       },
       {
         id: 3,
         title: "3. DENSE COASTAL METRO FLAGS",
         name: "Dense Coastal Metro Flags",
-        stores: 1216,
-        pct: "16.1%",
-        zones: "Zone 9 Pacific (40%), Zone 2 Mid-Atlantic (22%)",
-        climate: "Moderate & Coastal",
-        density: "91% Urban (> 100k Pop)",
-        highlights: [
-          { label: "HIGHEST TRANSACTIONS (66.5% > 300k)", kind: "highlight" },
-          { label: "HIGHEST REVENUE (56.8% > $2.3M)", kind: "highlight" },
-          { label: "Small Basket (63.7% <= $7.50 | Avg $7.37)", kind: "normal" },
-          { label: "Lower Debit / Credit-Led (B1/B2: 53.4%)", kind: "normal" }
+        stores: 1304,
+        pct: "15.3%",
+        zones: "Pacific (38.1%) · Middle Atlantic (20.6%)",
+        climate: "Moderate / Moderate (38.7%) · Moderate / Warm (24.6%)",
+        density: "Urban (84.9%) · Suburban (15.1%)",
+        signals: [
+          { title: "Fleet-Leading Traffic & Sales", detail: "62.4% exceed 300k transactions and 53.7% top $2.3M in annual sales.", tone: "positive" },
+          { title: "Quick Fill-In Baskets", detail: "61.7% average $7.50 or less per trip; higher cash/credit share.", tone: "neutral" },
+          { title: "Elevated Shrink Exposure", detail: "Fleet-highest 3.11 avg shrink (73.2% in the top two shrink tiers).", tone: "caution" },
+          { title: "High Security Priority", detail: "46.8% of stores sit in the highest risk class (2.61 avg risk).", tone: "caution" }
         ],
-        attributes: [],
-        alerts: ["ACUTE THEFT (Shrink_4: 43.4%, Shrink_3: 33.1%)", "HIGH CRIME (Risk_3_4: 49.4%)"],
-        radar: [80.6, 40.7, 56.1, 79.5, 80.6, 35.9],
-        avgTxns: 346235,
-        avgBasket: 7.37,
-        avgRev: 2578425,
-        avgDebitCredit: 0.645,
-        avgShrink: 3.18,
-        avgRisk: 2.67,
-        avgSqft: 9276,
-        avgAge: 13.5,
-        buckets: {
-          txns: [{ label: "T1 (<=225k)", val: 5.4 }, { label: "T2 (225k–300k)", val: 28.0 }, { label: "T3 (>300k)", val: 66.5 }],
-          basket: [{ label: "Q1 (<=$7.00)", val: 30.6 }, { label: "Q2 ($7.01–$7.50)", val: 33.1 }, { label: "Q3 ($7.51–$8.00)", val: 20.1 }, { label: "Q4 (>$8.00)", val: 16.2 }],
-          income: [{ label: "T1 (<=$60k)", val: 11.3 }, { label: "T2 ($60k–$80k)", val: 34.1 }, { label: "T3 ($80k–$100k)", val: 29.4 }, { label: "T4 (>$100k)", val: 25.1 }],
-          shrink: [{ label: "Shrink_0", val: 0.2 }, { label: "Shrink_1", val: 1.6 }, { label: "Shrink_2", val: 21.6 }, { label: "Shrink_3", val: 33.1 }, { label: "Shrink_4", val: 43.4 }],
-          risk: [{ label: "Risk_0", val: 0.2 }, { label: "Risk_1", val: 7.2 }, { label: "Risk_2", val: 43.2 }, { label: "Risk_3_4", val: 49.4 }],
-          debit: [{ label: "B1 (<=0.60)", val: 24.7 }, { label: "B2 (0.60–0.65)", val: 28.7 }, { label: "B3 (0.65–0.70)", val: 29.1 }, { label: "B4 (0.70–0.75)", val: 13.6 }, { label: "B5 (>0.75)", val: 3.9 }],
-          revenue: [{ label: "T1 (<=$1.7M)", val: 10.4 }, { label: "T2 ($1.7M–$2.3M)", val: 32.7 }, { label: "T3 (>$2.3M)", val: 56.8 }]
-        },
-        desc: "High-density coastal flagship locations (1,216 stores, 16.1%). Generates fleet-highest footfall (346,235 avg txns) and revenue ($2.58M avg) in large 9,276 SqFt boxes, offset by fleet-highest shrink (3.18) and security risk (2.67)."
+        radar: [77.0, 42.1, 53.1, 77.8, 79.2, 35.3],
+        avgShrink: 3.11,
+        avgRisk: 2.61,
+        buckets: buildSegmentBuckets(2),
+        desc: "High-density metro flagship stores (1,304 stores, 15.3% of network). Generates fleet-highest footfall (62.4% > 300k txns) and revenue (53.7% > $2.3M) in dense >100k urban trade areas, offset by highest shrink (3.11) and risk (2.61)."
       },
       {
         id: 4,
         title: "4. SUNBELT & MOUNTAIN URBAN",
         name: "Sunbelt & Mountain Urban",
-        stores: 806,
-        pct: "10.6%",
-        zones: "Zones 5 (40%), 7 (37%), 8 (21%)",
-        climate: "Hot/Warm & Hot/Hot",
-        density: "97% Urban (> 50k-100k+ Pop)",
-        highlights: [
-          { label: "Debit-Led (B5: 36.8%, B4: 24.9% | Ratio 0.718)", kind: "normal" },
-          { label: "HIGH TRANSACTIONS (57.3% > 300k)", kind: "highlight" },
-          { label: "Small Basket (Q1 <= $7: 34.5% | Avg $7.30)", kind: "normal" }
+        stores: 915,
+        pct: "10.7%",
+        zones: "West South Central (38.3%) · South Atlantic (37.9%)",
+        climate: "Hot / Warm (50.4%) · Hot / Hot (26.8%)",
+        density: "Urban (97.0%) · Suburban (3.0%)",
+        signals: [
+          { title: "High Traffic & Revenue", detail: "55.5% exceed 300k transactions and 49.1% top $2.3M annually.", tone: "positive" },
+          { title: "Highest Debit Adoption", detail: "60.1% exceed 0.70 debit/credit ratio, leading all cohorts.", tone: "neutral" },
+          { title: "Elevated Shrink Exposure", detail: "Above-average 2.29 shrink class (43.1% in top two tiers).", tone: "caution" },
+          { title: "High Security Risk", detail: "2.21 avg risk class, with 79.1% in moderate-to-high tiers.", tone: "caution" }
         ],
-        attributes: [],
-        alerts: ["MOD/HIGH SHRINK (Shrink_2: 37.0%, Shrink_3: 29.4%)", "HIGH RISK (Risk_2: 49.8%, Risk_3_4: 28.7%)"],
-        radar: [72.5, 39.4, 47.4, 57.2, 67.9, 67.4],
-        avgTxns: 324148,
-        avgBasket: 7.30,
-        avgRev: 2387877,
-        avgDebitCredit: 0.718,
+        radar: [71.4, 44.3, 47.1, 57.3, 68.6, 67.1],
         avgShrink: 2.29,
-        avgRisk: 2.18,
-        avgSqft: 9008,
-        avgAge: 13.5,
-        buckets: {
-          txns: [{ label: "T1 (<=225k)", val: 12.3 }, { label: "T2 (225k–300k)", val: 30.4 }, { label: "T3 (>300k)", val: 57.3 }],
-          basket: [{ label: "Q1 (<=$7.00)", val: 34.5 }, { label: "Q2 ($7.01–$7.50)", val: 28.7 }, { label: "Q3 ($7.51–$8.00)", val: 21.1 }, { label: "Q4 (>$8.00)", val: 15.8 }],
-          income: [{ label: "T1 (<=$60k)", val: 15.5 }, { label: "T2 ($60k–$80k)", val: 42.4 }, { label: "T3 ($80k–$100k)", val: 26.4 }, { label: "T4 (>$100k)", val: 15.6 }],
-          shrink: [{ label: "Shrink_0", val: 8.1 }, { label: "Shrink_1", val: 11.9 }, { label: "Shrink_2", val: 37.0 }, { label: "Shrink_3", val: 29.4 }, { label: "Shrink_4", val: 13.6 }],
-          risk: [{ label: "Risk_0", val: 3.5 }, { label: "Risk_1", val: 18.1 }, { label: "Risk_2", val: 49.8 }, { label: "Risk_3_4", val: 28.7 }],
-          debit: [{ label: "B1 (<=0.60)", val: 8.2 }, { label: "B2 (0.60–0.65)", val: 12.5 }, { label: "B3 (0.65–0.70)", val: 17.5 }, { label: "B4 (0.70–0.75)", val: 24.9 }, { label: "B5 (>0.75)", val: 36.8 }],
-          revenue: [{ label: "T1 (<=$1.7M)", val: 20.0 }, { label: "T2 ($1.7M–$2.3M)", val: 31.0 }, { label: "T3 (>$2.3M)", val: 49.0 }]
-        },
-        desc: "High foot-traffic urban corridors across Sunbelt and Mountain states (806 stores, 10.6%). Posts fleet-highest debit tender share (0.718 ratio), strong $2.39M annual sales, smallest average ticket ($7.30), and elevated security risk (2.18)."
+        avgRisk: 2.21,
+        buckets: buildSegmentBuckets(3),
+        desc: "High-traffic Sunbelt and Mountain urban stores (915 stores, 10.7% of network). Leads the fleet in debit payment share (37.2% in B5 > 0.75) with strong volume (55.5% > 300k txns, 49.1% > $2.3M rev) and elevated risk (2.21)."
       },
       {
         id: 5,
         title: "5. SOUTHERN RURAL STOCK-UP",
         name: "Southern Rural Stock-Up",
-        stores: 1000,
-        pct: "13.2%",
-        zones: "Zones 5 (42%), 7 (28%), 6 (27%)",
-        climate: "Hot/Warm",
-        density: "100% < 25k Pop (61% Rural, 39% Sub)",
-        highlights: [
-          { label: "High Walmart Adj (24%, Idx 219)", kind: "normal" },
-          { label: "Compact Footprint (Avg 7,732 SqFt)", kind: "normal" },
-          { label: "High Basket (32.2% > $8.00 | Avg $7.69)", kind: "normal" },
-          { label: "LOWEST TRANSACTIONS (73.2% <= 225k)", kind: "drag" }
+        stores: 1230,
+        pct: "14.4%",
+        zones: "South Atlantic (41.7%) · West South Central (26.7%)",
+        climate: "Hot / Warm (36.2%) · Moderate / Moderate (31.1%)",
+        density: "Suburban (50.2%) · Rural (49.3%)",
+        signals: [
+          { title: "Large Stock-Up Baskets", detail: "40.2% average over $8.00 per basket despite lighter trip counts.", tone: "positive" },
+          { title: "Wal-Mart Co-Location", detail: "19.8% sit near a Wal-Mart anchor (highest in fleet); 30.1% SO mix.", tone: "neutral" },
+          { title: "Low Shrink Exposure", detail: "57.6% sit in the lowest two shrink classes (1.28 avg class).", tone: "positive" },
+          { title: "Lowest Security Risk", detail: "89.0% sit in low-risk tiers (0.62 fleet-low average risk).", tone: "positive" }
         ],
-        attributes: [
-          "Lowest Risk (Risk_0: 59.3%, Risk_1: 37.2%)",
-          "Low Shrink (Shrink_0/1: 65.9%)"
-        ],
-        alerts: [],
-        radar: [15.0, 59.6, 17.7, 27.9, 14.7, 30.8],
-        avgTxns: 200491,
-        avgBasket: 7.69,
-        avgRev: 1544438,
-        avgDebitCredit: 0.637,
-        avgShrink: 1.12,
-        avgRisk: 0.44,
-        avgSqft: 7732,
-        avgAge: 12.3,
-        buckets: {
-          txns: [{ label: "T1 (<=225k)", val: 73.2 }, { label: "T2 (225k–300k)", val: 23.7 }, { label: "T3 (>300k)", val: 3.1 }],
-          basket: [{ label: "Q1 (<=$7.00)", val: 14.4 }, { label: "Q2 ($7.01–$7.50)", val: 24.5 }, { label: "Q3 ($7.51–$8.00)", val: 28.9 }, { label: "Q4 (>$8.00)", val: 32.2 }],
-          income: [{ label: "T1 (<=$60k)", val: 60.3 }, { label: "T2 ($60k–$80k)", val: 28.6 }, { label: "T3 ($80k–$100k)", val: 8.8 }, { label: "T4 (>$100k)", val: 2.3 }],
-          shrink: [{ label: "Shrink_0", val: 26.4 }, { label: "Shrink_1", val: 39.5 }, { label: "Shrink_2", val: 30.3 }, { label: "Shrink_3", val: 3.6 }, { label: "Shrink_4", val: 0.2 }],
-          risk: [{ label: "Risk_0", val: 59.3 }, { label: "Risk_1", val: 37.2 }, { label: "Risk_2", val: 3.5 }, { label: "Risk_3_4", val: 0.0 }],
-          debit: [{ label: "B1 (<=0.60)", val: 29.6 }, { label: "B2 (0.60–0.65)", val: 31.2 }, { label: "B3 (0.65–0.70)", val: 27.2 }, { label: "B4 (0.70–0.75)", val: 10.2 }, { label: "B5 (>0.75)", val: 1.8 }],
-          revenue: [{ label: "T1 (<=$1.7M)", val: 68.7 }, { label: "T2 ($1.7M–$2.3M)", val: 26.8 }, { label: "T3 (>$2.3M)", val: 4.5 }]
-        },
-        desc: "Rural southern stock-up format (1,000 stores, 13.2%). Smallest average store footprint (7,732 SqFt) serving lower-income rural markets (60.3% <= $60k) with large $7.69 replenishment baskets and fleet-lowest risk (0.44)."
+        radar: [19.5, 65.0, 24.4, 32.0, 20.4, 39.7],
+        avgShrink: 1.28,
+        avgRisk: 0.62,
+        buckets: buildSegmentBuckets(4),
+        desc: "Southern small-town and rural stock-up stores (1,230 stores, 14.4% of network). Highest SO format share (30.1%) and Wal-Mart adjacency (19.8%), serving lower-income rural markets (51.6% <= $60k) with large baskets (40.2% > $8.00) and lowest risk (0.62)."
       },
       {
         id: 6,
         title: "6. NORTHERN HEARTLAND RURAL",
         name: "Northern Heartland Rural",
-        stores: 832,
-        pct: "11.0%",
-        zones: "Zone 3 (40%), 4 (22%)",
-        climate: "Mild/Cold & Mod/Cold",
-        density: "100% < 25k Pop (55% Rural, 45% Sub)",
-        highlights: [
-          { label: "Highest Basket ($7.76 Avg | 67.9% > $7.50)", kind: "highlight" },
-          { label: "LOWEST TRANSACTIONS (80.5% <= 225k)", kind: "drag" }
+        stores: 1030,
+        pct: "12.1%",
+        zones: "East North Central (34.0%) · West North Central (18.5%)",
+        climate: "Moderate / Moderate (29.1%) · Mild / Cold (28.9%)",
+        density: "Rural (44.7%) · Suburban (37.5%)",
+        signals: [
+          { title: "Highest Basket Share", detail: "71.7% average above $7.50 per basket (38.2% exceed $8.00).", tone: "positive" },
+          { title: "Lower Trip Volume", detail: "67.4% log 225k or fewer annual transactions; 63.5% under $1.7M.", tone: "neutral" },
+          { title: "Minimal Shrink", detail: "64.0% sit in the lowest two shrink tiers (1.30 avg class).", tone: "positive" },
+          { title: "Low Security Risk", detail: "77.9% sit in low security risk tiers (0.88 avg risk class).", tone: "positive" }
         ],
-        attributes: [
-          "Lowest Shrink (Shrink_0: 35.9%, Shrink_1: 42.9% | Avg 0.86)",
-          "Lowest Crime (Risk_0: 59.7% | Risk_3_4: 0.0%)"
-        ],
-        alerts: [],
-        radar: [10.5, 64.1, 29.9, 21.5, 15.0, 36.0],
-        avgTxns: 189870,
-        avgBasket: 7.76,
-        avgRev: 1475946,
-        avgDebitCredit: 0.652,
-        avgShrink: 0.86,
-        avgRisk: 0.45,
-        avgSqft: 7856,
-        avgAge: 12.3,
-        buckets: {
-          txns: [{ label: "T1 (<=225k)", val: 80.5 }, { label: "T2 (225k–300k)", val: 18.0 }, { label: "T3 (>300k)", val: 1.4 }],
-          basket: [{ label: "Q1 (<=$7.00)", val: 8.1 }, { label: "Q2 ($7.01–$7.50)", val: 24.0 }, { label: "Q3 ($7.51–$8.00)", val: 35.3 }, { label: "Q4 (>$8.00)", val: 32.6 }],
-          income: [{ label: "T1 (<=$60k)", val: 37.1 }, { label: "T2 ($60k–$80k)", val: 45.0 }, { label: "T3 ($80k–$100k)", val: 9.0 }, { label: "T4 (>$100k)", val: 8.9 }],
-          shrink: [{ label: "Shrink_0", val: 35.9 }, { label: "Shrink_1", val: 42.9 }, { label: "Shrink_2", val: 20.6 }, { label: "Shrink_3", val: 0.6 }, { label: "Shrink_4", val: 0.0 }],
-          risk: [{ label: "Risk_0", val: 59.7 }, { label: "Risk_1", val: 35.5 }, { label: "Risk_2", val: 4.8 }, { label: "Risk_3_4", val: 0.0 }],
-          debit: [{ label: "B1 (<=0.60)", val: 16.3 }, { label: "B2 (0.60–0.65)", val: 39.2 }, { label: "B3 (0.65–0.70)", val: 31.0 }, { label: "B4 (0.70–0.75)", val: 11.2 }, { label: "B5 (>0.75)", val: 2.3 }],
-          revenue: [{ label: "T1 (<=$1.7M)", val: 76.0 }, { label: "T2 ($1.7M–$2.3M)", val: 20.2 }, { label: "T3 (>$2.3M)", val: 3.8 }]
-        },
-        desc: "Small-town stores across the upper Midwest and Great Plains (832 stores, 11.0%). Delivers the fleet's highest average basket ($7.76) with the lowest transaction volume (189,870) and minimal shrink (0.86 avg)."
+        radar: [23.8, 67.5, 36.1, 32.4, 27.9, 37.8],
+        avgShrink: 1.30,
+        avgRisk: 0.88,
+        buckets: buildSegmentBuckets(5),
+        desc: "Small-town stores across Northern and Heartland markets (1,030 stores, 12.1% of network). Posts the fleet's highest upper-basket share (71.7% > $7.50) alongside lower transaction volume (67.4% <= 225k) and low shrink/risk."
       }
     ];
 
@@ -1393,12 +1463,12 @@
         totalWaves: 137,
         totalStores: 1321,
         clusters: {
-          1: { code: 'c01', waves: 27, stores: 249, rev: 2.44, txns: null, upt: null, aur: null },
-          2: { code: 'c02', waves: 32, stores: 401, rev: 2.60, txns: null, upt: null, aur: null },
-          3: { code: 'c03', waves: 5,  stores: 17,  rev: 1.76, txns: null, upt: null, aur: null },
-          4: { code: 'c04', waves: 8,  stores: 44,  rev: 2.89, txns: null, upt: null, aur: null },
-          5: { code: 'c05', waves: 32, stores: 337, rev: 2.90, txns: null, upt: null, aur: null },
-          6: { code: 'c06', waves: 33, stores: 273, rev: 2.95, txns: null, upt: null, aur: null }
+          1: { code: 'c01', waves: 27, stores: 249, rev: 1.79, txns: null, upt: null, aur: null },
+          2: { code: 'c02', waves: 32, stores: 401, rev: 2.86, txns: null, upt: null, aur: null },
+          3: { code: 'c03', waves: 5,  stores: 17,  rev: 1.80, txns: null, upt: null, aur: null },
+          4: { code: 'c04', waves: 8,  stores: 44,  rev: 2.19, txns: null, upt: null, aur: null },
+          5: { code: 'c05', waves: 32, stores: 337, rev: 2.12, txns: null, upt: null, aur: null },
+          6: { code: 'c06', waves: 33, stores: 273, rev: 2.68, txns: null, upt: null, aur: null }
         },
         zones: {
           1: { code: 'z01', waves: 10, stores: 76,  rev: 0.32, txns: null, upt: null, aur: null },
@@ -1440,12 +1510,12 @@
         totalWaves: 82,
         totalStores: 805,
         clusters: {
-          1: { code: 'c01', waves: 24, stores: 269, rev: -0.33, txns: null, upt: null, aur: null },
-          2: { code: 'c02', waves: 9,  stores: 64,  rev: -0.09, txns: null, upt: null, aur: null },
+          1: { code: 'c01', waves: 24, stores: 269, rev:  0.22, txns: null, upt: null, aur: null },
+          2: { code: 'c02', waves: 9,  stores: 64,  rev: -0.14, txns: null, upt: null, aur: null },
           3: { code: 'c03', waves: 1,  stores: 4,   rev: -1.65, txns: null, upt: null, aur: null },
-          4: { code: 'c04', waves: 7,  stores: 66,  rev:  0.63, txns: null, upt: null, aur: null },
-          5: { code: 'c05', waves: 26, stores: 318, rev:  0.11, txns: null, upt: null, aur: null },
-          6: { code: 'c06', waves: 15, stores: 84,  rev:  1.11, txns: null, upt: null, aur: null }
+          4: { code: 'c04', waves: 7,  stores: 66,  rev:  1.61, txns: null, upt: null, aur: null },
+          5: { code: 'c05', waves: 26, stores: 318, rev: -0.23, txns: null, upt: null, aur: null },
+          6: { code: 'c06', waves: 15, stores: 84,  rev:  0.89, txns: null, upt: null, aur: null }
         },
         zones: {
           2: { code: 'z02', waves: 4,  stores: 23,  rev:  0.74, txns: null, upt: null, aur: null },
@@ -1483,10 +1553,12 @@
         totalWaves: 13,
         totalStores: 53,
         clusters: {
-          1: { code: 'c01', waves: 4, stores: 18, rev: -1.40, txns: null, upt: null, aur: null },
-          2: { code: 'c02', waves: 2, stores: 9,  rev:  0.16, txns: null, upt: null, aur: null },
-          5: { code: 'c05', waves: 4, stores: 14, rev: -0.12, txns: null, upt: null, aur: null },
-          6: { code: 'c06', waves: 3, stores: 12, rev: -3.07, txns: null, upt: null, aur: null }
+          1: { code: 'c01', waves: 4, stores: 18, rev: -1.20, txns: null, upt: null, aur: null },
+          2: { code: 'c02', waves: 2, stores: 9,  rev:  0.06, txns: null, upt: null, aur: null },
+          3: { code: 'c03', waves: 0, stores: 0,  rev: -0.82, txns: null, upt: null, aur: null },
+          4: { code: 'c04', waves: 0, stores: 0,  rev: -0.81, txns: null, upt: null, aur: null },
+          5: { code: 'c05', waves: 4, stores: 14, rev: -0.18, txns: null, upt: null, aur: null },
+          6: { code: 'c06', waves: 3, stores: 12, rev: -3.58, txns: null, upt: null, aur: null }
         },
         zones: {
           4: { code: 'z04', waves: 4, stores: 17, rev: -0.91, txns: null, upt: null, aur: null },
@@ -1511,12 +1583,12 @@
         totalWaves: 79,
         totalStores: 506,
         clusters: {
-          1: { code: 'c01', waves: 13, stores: 102, rev: -0.07, txns: null, upt: null, aur: null },
-          2: { code: 'c02', waves: 18, stores: 78,  rev:  1.48, txns: null, upt: null, aur: null },
-          3: { code: 'c03', waves: 6,  stores: 39,  rev:  2.58, txns: null, upt: null, aur: null },
-          4: { code: 'c04', waves: 2,  stores: 10,  rev: -0.02, txns: null, upt: null, aur: null },
-          5: { code: 'c05', waves: 15, stores: 111, rev: -1.47, txns: null, upt: null, aur: null },
-          6: { code: 'c06', waves: 25, stores: 166, rev:  0.10, txns: null, upt: null, aur: null }
+          1: { code: 'c01', waves: 13, stores: 102, rev:  0.36, txns: null, upt: null, aur: null },
+          2: { code: 'c02', waves: 18, stores: 78,  rev:  1.45, txns: null, upt: null, aur: null },
+          3: { code: 'c03', waves: 6,  stores: 39,  rev:  2.35, txns: null, upt: null, aur: null },
+          4: { code: 'c04', waves: 2,  stores: 10,  rev:  1.36, txns: null, upt: null, aur: null },
+          5: { code: 'c05', waves: 15, stores: 111, rev: -1.26, txns: null, upt: null, aur: null },
+          6: { code: 'c06', waves: 25, stores: 166, rev:  0.49, txns: null, upt: null, aur: null }
         },
         zones: {
           1: { code: 'z01', waves: 5,  stores: 21,  rev: -0.20, txns: null, upt: null, aur: null },
@@ -1558,11 +1630,12 @@
         totalWaves: 24,
         totalStores: 94,
         clusters: {
-          1: { code: 'c01', waves: 11, stores: 50, rev: 3.42, txns: null, upt: null, aur: null },
+          1: { code: 'c01', waves: 11, stores: 50, rev: 3.65, txns: null, upt: null, aur: null },
           2: { code: 'c02', waves: 3,  stores: 9,  rev: 4.33, txns: null, upt: null, aur: null },
+          3: { code: 'c03', waves: 0,  stores: 0,  rev: 3.63, txns: null, upt: null, aur: null },
           4: { code: 'c04', waves: 1,  stores: 3,  rev: 2.58, txns: null, upt: null, aur: null },
-          5: { code: 'c05', waves: 5,  stores: 19, rev: 7.34, txns: null, upt: null, aur: null },
-          6: { code: 'c06', waves: 4,  stores: 13, rev: 2.59, txns: null, upt: null, aur: null }
+          5: { code: 'c05', waves: 5,  stores: 19, rev: 6.97, txns: null, upt: null, aur: null },
+          6: { code: 'c06', waves: 4,  stores: 13, rev: 2.65, txns: null, upt: null, aur: null }
         },
         zones: {
           3: { code: 'z03', waves: 2,  stores: 6,  rev:  4.55, txns: null, upt: null, aur: null },
@@ -1652,17 +1725,17 @@
     };
 
     const fy26FactorContributions = [
-      { key: 'govt_payout',   label: 'Govt Payout',            shortLabel: 'Govt Payout',       q1:  1.27, q2:  0.77, isInit: false },
-      { key: 'holidays',      label: 'Holidays',               shortLabel: 'Holidays',          q1:  5.02, q2:  1.75, isInit: false },
-      { key: 'inventory',     label: 'Inventory Availability', shortLabel: 'Inventory Avail.',  q1: -0.10, q2: -0.10, isInit: false },
-      { key: 'marketing',     label: 'Marketing Spend',        shortLabel: 'Marketing Spend',   q1:  5.20, q2:  5.72, isInit: false },
-      { key: 'seasonality',   label: 'Seasonality',            shortLabel: 'Seasonality',       q1: -3.99, q2: -3.68, isInit: false },
-      { key: 'demographics',  label: 'Store Demographics',     shortLabel: 'Store Demog.',      q1:  0.24, q2:  0.24, isInit: false },
-      { key: 'operational',   label: 'Store Operational',      shortLabel: 'Store Oper.',       q1:  1.08, q2:  1.11, isInit: false },
-      { key: 'weather',       label: 'Weather',                shortLabel: 'Weather',           q1: -1.02, q2: -0.05, isInit: false },
-      { key: 'mpp_init',      label: 'MPP Initiative Impact',  shortLabel: 'MPP Impact',        q1:  1.69, q2:  1.73, isInit: true },
-      { key: 'dc_init',       label: 'DC Initiative Impact',   shortLabel: 'DC Impact',         q1:  0.34, q2:  0.17, isInit: true },
-      { key: 'pp_init',       label: 'P&P Initiative Impact',  shortLabel: 'P&P Impact',        q1:  0.02, q2:  0.06, isInit: true }
+      { key: 'marketing',     group: 'external',   label: 'Marketing Spend',          shortLabel: ['Marketing', 'Spend'],   q1:  5.20, q2:  5.72, q3:  5.25, overall:  5.32, isInit: false },
+      { key: 'holidays',      group: 'external',   label: 'Holidays',                 shortLabel: 'Holidays',               q1:  5.02, q2:  1.75, q3:  0.00, overall:  2.81, isInit: false },
+      { key: 'govt_payout',   group: 'external',   label: 'Govt Payout',              shortLabel: ['Govt', 'Payout'],       q1:  1.27, q2:  0.77, q3:  1.01, overall:  1.03, isInit: false },
+      { key: 'weather',       group: 'external',   label: 'Weather',                  shortLabel: 'Weather',                q1: -1.02, q2: -0.05, q3: -0.05, overall: -0.87, isInit: false },
+      { key: 'seasonality',   group: 'external',   label: 'Seasonality',              shortLabel: 'Seasonality',            q1: -3.99, q2: -3.68, q3: -1.05, overall:  0.00, isInit: false },
+      { key: 'operational',   group: 'operations', label: 'Store Operational',        shortLabel: ['Store', 'Oper.'],       q1:  1.08, q2:  1.11, q3:  1.11, overall:  1.06, isInit: false },
+      { key: 'demographics',  group: 'operations', label: 'Store Demographics',       shortLabel: ['Store', 'Demog.'],      q1:  0.24, q2:  0.24, q3:  0.24, overall:  0.24, isInit: false },
+      { key: 'inventory',     group: 'operations', label: 'Inventory Availability',   shortLabel: ['Inventory', 'Avail.'],  q1: -0.10, q2: -0.10, q3: -0.09, overall: -0.11, isInit: false },
+      { key: 'mpp_init',      group: 'initiative', label: 'Multi-Price Point Impact', shortLabel: ['Multi-Price', 'Point'], q1:  1.69, q2:  1.73, q3:  1.77, overall:  1.73, isInit: true },
+      { key: 'dc_init',       group: 'initiative', label: 'Dedicated Cashier Impact', shortLabel: ['Dedicated', 'Cashier'], q1:  0.34, q2:  0.17, q3:  0.13, overall:  0.10, isInit: true },
+      { key: 'pp_init',       group: 'initiative', label: 'Paint & Powder Impact',    shortLabel: ['Paint &', 'Powder'],    q1:  0.02, q2:  0.06, q3:  0.09, overall:  0.02, isInit: true }
     ];
 
     const metricBaselines = {
@@ -1680,6 +1753,8 @@
     let activeMethodology = 'approach'; // 'approach' | 'clustering' | 'testcontrol' | 'modeling'
 
     let selectedWfQuarter = 'q1';
+    let selectedWfSortMode = 'grouped'; // 'grouped' | 'magnitude'
+    let hoveredWfLegendCategory = null; // null | 'driver' | 'initiative' | 'drag'
     let selectedWfModel = 'Legacy to Dollar Tree Plus';
     let selectedDeepDiveMppModel = 'Legacy to Dollar Tree Plus';
     let selectedClusterModel = 'Legacy to Dollar Tree Plus';
@@ -1800,22 +1875,73 @@
     // =========================================================================
     const waterfallConnectorPlugin = {
       id: 'waterfallConnector',
+      beforeDatasetsDraw(chart) {
+        const yScale = chart.scales && chart.scales.y;
+        const area = chart.chartArea;
+        if (yScale && area) {
+          const yZero = yScale.getPixelForValue(0);
+          if (yZero >= area.top && yZero <= area.bottom) {
+            const { ctx } = chart;
+            ctx.save();
+            ctx.beginPath();
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 1.1;
+            ctx.moveTo(area.left, yZero);
+            ctx.lineTo(area.right, yZero);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Enforce a minimum 3px visible height on small-magnitude floating factor bars
+        const meta = chart.getDatasetMeta(0);
+        const raw = chart.data.datasets[0].data;
+        const barTypes = chart.$barTypes || [];
+        if (meta && meta.data && Array.isArray(raw)) {
+          const MIN_PX = 3;
+          for (let i = 0; i < meta.data.length; i++) {
+            if (barTypes[i] === 'macro') continue;
+            const bar = meta.data[i];
+            const val = raw[i];
+            if (!bar || !Array.isArray(val)) continue;
+            const diff = val[1] - val[0];
+            const h = Math.abs(bar.y - bar.base);
+            if (h < MIN_PX) {
+              const mid = (bar.y + bar.base) / 2;
+              if (diff >= 0) {
+                bar.base = mid + MIN_PX / 2;
+                bar.y = mid - MIN_PX / 2;
+              } else {
+                bar.base = mid - MIN_PX / 2;
+                bar.y = mid + MIN_PX / 2;
+              }
+            }
+          }
+        }
+      },
       afterDatasetsDraw(chart) {
         const meta = chart.getDatasetMeta(0);
-        if (!meta || !meta.data || meta.data.length < 2) return;
+        if (!meta || !meta.data || !meta.data.length) return;
         const { ctx } = chart;
         const raw = chart.data.datasets[0].data;
-        const totalIdx = raw.length - 1;
+        const factors = chart.$sortedFactors || [];
+        const cats = chart.$barCategories || [];
+        const barTypes = chart.$barTypes || [];
+        const factorCount = factors.length;
         ctx.save();
 
-        ctx.strokeStyle = '#94A3B8';
+        // Thin dashed connector lines across factors into the Subtotal bar (not into Macro Excluded)
         ctx.lineWidth = 1.1;
         ctx.setLineDash([3, 3]);
-        for (let i = 0; i < meta.data.length - 1; i++) {
+        for (let i = 0; i < factorCount; i++) {
           const currBar = meta.data[i];
           const nextBar = meta.data[i + 1];
           const currVal = raw[i];
           if (!currBar || !nextBar || !Array.isArray(currVal)) continue;
+          const isDimmed = hoveredWfLegendCategory !== null &&
+            cats[i] !== hoveredWfLegendCategory &&
+            cats[i + 1] !== hoveredWfLegendCategory;
+          ctx.strokeStyle = isDimmed ? 'rgba(148, 163, 184, 0.25)' : '#94A3B8';
           const endY = chart.scales.y.getPixelForValue(currVal[1]);
           ctx.beginPath();
           ctx.moveTo(currBar.x + currBar.width / 2, endY);
@@ -1823,69 +1949,214 @@
           ctx.stroke();
         }
 
+        // Exact % labels above positive/subtotal bars and below negative bars; hollow dashed ? for Macro Excluded
         ctx.setLineDash([]);
         ctx.textAlign = 'center';
+        ctx.font = '700 11px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
+        const placedPosLabels = [];
+        const placedNegLabels = [];
 
         for (let i = 0; i < meta.data.length; i++) {
           const bar = meta.data[i];
           const val = raw[i];
           if (!bar || !Array.isArray(val)) continue;
 
-          const diff = i === totalIdx ? val[1] : (val[1] - val[0]);
+          if (barTypes[i] === 'macro') {
+            const left = Math.round(bar.x - bar.width / 2) + 0.5;
+            const top = Math.round(Math.min(bar.y, bar.base)) + 0.5;
+            const w = Math.max(20, Math.round(bar.width));
+            const h = Math.max(36, Math.round(Math.abs(bar.base - bar.y)));
+            const cx = Math.round(bar.x);
+            const cy = Math.round(top + h / 2);
+            const isDimmed = hoveredWfLegendCategory !== null;
+
+            ctx.save();
+            ctx.fillStyle = isDimmed ? 'rgba(248, 250, 252, 0.4)' : 'rgba(248, 250, 252, 0.85)';
+            ctx.strokeStyle = isDimmed ? 'rgba(148, 163, 184, 0.35)' : '#94A3B8';
+            ctx.lineWidth = 1.4;
+            ctx.setLineDash([4, 3]);
+            ctx.fillRect(left, top, w, h);
+            ctx.strokeRect(left, top, w, h);
+
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = isDimmed ? 'rgba(148, 163, 184, 0.45)' : '#64748B';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            ctx.font = '700 11.5px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.fillStyle = isDimmed ? 'rgba(100, 116, 139, 0.45)' : '#475569';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('?', cx, cy + 0.5);
+            ctx.restore();
+            continue;
+          }
+
+          const isSubtotal = barTypes[i] === 'subtotal';
+          const diff = isSubtotal ? val[1] : (val[1] - val[0]);
           const formattedVal = Math.abs(diff) < 0.005 ? 0 : diff;
-          const mainLabel = `${formattedVal >= 0 ? '+' : ''}${formattedVal.toFixed(2)}%`;
+          const mainLabel = `${formattedVal > 0 ? '+' : ''}${formattedVal.toFixed(2)}%`;
 
-          const p0 = chart.scales.y.getPixelForValue(val[0]);
-          const p1 = chart.scales.y.getPixelForValue(val[1]);
-          const yTop = Math.min(p0, p1);
-          const yBottom = Math.max(p0, p1);
+          const yTop = Math.min(bar.y, bar.base);
+          const yBottom = Math.max(bar.y, bar.base);
           const isNeg = diff < 0;
-          const isInitBar = i < totalIdx && fy26FactorContributions[i] && fy26FactorContributions[i].isInit;
+          const isInitBar = !isSubtotal && factors[i] && factors[i].isInit;
+          const isDimmed = hoveredWfLegendCategory !== null && cats[i] !== hoveredWfLegendCategory;
 
-          ctx.font = '700 10.5px "JetBrains Mono", monospace';
-          ctx.fillStyle = isNeg ? '#BE123C' : (isInitBar ? '#004d27' : '#0F172A');
+          if (isDimmed) {
+            ctx.fillStyle = 'rgba(100, 116, 139, 0.28)';
+          } else {
+            ctx.fillStyle = isNeg ? '#BE123C' : (isInitBar ? '#004d27' : '#0F172A');
+          }
+
+          const labelX = Math.round(bar.x);
+          const labelW = ctx.measureText(mainLabel).width;
+          const xLeft = labelX - labelW / 2;
+          const xRight = labelX + labelW / 2;
 
           if (isNeg) {
+            let labelY = Math.round(yBottom + 6);
+            for (const prev of placedNegLabels) {
+              if (xLeft <= prev.xRight + 4 && xRight >= prev.xLeft - 4 && Math.abs(labelY - prev.y) < 14) {
+                labelY = prev.y + 14;
+              }
+            }
+            placedNegLabels.push({ xLeft, xRight, y: labelY });
             ctx.textBaseline = 'top';
-            ctx.fillText(mainLabel, bar.x, yBottom + 5);
+            ctx.fillText(mainLabel, labelX, labelY);
           } else {
+            let labelY = Math.round(yTop - 6);
+            for (const prev of placedPosLabels) {
+              if (xLeft <= prev.xRight + 4 && xRight >= prev.xLeft - 4 && Math.abs(labelY - prev.y) < 14) {
+                labelY = prev.y - 14;
+              }
+            }
+            placedPosLabels.push({ xLeft, xRight, y: labelY });
             ctx.textBaseline = 'bottom';
-            ctx.fillText(mainLabel, bar.x, yTop - 5);
+            ctx.fillText(mainLabel, labelX, labelY);
           }
         }
+
+        // Subtle X-axis group brackets when Sort: Grouped is active
+        const xScale = chart.scales && chart.scales.x;
+        if (selectedWfSortMode === 'grouped' && xScale && meta.data.length >= 11) {
+          const groups = [
+            { start: 0, end: 4, label: 'Group 1: External & Seasonal Drivers', isGreen: false },
+            { start: 5, end: 7, label: 'Group 2: Store Operations', isGreen: false },
+            { start: 8, end: 10, label: 'Group 3: Store Initiatives', isGreen: true }
+          ];
+          const bracketY = Math.round(xScale.bottom + 5) + 0.5;
+          const textY = Math.round(xScale.bottom + 13);
+
+          groups.forEach(g => {
+            const bStart = meta.data[g.start];
+            const bEnd = meta.data[g.end];
+            if (!bStart || !bEnd) return;
+            const x1 = Math.round(bStart.x - bStart.width * 0.48) + 0.5;
+            const x2 = Math.round(bEnd.x + bEnd.width * 0.48) + 0.5;
+            const cx = Math.round((x1 + x2) / 2);
+
+            ctx.save();
+            if (g.isGreen) {
+              ctx.fillStyle = 'rgba(0, 115, 59, 0.08)';
+              ctx.fillRect(x1 - 2, bracketY - 2, (x2 - x1) + 4, 22);
+            }
+            ctx.strokeStyle = g.isGreen ? '#00733B' : '#CBD5E1';
+            ctx.lineWidth = g.isGreen ? 1.4 : 1.1;
+            ctx.beginPath();
+            ctx.moveTo(x1, bracketY - 4);
+            ctx.lineTo(x1, bracketY);
+            ctx.lineTo(x2, bracketY);
+            ctx.lineTo(x2, bracketY - 4);
+            ctx.stroke();
+
+            ctx.font = `${g.isGreen ? '700' : '600'} 10px "Plus Jakarta Sans", system-ui, sans-serif`;
+            ctx.fillStyle = g.isGreen ? '#004d27' : '#475569';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(g.label, cx, textY);
+            ctx.restore();
+          });
+        }
+
         ctx.restore();
       }
     };
 
-    function getQuarterWaterfallDataset(quarterKey) {
+    function getFactorCategoryMeta(f, quarterKey) {
+      const val = f[quarterKey];
+      if (f.isInit) {
+        return val >= 0
+          ? { catKey: 'initiative', catLabel: 'Store Initiative Impact (+)', bg: '#00733B', border: '#004d27', dimBg: 'rgba(0, 115, 59, 0.16)', dimBorder: 'rgba(0, 77, 39, 0.22)' }
+          : { catKey: 'drag', catLabel: 'Negative Drag (−)', bg: '#BE123C', border: '#9F1239', dimBg: 'rgba(190, 18, 60, 0.16)', dimBorder: 'rgba(159, 18, 57, 0.22)' };
+      }
+      if (val < 0) {
+        return { catKey: 'drag', catLabel: 'Negative Drag (−)', bg: '#BE123C', border: '#9F1239', dimBg: 'rgba(190, 18, 60, 0.16)', dimBorder: 'rgba(159, 18, 57, 0.22)' };
+      }
+      if (Math.abs(val) < 0.005) {
+        return { catKey: 'driver', catLabel: 'Business / External Driver (Neutral)', bg: '#94A3B8', border: '#64748B', dimBg: 'rgba(148, 163, 184, 0.18)', dimBorder: 'rgba(100, 116, 139, 0.24)' };
+      }
+      return { catKey: 'driver', catLabel: 'Business / External Driver (+)', bg: '#4E79A7', border: '#3E638B', dimBg: 'rgba(78, 121, 167, 0.16)', dimBorder: 'rgba(62, 99, 139, 0.22)' };
+    }
+
+    function getQuarterWaterfallDataset(quarterKey, sortMode = selectedWfSortMode) {
+      let ordered;
+      if (sortMode === 'magnitude') {
+        ordered = [...fy26FactorContributions].sort((a, b) => Math.abs(b[quarterKey]) - Math.abs(a[quarterKey]));
+      } else {
+        // Exact logical order: Group 1 (External & Seasonal) -> Group 2 (Store Operations) -> Group 3 (Store Initiatives)
+        ordered = [...fy26FactorContributions];
+      }
+
       let running = 0;
+      const labels = [];
       const bars = [];
       const bgColors = [];
       const borderColors = [];
+      const barCategories = [];
+      const categoryLabels = [];
+      const barTypes = [];
 
-      for (const f of fy26FactorContributions) {
-        const val = f[quarterKey];
+      for (const f of ordered) {
+        const val = Number(f[quarterKey].toFixed(2));
         const start = Number(running.toFixed(2));
         const end = Number((running + val).toFixed(2));
         bars.push([start, end]);
         running = end;
+        labels.push(f.shortLabel);
 
-        if (f.isInit) {
-          bgColors.push(val >= 0 ? '#00733B' : '#BE123C');
-          borderColors.push(val >= 0 ? '#004d27' : '#9F1239');
-        } else if (val < 0) {
-          bgColors.push('#BE123C');
-          borderColors.push('#9F1239');
-        } else {
-          bgColors.push('#4E79A7');
-          borderColors.push('#3E638B');
-        }
+        const meta = getFactorCategoryMeta(f, quarterKey);
+        const isDimmed = hoveredWfLegendCategory !== null && meta.catKey !== hoveredWfLegendCategory;
+        barCategories.push(meta.catKey);
+        categoryLabels.push(meta.catLabel);
+        barTypes.push('factor');
+        bgColors.push(isDimmed ? meta.dimBg : meta.bg);
+        borderColors.push(isDimmed ? meta.dimBorder : meta.border);
       }
 
-      const totalVal = Number(running.toFixed(2));
-      bars.push([0, totalVal]);
-      bgColors.push('#0F172A');
-      borderColors.push('#0F172A');
+      // Final Bridge Bar anchored at 0%: Subtotal (Excl. Macro)
+      const subtotalVal = Number(running.toFixed(2));
+      bars.push([0, subtotalVal]);
+      labels.push(['Subtotal', '(Excl. Macro)']);
+      barTypes.push('subtotal');
+      barCategories.push('subtotal');
+      categoryLabels.push('Listed Drivers Bridge Subtotal');
+      const isSubtotalDimmed = hoveredWfLegendCategory !== null && hoveredWfLegendCategory !== 'subtotal';
+      bgColors.push(isSubtotalDimmed ? 'rgba(15, 23, 42, 0.16)' : '#0F172A');
+      borderColors.push(isSubtotalDimmed ? 'rgba(15, 23, 42, 0.22)' : '#0F172A');
+
+      // Hollow dashed placeholder right next to Subtotal: Macro Indicators — Not Included
+      bars.push([0, Number((Math.max(subtotalVal, 4) * 0.48).toFixed(2))]);
+      labels.push(['Macro Indicators', 'Not Included']);
+      barTypes.push('macro');
+      barCategories.push('macro');
+      categoryLabels.push('Excluded Macro Indicators');
+      bgColors.push('rgba(0, 0, 0, 0)');
+      borderColors.push('rgba(0, 0, 0, 0)');
 
       const initTotal = Number(
         fy26FactorContributions
@@ -1894,18 +2165,18 @@
           .toFixed(2)
       );
 
-      return { bars, bgColors, borderColors, totalVal, initTotal };
+      return { sorted: ordered, labels, bars, bgColors, borderColors, barCategories, categoryLabels, barTypes, subtotalVal, initTotal };
     }
 
     function initOverviewWaterfall() {
       const el = document.getElementById('liftWaterfallChart');
       if (!el) return;
-      const initialQ1 = getQuarterWaterfallDataset('q1');
+      const initialQ1 = getQuarterWaterfallDataset('q1', selectedWfSortMode);
       charts.liftWaterfall = new Chart(el.getContext('2d'), {
         type: 'bar',
         plugins: [waterfallConnectorPlugin],
         data: {
-          labels: [...fy26FactorContributions.map(f => f.shortLabel), 'Net Total'],
+          labels: initialQ1.labels,
           datasets: [{
             label: 'Factor Contribution (%)',
             data: initialQ1.bars,
@@ -1917,27 +2188,50 @@
           }]
         },
         options: {
+          devicePixelRatio: Math.max(window.devicePixelRatio || 1, 2),
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 34, bottom: 24, left: 4, right: 8 } },
+          layout: { padding: { top: 40, bottom: 34, left: 4, right: 12 } },
           plugins: {
             legend: { display: false },
             tooltip: {
               callbacks: {
                 title(items) {
                   const idx = items[0] ? items[0].dataIndex : 0;
-                  if (idx >= fy26FactorContributions.length) return 'Net Factor Contribution';
-                  return fy26FactorContributions[idx].label;
+                  const factors = (charts.liftWaterfall && charts.liftWaterfall.$sortedFactors) || fy26FactorContributions;
+                  const barTypes = (charts.liftWaterfall && charts.liftWaterfall.$barTypes) || [];
+                  if (barTypes[idx] === 'subtotal') return 'Subtotal (Excl. Macro)';
+                  if (barTypes[idx] === 'macro') return 'Macro Indicators — Not Included';
+                  return factors[idx] ? factors[idx].label : '';
                 },
                 label(context) {
+                  const idx = context.dataIndex;
                   const val = context.raw;
-                  const diff = context.dataIndex === fy26FactorContributions.length
-                    ? Number(val[1].toFixed(2))
-                    : Number((val[1] - val[0]).toFixed(2));
-                  const formattedDiff = formatLiftPctSmart(diff);
-                  return context.dataIndex === fy26FactorContributions.length
-                    ? `Net Factor Contribution: ${formattedDiff}`
-                    : `Contribution: ${formattedDiff}`;
+                  const barTypes = (charts.liftWaterfall && charts.liftWaterfall.$barTypes) || [];
+                  const catLabels = (charts.liftWaterfall && charts.liftWaterfall.$categoryLabels) || [];
+                  if (barTypes[idx] === 'macro') {
+                    return [
+                      'Category: Macro Economic Indicators (Excluded)',
+                      'Status: Not included in listed factor breakdown',
+                      'Note: Subtotal above reflects listed drivers only.'
+                    ];
+                  }
+                  if (barTypes[idx] === 'subtotal') {
+                    const total = Number(val[1].toFixed(2));
+                    return [
+                      'Category: Listed Drivers Subtotal',
+                      `Running Cumulative Subtotal (Excl. Macro): ${formatLiftPctSmart(total)}`,
+                      'Excludes Macro Economic Indicators (CPI, etc.)'
+                    ];
+                  }
+                  const diff = Number((val[1] - val[0]).toFixed(2));
+                  const runningSubtotal = Number(val[1].toFixed(2));
+                  const category = catLabels[idx] || 'Factor';
+                  return [
+                    `Category: ${category}`,
+                    `Contribution (% of Total Sales): ${formatLiftPctSmart(diff)}`,
+                    `Running Cumulative Subtotal (Excl. Macro): ${formatLiftPctSmart(runningSubtotal)}`
+                  ];
                 }
               }
             }
@@ -1946,34 +2240,79 @@
             x: {
               grid: { display: false },
               ticks: {
-                maxRotation: 25,
+                autoSkip: false,
+                maxRotation: 0,
                 minRotation: 0,
-                font: { family: 'Plus Jakarta Sans', size: 10.5, weight: '600' },
+                padding: 5,
+                font: { family: '"Plus Jakarta Sans", system-ui, sans-serif', size: 10, weight: '600', lineHeight: 1.15 },
                 color: '#334155'
               }
             },
             y: {
+              suggestedMin: 0,
               grace: '14%',
               grid: { color: '#F1F5F9' },
               ticks: {
-                stepSize: 1,
+                stepSize: 2,
                 callback: v => {
                   const n = Math.round(v) || 0;
                   return (n > 0 ? '+' : '') + n + '%';
                 },
-                font: { family: 'JetBrains Mono', size: 10 },
-                color: '#64748B'
+                font: { family: '"Plus Jakarta Sans", system-ui, sans-serif', size: 11, weight: '600' },
+                color: '#475569'
               },
-              title: { display: true, text: 'Sales Lift (%)', font: { size: 10, weight: 'bold' }, color: '#64748B' }
+              title: { display: true, text: 'Sales Contribution (% of Total Sales)', font: { family: '"Plus Jakarta Sans", system-ui, sans-serif', size: 11, weight: '700' }, color: '#475569' }
             }
           }
         }
       });
+      charts.liftWaterfall.$sortedFactors = initialQ1.sorted;
+      charts.liftWaterfall.$barCategories = initialQ1.barCategories;
+      charts.liftWaterfall.$categoryLabels = initialQ1.categoryLabels;
+      charts.liftWaterfall.$barTypes = initialQ1.barTypes;
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (charts.liftWaterfall) charts.liftWaterfall.update('none');
+        });
+      }
+    }
+
+    function setWfLegendHighlight(categoryKey) {
+      hoveredWfLegendCategory = categoryKey;
+      ['driver', 'initiative', 'drag', 'subtotal'].forEach(k => {
+        const el = document.getElementById(`wfLeg-${k}`);
+        if (!el) return;
+        const baseWeight = k === 'subtotal' ? 'font-semibold text-slate-800' : '';
+        if (!categoryKey) {
+          el.className = `cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded transition-all hover:bg-slate-100 select-none ${baseWeight}`.trim();
+        } else if (k === categoryKey) {
+          el.className = 'cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded transition-all bg-slate-100 ring-1 ring-slate-300 font-bold text-slate-900 select-none';
+        } else {
+          el.className = `cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded transition-all opacity-40 select-none ${baseWeight}`.trim();
+        }
+      });
+      updateFactorBreakdownSection(true);
+    }
+
+    function toggleWfSortMode() {
+      selectedWfSortMode = selectedWfSortMode === 'grouped' ? 'magnitude' : 'grouped';
+      const groupedEl = document.getElementById('wfSortGroupedLabel');
+      const magEl = document.getElementById('wfSortMagnitudeLabel');
+      if (groupedEl && magEl) {
+        if (selectedWfSortMode === 'grouped') {
+          groupedEl.className = 'font-bold text-dt-emerald underline decoration-2 underline-offset-2';
+          magEl.className = 'text-slate-500';
+        } else {
+          groupedEl.className = 'text-slate-500';
+          magEl.className = 'font-bold text-dt-emerald underline decoration-2 underline-offset-2';
+        }
+      }
+      updateFactorBreakdownSection(false);
     }
 
     function selectWfQuarter(q) {
       selectedWfQuarter = q;
-      ['q1', 'q2'].forEach(k => {
+      ['q1', 'q2', 'q3', 'overall'].forEach(k => {
         const btn = document.getElementById(`wfQuarterTab-${k}`);
         if (!btn) return;
         const on = k === q;
@@ -1981,24 +2320,36 @@
           ? 'px-3.5 py-1.5 text-xs font-bold rounded transition-colors bg-dt-emerald text-white'
           : 'px-3.5 py-1.5 text-xs font-semibold rounded transition-colors text-slate-600 hover:text-slate-900';
       });
-      updateFactorBreakdownSection();
+      updateFactorBreakdownSection(false);
     }
 
-    function updateFactorBreakdownSection() {
-      const ds = getQuarterWaterfallDataset(selectedWfQuarter);
-      const qTitle = selectedWfQuarter === 'q1' ? 'FY26 Q1' : 'FY26 Q2';
+    function updateFactorBreakdownSection(instant = false) {
+      const ds = getQuarterWaterfallDataset(selectedWfQuarter, selectedWfSortMode);
+      const qTitleMap = {
+        q1: 'FY26 Q1',
+        q2: 'FY26 Q2',
+        q3: 'FY26 Q3',
+        overall: 'Overall Period'
+      };
+      const qTitle = qTitleMap[selectedWfQuarter] || 'FY26 Q1';
+      const modeTitle = selectedWfSortMode === 'grouped' ? 'Grouped Bridge' : 'Sorted by Magnitude';
 
       const readoutInitEl = document.getElementById('wfFactorInitTotal');
       const horizonNoteEl = document.getElementById('wfWaterfallHorizonNote');
 
       if (readoutInitEl) readoutInitEl.innerText = `${ds.initTotal >= 0 ? '+' : ''}${ds.initTotal.toFixed(2)}%`;
-      if (horizonNoteEl) horizonNoteEl.innerText = `${qTitle} Feature Contribution Waterfall (%)`;
+      if (horizonNoteEl) horizonNoteEl.innerText = `${qTitle} Factor Contribution Bridge (${modeTitle})`;
 
       if (charts.liftWaterfall) {
+        charts.liftWaterfall.$sortedFactors = ds.sorted;
+        charts.liftWaterfall.$barCategories = ds.barCategories;
+        charts.liftWaterfall.$categoryLabels = ds.categoryLabels;
+        charts.liftWaterfall.$barTypes = ds.barTypes;
+        charts.liftWaterfall.data.labels = ds.labels;
         charts.liftWaterfall.data.datasets[0].data = ds.bars;
         charts.liftWaterfall.data.datasets[0].backgroundColor = ds.bgColors;
         charts.liftWaterfall.data.datasets[0].borderColor = ds.borderColors;
-        charts.liftWaterfall.update();
+        charts.liftWaterfall.update(instant ? 'none' : undefined);
       }
     }
 
@@ -2006,8 +2357,10 @@
       'Paint & Powder': [-0.21, -0.28, -0.47, -0.38, -0.39, -0.42, -0.41, -0.38, -0.36, -0.36, -0.36, -0.39, -0.45],
       'Dedicated Cashier': [0.03, -0.07, 0.00, 0.04, 0.32, 0.50, 0.47, 0.45, 0.55, 0.61, 0.63, 0.62, 0.62],
       'Legacy to Multi Price Point Soft Launch': [0.29, 0.38, 0.56, 0.79, 1.03, 1.17, 1.20, 1.25, 1.24, 1.28, 1.28, 1.26, 1.24, 1.26, 1.28, 1.27, 1.27, 1.28, 1.29, 1.29, 1.29, 1.28, 1.28, 1.28, 1.27, 1.27, 1.26],
+      'Legacy to Multi Price Point Roll Out': [1.86, 3.79, 4.45, 4.36, 4.33, 4.49, 4.56, 4.54, 4.50, 4.50, 4.51, 4.54, 4.51, 4.49, 4.52, 4.47, 4.41, 4.30, 4.27, 4.25, 4.21, 4.19, 4.21, 4.18, 4.14, 4.07, 3.99],
       'Legacy to Dollar Tree Plus': [0.62, 0.99, 1.43, 1.96, 2.44, 2.69, 2.71, 2.76, 2.78, 2.82, 2.80, 2.75, 2.74, 2.74, 2.75, 2.71, 2.70, 2.69, 2.66, 2.64, 2.60, 2.57, 2.54, 2.51, 2.49, 2.46, 2.44],
-      'Dollar Tree Plus to Multi Price Point Soft Launch': [0.21, -0.20, -0.16, -0.07, 0.15, 0.24, 0.32, 0.46, 0.36, 0.40, 0.38, 0.38, 0.37, 0.36, 0.33, 0.31, 0.26, 0.28, 0.27, 0.26, 0.24, 0.23, 0.22, 0.23, 0.23, 0.22, 0.19]
+      'Dollar Tree Plus to Multi Price Point Soft Launch': [0.21, -0.20, -0.16, -0.07, 0.15, 0.24, 0.32, 0.46, 0.36, 0.40, 0.38, 0.38, 0.37, 0.36, 0.33, 0.31, 0.26, 0.28, 0.27, 0.26, 0.24, 0.23, 0.22, 0.23, 0.23, 0.22, 0.19],
+      'Dollar Tree Plus to Multi Price Point Roll Out': [-0.42, -0.52, 0.02, 0.21, 0.41, 0.55, 0.74, 0.79, 0.84, 0.82, 0.76, 0.71, 0.66, 0.62, 0.54, 0.51, 0.49, 0.40, 0.42, 0.42, 0.41, 0.33, 0.24, 0.21, 0.16, 0.12, 0.10]
     };
 
     const execWeeklyRevenueByModel = {
@@ -2027,9 +2380,17 @@
         actual: [29867469.27, 30940580.37, 32138044.09, 35285871.34, 24627500.62, 24912457.05, 26173540.67, 25889477.94, 25353665.75, 26758793.47, 27876367.77, 30170083.57, 25604914.14, 25530943.99, 26023978.63, 28259009.85, 25432268.40, 29172177.97, 25177561.18, 26328334.88, 25190692.30, 25306682.36, 25831679.34, 27991335.84, 25774690.03, 24860425.67, 24360287.87],
         baseline: [29805613.38, 31122213.54, 32164291.51, 35231120.89, 24312090.79, 24716161.29, 25949588.78, 25490278.20, 25471114.50, 26552763.51, 27826275.76, 30075456.77, 25527937.84, 25463892.28, 26058758.84, 28280373.46, 25581497.66, 28997792.37, 25129005.98, 26314575.51, 25245998.90, 25350098.77, 25789999.65, 27872126.08, 25732604.67, 24889616.03, 24472065.75]
       },
+      'Dollar Tree Plus to Multi Price Point Roll Out': {
+        actual: [8371852.08, 8533036.12, 8897880.47, 8480823.05, 8536734.28, 8955672.22, 9035910.90, 8967975.55, 8987263.27, 9626977.49, 9830645.43, 9940898.20, 9400151.07, 9213087.57, 9425046.16, 9692111.09, 10167300.35, 9564571.42, 9535260.65, 10262256.79, 10131142.27, 9607575.69, 8892982.44, 9238837.69, 10046116.40, 9091111.40, 8559307.56],
+        baseline: [8407453.396, 8586573.283, 8803645.823, 8412487.154, 8436686.012, 8845184.143, 8873749.913, 8866158.957, 8879339.785, 9560224.995, 9816800.118, 9918720.936, 9393629.637, 9197287.711, 9467776.822, 9686592.298, 10149721.90, 9667388.994, 9465018.079, 10206499.76, 10121418.37, 9731987.493, 9059736.623, 9267097.381, 10143237.59, 9180869.154, 8604785.993]
+      },
       'Legacy to Multi Price Point Soft Launch': {
         actual: [119188283.3, 123212053.9, 124780656.6, 125321923.5, 117034315.1, 119615058.4, 125415294.2, 117514819.7, 115754301.2, 120695739.5, 122932799.7, 126692491.2, 118368698.1, 86720237.86, 88350035.81, 91492729.02, 86143734.92, 89654656.43, 87905731.93, 90180938.62, 87796351.47, 86130893.83, 89321211.67, 93317779.23, 90826640.51, 91142673.87, 86592341.39],
         baseline: [118840156.6, 122637187.8, 123668264.8, 123508695.0, 114666436.0, 117413980.3, 123725334.5, 115621875.9, 114443247.2, 118706041.0, 121376193.4, 125455100.7, 117123196.9, 85368614.45, 86961242.08, 90424848.35, 85056213.73, 88311422.49, 86706240.59, 88910677.96, 86713538.62, 85240183.82, 88231068.55, 92196374.67, 89856711.44, 90086939.47, 85736236.40]
+      },
+      'Legacy to Multi Price Point Roll Out': {
+        actual: [3825160.27, 4148094.57, 4179433.82, 3831343.12, 3812106.93, 4126806.84, 4006341.92, 3947963.05, 3836492.11, 4086462.23, 4101056.10, 4092488.46, 4039582.10, 4147157.82, 4243139.46, 4183634.23, 4280709.00, 4103794.95, 4182335.23, 4263745.08, 4375548.47, 4305468.26, 4064190.34, 4205992.58, 4443077.03, 4315690.16, 4225878.51],
+        baseline: [3755337.011, 3927077.753, 3953056.763, 3680864.457, 3657405.917, 3922083.816, 3814707.998, 3783297.064, 3683393.336, 3907787.087, 3923105.385, 3903017.816, 3877375.826, 3978279.798, 4041581.649, 4035696.132, 4133269.771, 4002319.095, 4033645.526, 4103243.638, 4231575.631, 4147369.520, 3883285.143, 4066000.562, 4299855.814, 4217487.223, 4140690.697]
       }
     };
 
@@ -2405,8 +2766,16 @@
         const valCls = isSelected
           ? (isEmpty ? 'text-slate-300' : (pos ? 'text-emerald-200' : 'text-rose-200'))
           : (isEmpty ? 'text-slate-400' : (pos ? 'text-dt-emerald' : 'text-rose-700'));
-        const valDisplay = isEmpty ? '&mdash; (0 stores)' : `${pos ? '+' : ''}${liftVal.toFixed(2)}%`;
-        const testStoresDisplay = cEmp ? cEmp.stores.toLocaleString() : '0';
+        const valDisplay = isEmpty ? '&mdash;' : `${pos ? '+' : ''}${liftVal.toFixed(2)}%`;
+        const testStoresCount = cEmp ? cEmp.stores : 0;
+        const testStoresRowHtml = testStoresCount > 0
+          ? `<div class="flex items-baseline justify-between gap-1 text-xs">
+                <span class="text-[11px] ${isSelected ? 'text-emerald-200' : 'text-slate-500'}">Test Stores</span>
+                <span class="font-semibold font-mono tabular-nums ${isSelected ? 'text-emerald-100' : 'text-slate-700'}">${testStoresCount.toLocaleString()}</span>
+              </div>`
+          : `<div class="flex items-baseline justify-between gap-1 text-xs">
+                <span class="text-[11px] italic ${isSelected ? 'text-emerald-200' : 'text-slate-500'}">Lift is based on weighted avg</span>
+              </div>`;
 
         return `
           <button type="button" onclick="selectClusterArchetype(${arch.id})" class="text-left rounded-lg border p-3.5 transition-all flex flex-col justify-between focus:outline-none ${
@@ -2420,10 +2789,7 @@
                 <span class="text-[11px] ${isSelected ? 'text-emerald-200' : 'text-slate-500'}">Cohort Stores</span>
                 <span class="font-bold font-mono tabular-nums ${isSelected ? 'text-white' : 'text-slate-900'}">${arch.stores.toLocaleString()} <span class="font-normal text-[11px] ${isSelected ? 'text-emerald-200' : 'text-slate-500'}">(${arch.pct})</span></span>
               </div>
-              <div class="flex items-baseline justify-between gap-1 text-xs">
-                <span class="text-[11px] ${isSelected ? 'text-emerald-200' : 'text-slate-500'}">Test Stores</span>
-                <span class="font-semibold font-mono tabular-nums ${isSelected ? 'text-emerald-100' : 'text-slate-700'}">${testStoresDisplay}</span>
-              </div>
+              ${testStoresRowHtml}
               <div class="flex items-baseline justify-between gap-1 text-xs pt-1 border-t ${isSelected ? 'border-emerald-800/70' : 'border-slate-100'}">
                 <span class="text-[11px] font-medium ${isSelected ? 'text-emerald-100' : 'text-slate-500'}">${metricMeta.label}</span>
                 <span class="font-bold font-mono tabular-nums ${valCls}">${valDisplay}</span>
@@ -2436,21 +2802,48 @@
       const arch = archetypesData.find(a => a.id === selectedArchetypeId) || archetypesData[0];
       const radarCanvasId = `${prefix}ArchetypeRadarChart`;
 
+      const topBucket = (items) => [...items].sort((a, b) => b.count - a.count)[0];
+      const top2Buckets = (items) => [...items].sort((a, b) => b.count - a.count).slice(0, 2);
+      const topSite = topBucket(arch.buckets.site);
+      const topFormat = topBucket(arch.buckets.format);
+      const topAnchor = topBucket(arch.buckets.anchor);
+      const top2Zones = top2Buckets(arch.buckets.zone);
+      const top2Climate = top2Buckets(arch.buckets.climate);
+      const top2Site = top2Buckets(arch.buckets.site);
+      const highRevBucket = arch.buckets.revenue[2];
+      const highTxnsBucket = arch.buckets.txns[2];
+
       const renderBucketRow = (title, items) => `
         <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
           <div class="text-[11px] font-bold text-slate-700 mb-1.5">${title}</div>
           <div class="flex flex-wrap gap-x-3 gap-y-1 font-mono tabular-nums text-[11px] text-slate-700">
-            ${items.map(b => `<span>${b.label}: <strong class="text-dt-emerald">${b.val.toFixed(1)}%</strong></span>`).join('')}
+            ${items.map(b => `<span>${b.label}: <strong class="text-dt-emerald">${b.val.toFixed(1)}%</strong> <span class="text-slate-400">(${b.count.toLocaleString()})</span></span>`).join('')}
           </div>
         </div>
       `;
+
+      const signalsHtml = (arch.signals || []).map(sig => {
+        const dotCls = sig.tone === 'positive'
+          ? 'bg-dt-emerald'
+          : (sig.tone === 'caution' ? 'bg-rose-600' : 'bg-slate-400');
+        const titleCls = sig.tone === 'caution' ? 'text-rose-900' : 'text-slate-900';
+        return `
+          <div class="flex items-start gap-2.5 p-2.5 rounded bg-white border border-slate-200/80">
+            <span class="w-2 h-2 rounded-full ${dotCls} mt-1.5 shrink-0"></span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold ${titleCls}">${sig.title}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5 leading-snug">${sig.detail}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
       container.innerHTML = `
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-slate-900">Store Cohort Profiles &amp; Store Mix</h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              ${dataBasisNote} &middot; 7,569 Cohort Stores &middot; Select a cohort tile to inspect its profile
+              ${dataBasisNote} &middot; 8,540 Cohort Stores &middot; Select a cohort tile to inspect its profile
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -2490,7 +2883,7 @@
               <div class="lg:col-span-5 flex flex-col justify-between space-y-2">
                 <div>
                   <div class="text-xs font-bold uppercase tracking-wider text-slate-800">Cohort Profile Comparison (0&ndash;100 Scale)</div>
-                  <div class="text-xs text-slate-500">6 key scores vs. Fleet Average Baseline (7,569 stores)</div>
+                  <div class="text-xs text-slate-500">6 key scores vs. Fleet Average Baseline (8,540 stores)</div>
                 </div>
                 <div class="h-72 relative">
                   <canvas id="${radarCanvasId}"></canvas>
@@ -2501,52 +2894,73 @@
               <div class="lg:col-span-7 space-y-3 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div class="p-3 rounded bg-slate-50 border border-slate-200">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Geographic Spread</div>
-                    <div class="font-bold text-slate-900 mt-0.5">${arch.zones}</div>
-                    <div class="text-slate-600 mt-0.5">Climate: ${arch.climate}</div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Geographic Spread &amp; Climate</div>
+                    <div class="font-bold text-slate-900 mt-1">${top2Zones.map(z => `${z.label} (${z.val.toFixed(1)}%)`).join(' &middot; ')}</div>
+                    <div class="text-slate-600 mt-1">Climate: ${top2Climate.map(c => `${c.label} (${c.val.toFixed(1)}%)`).join(' &middot; ')}</div>
                   </div>
                   <div class="p-3 rounded bg-slate-50 border border-slate-200">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Site Class &amp; Physicals</div>
-                    <div class="font-bold text-slate-900 mt-0.5">${arch.density}</div>
-                    <div class="text-slate-600 mt-0.5 font-mono tabular-nums">Avg Size: ${arch.avgSqft.toLocaleString()} SqFt &middot; Avg Age: ${arch.avgAge} Yrs</div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Site Class, Format &amp; Anchor</div>
+                    <div class="font-bold text-slate-900 mt-1">${top2Site.map(s => `${s.label} (${s.val.toFixed(1)}%)`).join(' &middot; ')}</div>
+                    <div class="text-slate-600 mt-1">Mix: ${topFormat.label} (${topFormat.val.toFixed(1)}%) &middot; Anchor: ${topAnchor.label} (${topAnchor.val.toFixed(1)}%)</div>
                   </div>
                 </div>
 
-                <div class="p-3 rounded bg-slate-50 border border-slate-200">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Key Signals &amp; Risk Profile</div>
-                  <div class="text-xs text-slate-800 leading-relaxed">
-                    ${[...arch.highlights.map(h => h.label), ...arch.attributes, ...arch.alerts].join(' &middot; ')}
+                <div class="p-3.5 rounded bg-slate-50 border border-slate-200 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Key Signals &amp; Risk Profile</div>
+                    <div class="flex items-center gap-3 text-[10px] text-slate-500">
+                      <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-dt-emerald"></span>Strength</span>
+                      <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Trait</span>
+                      <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Watchout</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${signalsHtml}
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${renderBucketRow('Site Classification', arch.buckets.site)}
+                  ${renderBucketRow('Store Format (Mix Code)', arch.buckets.format)}
+                  ${renderBucketRow('Population (3-Mi Grouping)', arch.buckets.pop)}
                   ${renderBucketRow('Footfall Traffic (Txns)', arch.buckets.txns)}
                   ${renderBucketRow('Basket Size (Rev / Txn)', arch.buckets.basket)}
-                  ${renderBucketRow('Median Household Income', arch.buckets.income)}
                   ${renderBucketRow('Annual Revenue', arch.buckets.revenue)}
+                  ${renderBucketRow('Median Household Income', arch.buckets.income)}
                   ${renderBucketRow('Shrink Class (0–4)', arch.buckets.shrink)}
                   ${renderBucketRow('Security Risk Class', arch.buckets.risk)}
+                  ${renderBucketRow('Payment Mix / Debit-Credit Ratio', arch.buckets.debit)}
                 </div>
-                ${renderBucketRow('Payment Mix / Debit-Credit vs. Cash Ratio', arch.buckets.debit)}
+                ${renderBucketRow('Anchor Type', arch.buckets.anchor)}
+                ${renderBucketRow('Census Zone Distribution', arch.buckets.zone)}
+                ${renderBucketRow('Climate (Weather Combined)', arch.buckets.climate)}
               </div>
             </div>
 
             <div class="pt-4 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 text-center">
               <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
-                <div class="text-[10px] text-slate-500 uppercase">Avg Txns</div>
-                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${arch.avgTxns.toLocaleString()}</div>
+                <div class="text-[10px] text-slate-500 uppercase">Cohort Stores</div>
+                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${arch.stores.toLocaleString()} (${arch.pct})</div>
               </div>
               <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
-                <div class="text-[10px] text-slate-500 uppercase">Avg Basket</div>
-                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">$${arch.avgBasket.toFixed(2)}</div>
+                <div class="text-[10px] text-slate-500 uppercase">Top Site Class</div>
+                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${topSite.label} (${topSite.val.toFixed(1)}%)</div>
               </div>
               <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
-                <div class="text-[10px] text-slate-500 uppercase">Avg Sales</div>
-                <div class="text-xs font-bold font-mono tabular-nums text-dt-emerald mt-0.5">$${(arch.avgRev / 1000000).toFixed(2)}M</div>
+                <div class="text-[10px] text-slate-500 uppercase">Top Mix Code</div>
+                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${topFormat.label} (${topFormat.val.toFixed(1)}%)</div>
               </div>
               <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
-                <div class="text-[10px] text-slate-500 uppercase">Card / Cash</div>
-                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${arch.avgDebitCredit.toFixed(3)}</div>
+                <div class="text-[10px] text-slate-500 uppercase">Top Anchor</div>
+                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${topAnchor.label} (${topAnchor.val.toFixed(1)}%)</div>
+              </div>
+              <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                <div class="text-[10px] text-slate-500 uppercase">Rev &gt; $2.3M</div>
+                <div class="text-xs font-bold font-mono tabular-nums text-dt-emerald mt-0.5">${highRevBucket.val.toFixed(1)}% (${highRevBucket.count.toLocaleString()})</div>
+              </div>
+              <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                <div class="text-[10px] text-slate-500 uppercase">Txns &gt; 300k</div>
+                <div class="text-xs font-bold font-mono tabular-nums text-dt-emerald mt-0.5">${highTxnsBucket.val.toFixed(1)}% (${highTxnsBucket.count.toLocaleString()})</div>
               </div>
               <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
                 <div class="text-[10px] text-slate-500 uppercase">Avg Shrink</div>
@@ -2555,14 +2969,6 @@
               <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
                 <div class="text-[10px] text-slate-500 uppercase">Avg Risk</div>
                 <div class="text-xs font-bold font-mono tabular-nums ${arch.avgRisk >= 2.0 ? 'text-rose-700' : 'text-slate-900'} mt-0.5">${arch.avgRisk.toFixed(2)}</div>
-              </div>
-              <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
-                <div class="text-[10px] text-slate-500 uppercase">Avg SqFt</div>
-                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${arch.avgSqft.toLocaleString()}</div>
-              </div>
-              <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
-                <div class="text-[10px] text-slate-500 uppercase">Store Age</div>
-                <div class="text-xs font-bold font-mono tabular-nums text-slate-900 mt-0.5">${arch.avgAge.toFixed(1)} yrs</div>
               </div>
             </div>
           </div>
@@ -2586,7 +2992,7 @@
           labels: ['Footfall Traffic', 'Basket Size', 'Income Level', 'Shrink Risk', 'Security Risk', 'Debit Share'],
           datasets: [
             { label: arch.name, data: arch.radar, backgroundColor: 'rgba(0, 115, 59, 0.22)', borderColor: '#00733B', pointBackgroundColor: '#00733B', borderWidth: 2 },
-            { label: 'Fleet Average Baseline (7,569)', data: fleetBaselineData.radar, backgroundColor: 'rgba(148, 163, 184, 0.14)', borderColor: '#64748B', borderDash: [4, 4], pointBackgroundColor: '#64748B', borderWidth: 1.5 }
+            { label: 'Fleet Average Baseline (8,540)', data: fleetBaselineData.radar, backgroundColor: 'rgba(148, 163, 184, 0.14)', borderColor: '#64748B', borderDash: [4, 4], pointBackgroundColor: '#64748B', borderWidth: 1.5 }
           ]
         },
         options: {
@@ -2835,7 +3241,7 @@
       const prevCluster = desiredCluster !== undefined ? String(desiredCluster) : clusterSel.value;
 
       const availableClusters = archetypesData.filter(arch =>
-        !empirical || (empirical.clusters[arch.id] && empirical.clusters[arch.id].stores > 0)
+        !empirical || Boolean(empirical.clusters[arch.id])
       );
 
       let optionsHtml = `<option value="all">All Cohorts (Program Total)</option>`;
@@ -2870,7 +3276,7 @@
 
       const allZonesLabel = clusterVal === 'all'
         ? 'All Zones (Program Total)'
-        : `All Available Zones (Cohort ${clusterVal})`;
+        : (availableZones.length > 0 ? `All Available Zones (Cohort ${clusterVal})` : `All Zones (Cohort ${clusterVal} Weighted Avg)`);
       let optionsHtml = `<option value="all">${allZonesLabel}</option>`;
       for (const z of availableZones) {
         optionsHtml += `<option value="${z}">Zone ${z} &mdash; ${usZoneNames[z] || ''}</option>`;
@@ -3098,32 +3504,46 @@
       const avgLiftEl = document.getElementById('bstsCardAvgLift');
       const storeCardWrapEl = document.getElementById('simStoreCountCardWrap');
       const storeValEl = document.getElementById('simStoreCountValue');
+      const storeNoteEl = document.getElementById('simStoreCountNote');
+      const clusterSel = document.getElementById('simClusterSelect');
+      const selectedClusterId = clusterSel && clusterSel.value !== 'all' ? parseInt(clusterSel.value, 10) : 0;
+      const showImputedCohortNote =
+        (modelKey === 'Dollar Tree Plus to Multi Price Point Roll Out' && (selectedClusterId === 3 || selectedClusterId === 4)) ||
+        (modelKey === 'Legacy to Multi Price Point Roll Out' && selectedClusterId === 3);
+
+      if (storeNoteEl) {
+        storeNoteEl.classList.toggle('hidden', !showImputedCohortNote);
+      }
 
       if (!read.hasData) {
-        if (avgLiftWrapEl) avgLiftWrapEl.className = 'p-4 rounded-lg bg-amber-50/70 border border-amber-200 flex flex-col justify-between gap-1';
+        if (avgLiftWrapEl) avgLiftWrapEl.className = 'p-4 rounded-lg bg-amber-50/70 border border-amber-200 flex flex-col gap-1';
         if (avgLiftEl) {
           avgLiftEl.innerText = '--';
-          avgLiftEl.className = 'text-2xl font-extrabold font-mono tabular-nums text-slate-400';
+          avgLiftEl.className = 'flex-1 flex items-center justify-center text-3xl font-extrabold font-mono tabular-nums text-slate-400';
         }
         if (storeCardWrapEl) storeCardWrapEl.className = 'p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between gap-1';
-        if (storeValEl) storeValEl.innerText = '0';
+        if (storeValEl) {
+          storeValEl.classList.toggle('hidden', showImputedCohortNote);
+          storeValEl.innerText = '0';
+        }
         return;
       }
 
       const isPosLift = read.liftPct >= 0;
       if (avgLiftWrapEl) {
         avgLiftWrapEl.className = isPosLift
-          ? 'p-4 rounded-lg bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between gap-1'
-          : 'p-4 rounded-lg bg-rose-50/70 border border-rose-200 flex flex-col justify-between gap-1';
+          ? 'p-4 rounded-lg bg-emerald-50/70 border border-emerald-200 flex flex-col gap-1'
+          : 'p-4 rounded-lg bg-rose-50/70 border border-rose-200 flex flex-col gap-1';
       }
       if (avgLiftEl) {
         avgLiftEl.innerText = `${isPosLift ? '+' : ''}${read.liftPct.toFixed(read.precision)}${read.unitSuffix || '%'}`;
-        avgLiftEl.className = `text-2xl font-extrabold font-mono tabular-nums ${isPosLift ? 'text-dt-emerald' : 'text-rose-700'}`;
+        avgLiftEl.className = `flex-1 flex items-center justify-center text-3xl font-extrabold font-mono tabular-nums ${isPosLift ? 'text-dt-emerald' : 'text-rose-700'}`;
       }
       if (storeCardWrapEl) {
         storeCardWrapEl.className = 'p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between gap-1';
       }
       if (storeValEl) {
+        storeValEl.classList.toggle('hidden', showImputedCohortNote);
         storeValEl.innerText = read.stores.toLocaleString();
       }
     }
